@@ -13,6 +13,7 @@ import {
 import Button from '@/components/ui/Button'
 import CheckItem from '@/components/ui/CheckItem'
 import { createMetadata } from '@/lib/metadata'
+import { heroEnter } from '@/lib/motion'
 
 // ── Paramètres tarifaires (forfait ferme) ──────────────────────────
 const PACK_PRICE: string | null = '2 000' // prix ferme HT ; `null` → « communiqué au cadrage »
@@ -46,9 +47,9 @@ export const metadata = {
   openGraph: openGraphWithoutImage,
 }
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className="text-primary text-[13px] font-semibold uppercase tracking-[0.2em]">
+    <p className={`text-primary text-[13px] font-semibold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   )
@@ -254,26 +255,28 @@ export default function AvocatsPage() {
         className="text-white pt-36 pb-20 lg:pt-52 lg:pb-24"
       >
         <div className="max-w-3xl mx-auto text-center px-4">
-          <Eyebrow>Sites internet pour avocats</Eyebrow>
+          {/* Entrée en vague, même rythme que l'accueil (heroEnter dans src/lib/motion.ts). */}
+          <Eyebrow className={heroEnter.eyebrow}>Sites internet pour avocats</Eyebrow>
           <h1
             id="hero-heading"
-            className="font-heading font-semibold text-[32px] md:text-[44px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] mt-6"
+            className={`${heroEnter.title} font-heading font-semibold text-[32px] md:text-[44px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] mt-6`}
           >
             Le site de votre cabinet, conforme au RIN, pensé pour le{' '}
             <span className="text-primary">développement de votre clientèle.</span>
           </h1>
-          <div className="text-text-muted text-lg mt-6 max-w-2xl mx-auto space-y-1">
+          <div className={`${heroEnter.body} text-text-muted text-lg mt-6 max-w-2xl mx-auto space-y-1`}>
             <p>— Conçu selon les règles du RIN</p>
             <p>
               — Accompagnement jusqu&apos;à la déclaration à votre Conseil de
               l&apos;Ordre
             </p>
           </div>
-          <p className="text-text-faint text-[15px] mt-6 max-w-2xl mx-auto leading-relaxed">
+          {/* Même temps que les deux points ci-dessus : ils se lisent comme un seul bloc. */}
+          <p className={`${heroEnter.body} text-text-faint text-[15px] mt-6 max-w-2xl mx-auto leading-relaxed`}>
             Construit sur les mots-clés essentiels des moteurs de recherche :
             spécialité · ville · contentieux · notion juridique
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+          <div className={`${heroEnter.actions} flex flex-col sm:flex-row gap-4 justify-center mt-10`}>
             <Button variant="primary" href="/rendez-vous">
               Réserver un appel gratuit
             </Button>
@@ -281,14 +284,14 @@ export default function AvocatsPage() {
               Voir ce que comprend l&apos;offre
             </Button>
           </div>
-          <p className="text-text-faint text-sm mt-6 max-w-xl mx-auto">
+          <p className={`${heroEnter.note} text-text-faint text-sm mt-6 max-w-xl mx-auto`}>
             Offre et contenus construits avec des avocats en exercice —
             jusqu&apos;au vocabulaire.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto px-4 mt-14">
-          <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-text-muted">
+          <ul className={`${heroEnter.note} flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-text-muted`}>
             {[
               '14 ans de développement',
               'Conformité RIN intégrée',

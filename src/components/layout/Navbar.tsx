@@ -9,6 +9,8 @@ import Button from '@/components/ui/Button'
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  // Fermeture au clavier (Échap) : instantanée, sans fondu — une action clavier ne s'anime pas.
+  const [instantClose, setInstantClose] = useState(false)
   const pathname = usePathname()
   // La navbar n'est transparente que par-dessus le hero sombre de la home.
   // Sur les autres pages (fond clair), elle reste solide pour rester lisible.
@@ -34,6 +36,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && menuOpen) {
+        setInstantClose(true)
         setMenuOpen(false)
         openButtonRef.current?.focus()
       }
@@ -132,7 +135,7 @@ export default function Navbar() {
           <button
             ref={openButtonRef}
             className="lg:hidden p-2 text-white"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => { setInstantClose(false); setMenuOpen(true) }}
             aria-label="Menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -144,70 +147,77 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {menuOpen && (
-        <div
-          ref={menuRef}
-          id="mobile-menu"
-          className="fixed inset-0 bg-signature z-50 flex flex-col"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu de navigation"
-          onKeyDown={handleKeyDown}
-        >
-          <div className="flex items-center justify-between px-4 h-16">
-            <Link href="/" aria-label="Appvise Consulting — accueil" className="inline-flex items-center" onClick={() => setMenuOpen(false)}>
-              <Image
-                src="/images/wordmark-appvise.png"
-                alt="Appvise Consulting"
-                width={1944}
-                height={200}
-                className="h-6 w-auto"
-              />
-            </Link>
-            <button
-              onClick={() => { setMenuOpen(false); openButtonRef.current?.focus() }}
-              className="p-2 text-white"
-              aria-label="Fermer le menu"
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="flex flex-col items-center justify-center flex-1 gap-8">
-            {navLinks.map((link) =>
-              link.external ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-lg text-white hover:text-primary transition-colors"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="text-lg text-white hover:text-primary transition-colors"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-          </div>
-
-          <div className="p-4">
-            <Button variant="primary" href="/rendez-vous" className="w-full" onClick={() => setMenuOpen(false)}>
-              Appel gratuit
-            </Button>
-          </div>
+      {/* Toujours monté pour pouvoir sortir en fondu, pas seulement entrer (.mobile-menu dans
+          globals.css). Fermé : invisible et inert, donc ni cliquable, ni focalisable, ni lu. */}
+      <div
+        ref={menuRef}
+        id="mobile-menu"
+        className="mobile-menu fixed inset-0 bg-signature z-50 flex flex-col"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu de navigation"
+        data-open={menuOpen || undefined}
+        data-instant={instantClose || undefined}
+        inert={!menuOpen}
+        onKeyDown={handleKeyDown}
+      >
+        {/* La barre du haut reste en place : la croix prend la place du bouton menu. */}
+        <div className="flex items-center justify-between px-4 h-16">
+          <Link href="/" aria-label="Appvise Consulting — accueil" className="inline-flex items-center" onClick={() => setMenuOpen(false)}>
+            <Image
+              src="/images/wordmark-appvise.png"
+              alt="Appvise Consulting"
+              width={1944}
+              height={200}
+              // Même URL que le logo de la barre, donc déjà chargé. En « lazy », Next (en dev)
+              // prendrait le logo de la barre pour une image LCP chargée trop tard.
+              loading="eager"
+              className="h-6 w-auto"
+            />
+          </Link>
+          <button
+            onClick={() => { setMenuOpen(false); openButtonRef.current?.focus() }}
+            className="p-2 text-white"
+            aria-label="Fermer le menu"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
         </div>
-      )}
+
+        <div className="mobile-menu-content flex flex-col items-center justify-center flex-1 gap-8">
+          {navLinks.map((link) =>
+            link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg text-white hover:text-primary transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-lg text-white hover:text-primary transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
+        </div>
+
+        <div className="mobile-menu-content p-4">
+          <Button variant="primary" href="/rendez-vous" className="w-full" onClick={() => setMenuOpen(false)}>
+            Appel gratuit
+          </Button>
+        </div>
+      </div>
     </>
   )
 }
