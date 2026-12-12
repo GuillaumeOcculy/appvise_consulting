@@ -46,6 +46,12 @@
   /* Type — single family: Inter (Semibold titles, Regular body) */
   --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion — strong curves. ease-out for anything entering, ease-in-out for
+     movement on screen. They replace Tailwind's weaker defaults, so the
+     `ease-out` / `ease-in-out` utilities use them too. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
@@ -110,6 +116,70 @@ h1, h2, h3 {
   vertical-align: baseline;
 }
 
+/* Hero entrance — a one-shot wave on first paint, CSS only (the hero stays a
+   server component). Each element sets its own --enter-delay / --enter-rise /
+   --enter-dur (see HeroSection.tsx). `both` keeps a delayed element hidden
+   until its turn; base styles stay visible, so the content shows even if the
+   animation never runs. */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-rise, 0px));
+  }
+}
+.hero-enter {
+  animation: hero-enter var(--enter-dur, 500ms) var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Method timeline — the thread lights the 4 steps in order, once, when the
+   list scrolls into view. MethodTimeline.tsx sets data-state ("armed", then
+   "play") and the per-step --dot-delay / --line-delay / --line-dur. Without
+   data-state (no JS, or already on screen at load) the final state shows.
+   The text never hides: only the dots and the connector lines change.
+   Transitions live on the "play" state only, so arming is instant. */
+.method-steps[data-state="armed"] .step-fill { opacity: 0; }
+.method-steps[data-state="armed"] .step-line { clip-path: inset(0 0 100% 0); }
+
+.method-steps[data-state="play"] .step-fill {
+  opacity: 1;
+  transition: opacity 200ms ease var(--dot-delay, 0ms);
+}
+/* clip-path rather than scaleY: the corail → framboise gradient is revealed
+   in place instead of being squashed. inset(0), not none: none can't tween. */
+.method-steps[data-state="play"] .step-line {
+  clip-path: inset(0);
+  transition: clip-path var(--line-dur, 300ms) var(--ease-in-out) var(--line-delay, 0ms);
+}
+
+/* Mobile menu — always mounted (Navbar.tsx) so it can leave as well as arrive.
+   The whole layer fades over the page while its links and CTA come down 8px
+   from the bar they were opened from; the bar row itself stays put, so the
+   close cross lands exactly where the menu button was. One object, one timing:
+   open 200ms, close 150ms. The transition used is the destination state's:
+   opening shows the layer at once (visibility 0s) and fades it in; closing
+   fades it out and only then hides it (visibility delayed by 150ms).
+   data-instant (Escape) skips the animation: keyboard actions don't animate. */
+.mobile-menu {
+  transition: opacity 200ms var(--ease-out), visibility 0s;
+}
+.mobile-menu:not([data-open]) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms var(--ease-out), visibility 0s linear 150ms;
+}
+.mobile-menu .mobile-menu-content {
+  transition: transform 200ms var(--ease-out);
+}
+.mobile-menu:not([data-open]) .mobile-menu-content {
+  transform: translateY(-8px);
+  transition-duration: 150ms;
+}
+.mobile-menu[data-instant],
+.mobile-menu[data-instant] .mobile-menu-content {
+  transition: none;
+}
+
 /* Logo marquee — infinite horizontal scroll (track holds 2 copies → translate -50%). */
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -128,7 +198,26 @@ h1, h2, h3 {
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee { animation: none; }
+  /* Hero: no movement, no wave — the group fades in together. */
+  .hero-enter {
+    animation-name: fade-in;
+    animation-delay: 0ms;
+  }
+  /* Timeline: the sequence is the explanation, so keep the order (delays)
+     and jump from step to step instead of drawing between them. */
+  .method-steps[data-state="play"] .step-fill,
+  .method-steps[data-state="play"] .step-line {
+    transition-duration: 0s;
+  }
+  /* Mobile menu: keep the fade, drop the 8px drop. */
+  .mobile-menu:not([data-open]) .mobile-menu-content {
+    transform: none;
+  }
 }

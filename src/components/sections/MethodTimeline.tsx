@@ -1,3 +1,7 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
 const steps = [
   { title: 'Diagnostic', description: 'On identifie ensemble vos tâches chronophages' },
   { title: 'Proposition', description: 'Je vous propose la solution adaptée : automatisation, IA ou développement' },
@@ -5,21 +9,55 @@ const steps = [
   { title: 'Paiement', description: 'Vous ne payez le solde que quand vous êtes satisfait' },
 ]
 
+// Le fil allume les 4 étapes dans l'ordre (styles : .method-steps dans globals.css).
+// Chaque pastille s'allume 40 ms avant que son trait n'arrive, et les traits
+// raccourcissent (300 → 260 → 220 ms) : le fil accélère au lieu de battre la mesure.
+const thread = [
+  '[--dot-delay:0ms] [--line-delay:100ms] [--line-dur:300ms]',
+  '[--dot-delay:360ms] [--line-delay:440ms] [--line-dur:260ms]',
+  '[--dot-delay:660ms] [--line-delay:740ms] [--line-dur:220ms]',
+  '[--dot-delay:920ms]',
+]
+
 export default function MethodTimeline() {
+  const listRef = useRef<HTMLOListElement>(null)
+
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    // Déjà à l'écran (ou dépassée) au chargement : on garde l'état final, rien ne s'éteint sous les yeux.
+    if (list.getBoundingClientRect().top < window.innerHeight) return
+
+    list.dataset.state = 'armed'
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        list.dataset.state = 'play'
+        observer.disconnect()
+      },
+      // Se déclenche quand le haut de la liste atteint le dernier quart de l'écran.
+      { rootMargin: '0px 0px -25% 0px' }
+    )
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section aria-labelledby="method-heading" className="text-white py-16 lg:py-24">
       <div className="max-w-2xl mx-auto px-4">
         <h2 id="method-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
           Ma méthode en 4 étapes
         </h2>
-        <ol role="list" className="relative">
+        <ol ref={listRef} role="list" className="method-steps relative">
           {steps.map((step, i) => (
-            <li key={step.title} role="listitem" aria-label={`Étape ${i + 1} sur 4`} className="relative flex gap-6 pb-10 last:pb-0">
+            <li key={step.title} role="listitem" aria-label={`Étape ${i + 1} sur 4`} className={`relative flex gap-6 pb-10 last:pb-0 ${thread[i]}`}>
               {i < steps.length - 1 && (
-                <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary" />
+                <div className="step-line absolute left-5 top-10 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary" />
               )}
-              <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-heading font-semibold text-sm shrink-0">
-                {i + 1}
+              <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full border border-border-strong text-white font-heading font-semibold text-sm shrink-0">
+                {/* Pastille éteinte = simple contour ; le remplissage corail recouvre le contour une fois allumée. */}
+                <span aria-hidden className="step-fill absolute -inset-px rounded-full bg-primary" />
+                <span className="relative">{i + 1}</span>
               </div>
               <div className="pt-1.5">
                 <h3 className="font-heading font-semibold text-lg">{step.title}</h3>

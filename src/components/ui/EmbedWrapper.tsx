@@ -61,7 +61,8 @@ export default function EmbedWrapper({ src, title, height, fallbackMessage, fall
         height={height}
         loading="lazy"
         onLoad={handleLoad}
-        className={loaded ? '' : 'absolute inset-0 opacity-0'}
+        // Une fois chargé, le widget arrive en fondu à la place du bloc d'attente au lieu d'apparaître d'un coup.
+        className={`transition-opacity duration-200 ease-out ${loaded ? '' : 'absolute inset-0 opacity-0'}`}
         style={{ border: 'none' }}
       />
     </div>
