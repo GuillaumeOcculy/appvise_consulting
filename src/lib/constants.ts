@@ -12,6 +12,8 @@ export const SITE_NAME = 'Appvise Consulting'
 export const SITE_DESCRIPTION = 'Intégrateur IA & automatisation pour indépendants et TPE'
 export const LINKEDIN_URL = process.env.NEXT_PUBLIC_LINKEDIN_URL ?? ''
 export const YOUTUBE_URL = process.env.NEXT_PUBLIC_YOUTUBE_URL ?? ''
+export const INSTAGRAM_URL = process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? 'https://www.instagram.com/guillaumeocculy/'
+export const TIKTOK_URL = process.env.NEXT_PUBLIC_TIKTOK_URL ?? 'https://www.tiktok.com/@guillaume_occuly'
 
 // Cas clients non publiables : pages conservées (fichiers .mdx non supprimés) mais
 // redirigées en 301 vers l'accueil et exclues du listing /cas-clients + du sitemap.
