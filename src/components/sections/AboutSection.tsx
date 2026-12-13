@@ -30,7 +30,7 @@ export default function AboutSection() {
             Guillaume Occuly
           </h2>
           <p className="text-white/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
-            Développeur web depuis plus de 10 ans et double certifié n8n, j&apos;intègre l&apos;IA et l&apos;automatisation chez les indépendants et TPE : automatiser ce qui peut l&apos;être, développer sur-mesure ce qui ne peut pas — et ne jamais intégrer l&apos;IA pour le principe, seulement là où elle rapporte du temps ou des clients.
+            Développeur web depuis plus de 10 ans et double certifié n8n, j&apos;automatise les process des indépendants et des TPE. Ce qui peut l&apos;être, je l&apos;automatise. Ce qui ne peut pas, je le développe sur-mesure. Et l&apos;IA, jamais pour le principe : seulement là où elle rapporte du temps ou des clients.
           </p>
         </div>
 

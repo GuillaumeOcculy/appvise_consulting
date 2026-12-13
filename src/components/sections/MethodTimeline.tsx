@@ -3,10 +3,10 @@
 import { useEffect, useRef } from 'react'
 
 const steps = [
-  { title: 'Diagnostic', description: 'On identifie ensemble vos tâches chronophages' },
-  { title: 'Proposition', description: 'Je vous propose la solution adaptée : automatisation, IA ou développement' },
-  { title: 'Réalisation', description: 'Je construis, vous validez à chaque étape' },
-  { title: 'Paiement', description: 'Vous ne payez le solde que quand vous êtes satisfait' },
+  { title: 'Diagnostic', description: 'On identifie ensemble ce qui se répète dans votre semaine. Vous recevez le diagnostic par écrit sous 48 h.' },
+  { title: 'Proposition', description: 'Je vous dis ce qui s\'automatise simplement, ce qui demande de l\'IA, et ce qu\'il vaut mieux laisser tel quel.' },
+  { title: 'Réalisation', description: 'Je construis, vous validez à chaque étape.' },
+  { title: 'Paiement', description: 'Vous ne réglez le solde que lorsque l\'outil fait ce qu\'on a défini. Six mois après, on fait le point ensemble.' },
 ]
 
 // Le fil allume les 4 étapes dans l'ordre (styles : .method-steps dans globals.css).

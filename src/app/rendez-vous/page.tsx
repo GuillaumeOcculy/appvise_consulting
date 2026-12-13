@@ -1,55 +1,85 @@
 import { createMetadata } from '@/lib/metadata'
 import { ZCAL_URL, CONTACT_EMAIL } from '@/lib/constants'
+import { BOOKING_AUDIENCES, type BookingAudience } from '@/lib/booking'
 import EmbedWrapper from '@/components/ui/EmbedWrapper'
 import TrackRendezVous from './TrackRendezVous'
 
 export const metadata = createMetadata({
-  title: 'Réserver un appel gratuit',
-  description: '30 minutes pour identifier vos tâches chronophages et vous proposer la solution adaptée. Gratuit, sans engagement.',
+  title: 'Réserver un diagnostic gratuit',
+  description: '30 minutes en visio pour repérer ce qui peut tourner sans vous et par quoi commencer. Diagnostic écrit sous 48 h. Gratuit, sans engagement.',
   path: '/rendez-vous',
 })
 
-const steps = [
-  {
-    title: 'Choisissez votre créneau',
-    description: 'Sélectionnez le moment qui vous convient directement dans le calendrier ci-dessous.',
-  },
-  {
-    title: 'Reçois la confirmation',
-    description: 'Vous recevez un email de confirmation avec le lien de visioconférence.',
-  },
-  {
-    title: 'On échange 30 minutes',
-    description: 'On identifie ensemble vos tâches chronophages et la solution adaptée à votre situation.',
-  },
-]
+// Le texte suit la page d'où vient le visiteur (?pour=avocats, ?pour=geometres) :
+// un avocat réserve un appel de cadrage pour son site, pas un diagnostic d'automatisation.
+type Variant = {
+  title: string
+  intro: string
+  note: string
+  call: string
+}
 
-export default function RendezVousPage() {
+const variants: Record<BookingAudience | 'default', Variant> = {
+  default: {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me décrivez votre semaine. Je vous dis ce qui peut tourner sans vous, ce qui ne vaut pas la peine d\'être automatisé, et par quoi commencer. Vous recevez le tout par écrit sous 48 h.',
+    note: 'Pas de démonstration commerciale. Si rien ne mérite d\'être automatisé chez vous, je vous le dis.',
+    call: 'Vous me décrivez votre semaine, je pose des questions. Le diagnostic écrit arrive sous 48 h.',
+  },
+  avocats: {
+    title: 'Votre appel de cadrage en 30 minutes',
+    intro: 'On passe en revue vos spécialités, votre barreau et vos objectifs. Vous recevez ensuite un devis précis : le prix annoncé est le prix payé.',
+    note: 'Gratuit et sans engagement. Vous repartez au minimum avec une vision claire de ce qu\'un site peut apporter à votre cabinet.',
+    call: 'On cadre votre projet : spécialités, barreau, objectifs. Le devis précis suit l\'appel.',
+  },
+  geometres: {
+    title: 'Votre appel découverte en 30 minutes',
+    intro: 'On regarde ensemble vos prestations, votre zone d\'intervention et votre visibilité actuelle. Vous recevez ensuite un devis précis.',
+    note: 'Gratuit et sans engagement. Tout se fait à distance, en visio.',
+    call: 'On clarifie vos prestations, votre zone et vos objectifs. Le devis précis suit l\'appel.',
+  },
+}
+
+export default async function RendezVousPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pour?: string | string[] }>
+}) {
+  const { pour } = await searchParams
+  const audience = BOOKING_AUDIENCES.find((a) => a === pour)
+  const v = variants[audience ?? 'default']
+
+  const steps = [
+    {
+      title: 'Choisissez votre créneau',
+      description: 'Sélectionnez le moment qui vous convient dans le calendrier ci-dessus.',
+    },
+    {
+      title: 'Recevez la confirmation',
+      description: 'Vous recevez un e-mail de confirmation avec le lien de visioconférence.',
+    },
+    {
+      title: 'On échange 30 minutes',
+      description: v.call,
+    },
+  ]
+
   return (
     <div className="text-white py-24 lg:py-32">
       <TrackRendezVous />
       <div className="max-w-3xl mx-auto px-4">
         <h1 className="font-heading font-semibold text-3xl md:text-4xl">
-          Réserver un appel gratuit
+          {v.title}
         </h1>
         <p className="text-text-muted text-lg mt-4">
-          30 minutes pour identifier vos tâches chronophages et vous proposer la solution adaptée.
-          Gratuit, sans engagement.
+          {v.intro}
+        </p>
+        <p className="text-white/85 mt-3">
+          {v.note}
         </p>
 
-        <ol className="grid gap-6 sm:grid-cols-3 mt-10">
-          {steps.map((step, index) => (
-            <li key={step.title} className="bg-surface border border-border rounded-xl p-6">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-white font-heading font-semibold">
-                {index + 1}
-              </span>
-              <h2 className="font-heading font-semibold text-base mt-4">{step.title}</h2>
-              <p className="text-text-muted text-sm mt-2">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-12">
+        {/* Le calendrier d'abord : c'est l'action de la page. Le déroulé vient après. */}
+        <div className="mt-10">
           <h2 className="font-heading font-semibold text-xl mb-4">Choisissez votre créneau</h2>
           <div className="bg-paper rounded-2xl p-2 sm:p-3 shadow-[0_24px_64px_rgba(2,2,7,0.55)] overflow-hidden">
             <EmbedWrapper
@@ -61,6 +91,19 @@ export default function RendezVousPage() {
             />
           </div>
         </div>
+
+        <h2 className="font-heading font-semibold text-xl mt-12 mb-4">Comment ça se passe</h2>
+        <ol className="grid gap-6 sm:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.title} className="bg-surface border border-border rounded-xl p-6">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-white font-heading font-semibold">
+                {index + 1}
+              </span>
+              <h3 className="font-heading font-semibold text-base mt-4">{step.title}</h3>
+              <p className="text-text-muted text-sm mt-2">{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   )

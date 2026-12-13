@@ -5,7 +5,7 @@ const blocks = [
   },
   {
     title: 'Plus vous réussissez, pire c\'est.',
-    body: 'Chaque nouveau client, c\'est plus d\'administratif. Vous finissez par refuser des missions — pas faute de demande, faute de temps.',
+    body: 'Chaque nouveau client, c\'est plus d\'administratif. Vous finissez par refuser des missions. Pas faute de demande : faute de temps.',
   },
   {
     title: 'Et des choses passent à la trappe.',
@@ -37,7 +37,7 @@ export default function ProblemSection() {
 
         <div className="max-w-2xl mx-auto text-center mt-12 space-y-4">
           <p className="text-white/85 text-lg leading-relaxed">
-            Vous le savez : il faudrait que tout ça tourne sans vous. Mais vous n&apos;avez pas le temps de vous y mettre — et l&apos;idée d&apos;un outil de plus à apprendre vous épuise d&apos;avance.
+            Vous le savez : il faudrait que tout ça tourne sans vous. Mais vous n&apos;avez pas le temps de vous y mettre, et l&apos;idée d&apos;un outil de plus à apprendre vous épuise d&apos;avance.
           </p>
           <p className="text-white/85 text-lg leading-relaxed">
             Et si vous avez déjà essayé quelque chose qui a fini oublié dans un coin : <span className="text-primary">ce n&apos;est pas vous, le problème.</span>

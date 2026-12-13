@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
+import Button from '@/components/ui/Button'
 import CheckItem from '@/components/ui/CheckItem'
 
 export default function GuaranteeBlock() {
@@ -9,20 +10,25 @@ export default function GuaranteeBlock() {
           <ShieldCheck size={56} className="text-primary" />
         </div>
         <h2 id="guarantee-heading" className="font-heading font-semibold text-2xl md:text-4xl">
-          Vous ne payez que si le résultat vous convient.
+          Vous ne réglez le solde que lorsque l&apos;outil fait ce qu&apos;on a défini ensemble.
         </h2>
-        <p className="text-white/80 mt-4 text-lg">
-          La plupart des prestataires encaissent, livrent, et disparaissent. Moi, je prends le risque à votre place.
+        <p className="text-white/80 mt-4 text-lg leading-relaxed">
+          Avant de commencer, on écrit ce que l&apos;outil doit faire, cas par cas, et le prix est fixé. À la livraison, on vérifie chaque point ensemble. Tant qu&apos;un point ne fonctionne pas, je corrige sans frais.
         </p>
         <div className="text-left inline-block mt-8 space-y-3">
-          <CheckItem>Acompte de 30% pour démarrer</CheckItem>
-          <CheckItem>Le solde, seulement quand vous êtes satisfait</CheckItem>
-          <CheckItem>Itérations illimitées incluses</CheckItem>
-          <CheckItem>Aucun engagement au-delà du projet</CheckItem>
+          <CheckItem>Périmètre écrit et prix fixe avant de commencer</CheckItem>
+          <CheckItem>Acompte au démarrage, solde à la livraison vérifiée</CheckItem>
+          <CheckItem>Rendez-vous d&apos;ajustement inclus six mois après</CheckItem>
+          <CheckItem>Toute nouvelle demande est chiffrée à part, avant d&apos;être faite</CheckItem>
         </div>
         <p className="text-white/80 mt-8 text-lg leading-relaxed border-t border-border pt-8">
           Et ce qui me convient, à moi, ce n&apos;est pas que vous payiez. C&apos;est que <span className="text-primary">six mois plus tard,</span> l&apos;outil fasse encore partie de votre quotidien.
         </p>
+        <div className="mt-8">
+          <Button variant="primary" href="/rendez-vous">
+            Réserver mon diagnostic gratuit
+          </Button>
+        </div>
       </div>
     </section>
   )

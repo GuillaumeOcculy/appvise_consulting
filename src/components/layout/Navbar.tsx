@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Button from '@/components/ui/Button'
+import { bookingHref, isLandingPage } from '@/lib/booking'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -80,10 +81,12 @@ export default function Navbar() {
 
   // Sur les landing pages métier (/avocats, /geometres), on masque le
   // raccourci "Diagnostic" pour concentrer la navigation sur le CTA d'appel.
-  const hideDiagnostic = pathname === '/avocats' || pathname === '/geometres'
+  const hideDiagnostic = isLandingPage(pathname)
   const navLinks: { label: string; href: string; external?: boolean }[] = hideDiagnostic
     ? []
-    : [{ label: 'Diagnostic', href: '/quiz' }]
+    : [{ label: 'Quiz (2 min)', href: '/quiz' }]
+  // Depuis une page métier, /rendez-vous parle du site à cadrer, pas d'automatisation.
+  const booking = bookingHref(pathname)
 
   return (
     <>
@@ -127,7 +130,7 @@ export default function Navbar() {
                 </Link>
               )
             )}
-            <Button variant="primary" size="sm" href="/rendez-vous">
+            <Button variant="primary" size="sm" href={booking}>
               Appel gratuit
             </Button>
           </div>
@@ -213,7 +216,7 @@ export default function Navbar() {
         </div>
 
         <div className="mobile-menu-content p-4">
-          <Button variant="primary" href="/rendez-vous" className="w-full" onClick={() => setMenuOpen(false)}>
+          <Button variant="primary" href={booking} className="w-full" onClick={() => setMenuOpen(false)}>
             Appel gratuit
           </Button>
         </div>

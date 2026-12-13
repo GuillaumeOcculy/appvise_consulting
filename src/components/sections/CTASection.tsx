@@ -8,14 +8,14 @@ export default function CTASection() {
           Parlons de votre projet.
         </h2>
         <p className="text-text-muted mt-4 text-lg">
-          Appel gratuit &middot; 30 min &middot; Sans engagement
+          Diagnostic gratuit &middot; 30 min &middot; Écrit sous 48&nbsp;h &middot; Sans engagement
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
           <Button variant="primary" href="/rendez-vous">
-            Réserver un créneau
+            Réserver mon diagnostic gratuit
           </Button>
           <Button variant="secondary" href="/quiz">
-            Faire le diagnostic
+            Faire le quiz (2 min)
           </Button>
         </div>
       </div>

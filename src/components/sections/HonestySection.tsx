@@ -1,9 +1,9 @@
 import { X } from 'lucide-react'
 
 const items = [
-  'Pas de devis surprise — vous savez exactement ce que vous payez avant de commencer',
-  'Pas de livraison bâclée — itérations illimitées jusqu\'à votre satisfaction',
-  'Pas de jargon technique — on parle résultats, pas technologies',
+  'Pas de devis surprise : vous connaissez le périmètre et le prix avant de commencer',
+  'Pas de livraison bâclée : je corrige sans frais tant que l\'outil ne fait pas ce qu\'on a défini ensemble',
+  'Pas de jargon technique : on parle résultats, pas technologies',
 ]
 
 export default function HonestySection() {
