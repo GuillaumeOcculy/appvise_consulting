@@ -4,8 +4,8 @@ import Badge from '@/components/ui/Badge'
 const badges = [
   { icon: Award, label: '+10 ans d\'exp' },
   { icon: BadgeCheck, label: 'Double certif n8n' },
-  { icon: ShieldCheck, label: 'Paiement à la satisfaction' },
-  { icon: Phone, label: 'Appel gratuit' },
+  { icon: ShieldCheck, label: 'Solde à la livraison vérifiée' },
+  { icon: Phone, label: 'Diagnostic écrit sous 48 h' },
   { icon: User, label: 'Un seul interlocuteur' },
 ]
 

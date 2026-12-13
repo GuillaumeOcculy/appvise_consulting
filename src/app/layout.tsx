@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: 'Appvise Consulting — Intégrateur IA & automatisation pour indépendants et TPE',
     template: '%s | Appvise Consulting',
   },
-  description: 'Intégration IA et automatisation pour indépendants et TPE. Un seul interlocuteur, de l\'audit gratuit à la livraison — et un seul critère de succès : que vous utilisiez encore l\'outil dans 6 mois.',
+  description: 'J\'automatise ce qui se répète dans votre activité, avec ou sans IA. Un seul interlocuteur, du diagnostic gratuit à la livraison, et un seul critère de succès : que vous utilisiez encore l\'outil dans 6 mois.',
   openGraph: {
     siteName: 'Appvise Consulting',
     type: 'website',

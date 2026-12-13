@@ -22,13 +22,17 @@ const EXTRA_SPECIALITY_PRICE = '200' // page spécialité supplémentaire, € H
 // « Moins de X heures de votre temps » — calibré sur le process réel :
 // cadrage ~1 h + validation maquette/contenus ~1 h + relecture finale ~45 min.
 const CLIENT_TIME = '3 heures'
+// Délai annoncé partout sur la page : mise en ligne après l'appel de cadrage.
+const DELIVERY = '3 semaines'
+// /rendez-vous adapte son texte à la page d'origine.
+const BOOKING_HREF = '/rendez-vous?pour=avocats'
 // ───────────────────────────────────────────────────────────────────
 
 const baseMetadata = createMetadata({
   title:
     'Création de site internet pour avocat — conforme au RIN, déclaré à votre Ordre | Appvise Consulting',
   description:
-    "Un site conforme et respectueux de votre déontologie, accompagné jusqu'à la déclaration à votre Conseil de l'Ordre. Développement sur-mesure, forfait fixe, délai annoncé et respecté.",
+    "Un site conforme et respectueux de votre déontologie, accompagné jusqu'à la déclaration à votre Conseil de l'Ordre. Développement sur-mesure, forfait fixe, mise en ligne sous 3 semaines après le cadrage.",
   path: '/avocats',
 })
 
@@ -69,17 +73,17 @@ const solutionBlocks = [
   {
     icon: Coins,
     title: 'Transparence quant aux honoraires',
-    body: 'Temps passé ou forfait : votre mode de facturation et vos modalités de paiement expliqués simplement. L’une des premières questions de vos clients — et un facteur de confiance.',
+    body: 'Temps passé ou forfait : votre mode de facturation et vos modalités de paiement expliqués simplement. L’une des premières questions de vos clients, et un facteur de confiance.',
   },
   {
     icon: Newspaper,
     title: 'Actualité & veille juridique',
-    body: 'Vos affaires relayées dans la presse d’un côté, vos parutions, travaux de recherche et d’enseignement de l’autre — présentés dans le respect du secret professionnel et des règles de communication et de publicité.',
+    body: 'Vos affaires relayées dans la presse d’un côté, vos parutions, travaux de recherche et d’enseignement de l’autre, présentés dans le respect du secret professionnel et des règles de communication et de publicité.',
   },
   {
     icon: CalendarClock,
     title: 'Accessibilité & disponibilité',
-    body: 'Coordonnées, plan d’accès, formulaire de contact conforme RGPD. En option : prise de rendez-vous en ligne avec consultation prépayée — le client réserve directement depuis le site, selon vos disponibilités.',
+    body: 'Coordonnées, plan d’accès, formulaire de contact conforme RGPD. En option : prise de rendez-vous en ligne avec consultation prépayée. Le client réserve directement depuis le site, selon vos disponibilités.',
   },
   {
     icon: Search,
@@ -113,7 +117,7 @@ const rinChecklist = [
   {
     title: 'Nom de domaine conforme',
     article: 'art. 10.5',
-    body: 'Il comporte votre nom ou celui du cabinet. Les noms de domaine génériques évoquant un domaine du droit (type « avocat-divorce-ville.fr ») sont interdits — on choisit le vôtre ensemble dès le cadrage.',
+    body: 'Il comporte votre nom ou celui du cabinet. Les noms de domaine génériques évoquant un domaine du droit (type « avocat-divorce-ville.fr ») sont interdits : on choisit le vôtre ensemble dès le cadrage.',
   },
   {
     title: 'Mentions obligatoires présentes',
@@ -148,7 +152,7 @@ const rinChecklist = [
   {
     title: 'Déclaration à l’Ordre préparée',
     article: 'art. 10.5',
-    body: 'À la mise en ligne, l’information au conseil de l’Ordre et la communication du nom de domaine sont préparées pour vous — une formalité simple, faite correctement.',
+    body: 'À la mise en ligne, l’information au conseil de l’Ordre et la communication du nom de domaine sont préparées pour vous. Une formalité simple, faite correctement.',
   },
 ]
 
@@ -163,12 +167,12 @@ const reasons = [
   },
   {
     title: 'Transparence : prix et résultats',
-    body: 'Devis précis et concis, forfait fixe et non négociable, délai annoncé et respecté. Vous savez ce que vous payez, ce que vous recevez, et quand.',
+    body: 'Devis précis et concis, forfait fixe et non négociable, mise en ligne sous 3 semaines après le cadrage. Vous savez ce que vous payez, ce que vous recevez, et quand.',
   },
 ]
 
 const seoSteps = [
-  'Une page dédiée par domaine d’intervention — la structure que Google attend pour ces recherches',
+  'Une page dédiée par domaine d’intervention : la structure que Google attend pour ces recherches',
   'Fiche Google Business Profile créée ou optimisée (horaires, spécialités, lien vers le site)',
   'Base technique rapide et propre, balises et données structurées en place',
   'Suivi des visites mensuelles et des contacts entrants via le site',
@@ -186,6 +190,7 @@ const methodSteps = [
   },
   {
     title: 'Développement & mise en ligne',
+    aside: 'sous 3 semaines',
     body: 'Site développé sur-mesure, testé, mis en ligne sur hébergement européen. Fiche Google configurée.',
   },
   {
@@ -197,19 +202,23 @@ const methodSteps = [
 const faq = [
   {
     q: 'Mon Ordre doit-il valider le site avant sa mise en ligne ?',
-    a: 'Non. Le RIN n’organise pas de validation préalable : il impose d’informer le conseil de l’Ordre et de lui communiquer le nom de domaine (art. 10.5). Un site conçu selon le RIN écarte le risque en amont. Si l’Ordre demande malgré tout une modification, elle est incluse dans le forfait — et vous ne réglez le solde qu’une fois le site conforme et mis en ligne.',
+    a: 'Non. Le RIN n’organise pas de validation préalable : il impose d’informer le conseil de l’Ordre et de lui communiquer le nom de domaine (art. 10.5). Un site conçu selon le RIN écarte le risque en amont. Si l’Ordre demande malgré tout une modification, elle est incluse dans le forfait, et vous ne réglez le solde qu’une fois le site conforme et mis en ligne.',
+  },
+  {
+    q: 'Combien de temps avant la mise en ligne ?',
+    a: 'Votre site est en ligne sous 3 semaines après l’appel de cadrage, selon votre rapidité à valider la maquette et les contenus.',
   },
   {
     q: 'C’est un site fait à partir d’un modèle tout prêt ?',
-    a: 'Non. Chaque site est développé sur-mesure et personnalisé : plus rapide, plus sécurisé, sans dépendre d’outils génériques à maintenir. Un site conçu pour durer — pas pour être refait dans deux ans.',
+    a: 'Non. Chaque site est développé sur-mesure et personnalisé : plus rapide, plus sécurisé, sans dépendre d’outils génériques à maintenir. Un site conçu pour durer, pas pour être refait dans deux ans.',
   },
   {
     q: 'Combien de temps pour être visible sur Google ?',
-    a: 'Le site est indexé en quelques jours et livré avec des fondations saines : une page par spécialité, fiche Google Business, base technique rapide. Le positionnement dépend ensuite de la concurrence locale et du contenu publié dans la durée — aucun prestataire sérieux ne peut garantir une position.',
+    a: 'Le site est indexé en quelques jours et livré avec des fondations saines : une page par spécialité, fiche Google Business, base technique rapide. Le positionnement dépend ensuite de la concurrence locale et du contenu publié dans la durée : aucun prestataire sérieux ne peut garantir une position.',
   },
   {
     q: 'Mes parutions presse servent-elles à quelque chose ?',
-    a: 'Oui — à condition que l’article renvoie vers votre site. Un lien depuis un grand média compte plus pour Google que des milliers d’abonnés sur les réseaux. Le site est conçu pour valoriser vos parutions, et je vous explique le réflexe à adopter lors de vos prochaines interviews pour que ces citations travaillent pour votre référencement.',
+    a: 'Oui, à condition que l’article renvoie vers votre site. Un lien depuis un grand média compte plus pour Google que des milliers d’abonnés sur les réseaux. Le site est conçu pour valoriser vos parutions, et je vous explique le réflexe à adopter lors de vos prochaines interviews pour que ces citations travaillent pour votre référencement.',
   },
   {
     q: 'Qui rédige les contenus ?',
@@ -261,23 +270,21 @@ export default function AvocatsPage() {
             id="hero-heading"
             className={`${heroEnter.title} font-heading font-semibold text-[32px] md:text-[44px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] mt-6`}
           >
-            Le site de votre cabinet, conforme au RIN, pensé pour le{' '}
-            <span className="text-primary">développement de votre clientèle.</span>
+            Un site d&apos;avocat conforme au RIN, pour{' '}
+            <span className="text-primary">moins de {CLIENT_TIME} de votre temps.</span>
           </h1>
-          <div className={`${heroEnter.body} text-text-muted text-lg mt-6 max-w-2xl mx-auto space-y-1`}>
-            <p>— Conçu selon les règles du RIN</p>
-            <p>
-              — Accompagnement jusqu&apos;à la déclaration à votre Conseil de
-              l&apos;Ordre
-            </p>
-          </div>
-          {/* Même temps que les deux points ci-dessus : ils se lisent comme un seul bloc. */}
+          <p className={`${heroEnter.body} text-text-muted text-lg mt-6 max-w-2xl mx-auto`}>
+            {PACK_PRICE && <>Forfait fixe de {PACK_PRICE} € HT. </>}
+            Je rédige, je développe, je prépare la déclaration à votre Ordre.
+            Vous validez deux fois.
+          </p>
+          {/* Même temps que le paragraphe ci-dessus : ils se lisent comme un seul bloc. */}
           <p className={`${heroEnter.body} text-text-faint text-[15px] mt-6 max-w-2xl mx-auto leading-relaxed`}>
             Construit sur les mots-clés essentiels des moteurs de recherche :
             spécialité · ville · contentieux · notion juridique
           </p>
           <div className={`${heroEnter.actions} flex flex-col sm:flex-row gap-4 justify-center mt-10`}>
-            <Button variant="primary" href="/rendez-vous">
+            <Button variant="primary" href={BOOKING_HREF}>
               Réserver un appel gratuit
             </Button>
             <Button variant="secondary" href="#offre">
@@ -285,7 +292,7 @@ export default function AvocatsPage() {
             </Button>
           </div>
           <p className={`${heroEnter.note} text-text-faint text-sm mt-6 max-w-xl mx-auto`}>
-            Offre et contenus construits avec des avocats en exercice —
+            Offre et contenus construits avec des avocats en exercice,
             jusqu&apos;au vocabulaire.
           </p>
         </div>
@@ -293,10 +300,10 @@ export default function AvocatsPage() {
         <div className="max-w-4xl mx-auto px-4 mt-14">
           <ul className={`${heroEnter.note} flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-text-muted`}>
             {[
-              '14 ans de développement',
+              'Plus de 10 ans de développement',
               'Conformité RIN intégrée',
               'Solde à la mise en ligne conforme',
-              'Forfait fixe, délai respecté',
+              `Forfait fixe, en ligne sous ${DELIVERY}`,
             ].map((item, i) => (
               <li key={item} className="flex items-center gap-3">
                 {i > 0 && (
@@ -323,7 +330,7 @@ export default function AvocatsPage() {
               id="reasons-heading"
               className="font-heading font-semibold text-2xl md:text-4xl mt-4"
             >
-              Trois raisons de nous confier votre site.
+              Trois raisons de me confier votre site.
             </h2>
           </div>
 
@@ -344,6 +351,12 @@ export default function AvocatsPage() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Button variant="primary" href={BOOKING_HREF}>
+              Réserver un appel gratuit
+            </Button>
           </div>
         </div>
       </section>
@@ -366,8 +379,8 @@ export default function AvocatsPage() {
             </h2>
             <p className="text-text-muted text-lg mt-4">
               Chaque avocat a ses attentes et son positionnement. Chaque site est
-              donc développé sur-mesure et personnalisé — pas un modèle tout fait
-              — autour de ce que vos clients recherchent réellement quand ils
+              donc développé sur-mesure et personnalisé, sans modèle tout fait,
+              autour de ce que vos clients recherchent réellement quand ils
               choisissent un avocat.
             </p>
           </div>
@@ -532,19 +545,19 @@ export default function AvocatsPage() {
           <p className="text-text-faint text-sm max-w-2xl mx-auto mt-6 text-center leading-relaxed">
             Le positionnement dépend ensuite de la concurrence locale et du
             contenu publié dans la durée. Le site vous donne des fondations
-            saines — pas une promesse de première position.
+            saines, pas une promesse de première position.
           </p>
 
-          <figure className="bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
-            <blockquote className="font-heading font-semibold text-xl md:text-2xl leading-snug text-white">
-              « Un site : développement de clientèle, évolution de carrière,
-              prospérité. »
-            </blockquote>
+          <div className="bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+            <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-white">
+              Un site : développement de clientèle, évolution de carrière,
+              prospérité.
+            </p>
             <span
               aria-hidden
               className="accent-dot absolute bottom-6 right-6"
             />
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -567,8 +580,7 @@ export default function AvocatsPage() {
                 Moins de {CLIENT_TIME} de votre temps, du cadrage à la mise en
                 ligne.
               </span>{' '}
-              Un entretien, deux validations par vos soins. Le reste, c&apos;est
-              notre travail.
+              Un entretien, deux validations par vos soins. Le reste, je m&apos;en charge.
             </p>
           </div>
           <ol role="list" className="relative">
@@ -620,8 +632,7 @@ export default function AvocatsPage() {
             </h2>
             <p className="text-text-muted text-lg mt-4">
               Pas de facturation au temps passé, pas de dépassement : un
-              périmètre défini ensemble, un prix fixe, un délai annoncé et
-              respecté.
+              périmètre défini ensemble, un prix fixe, une mise en ligne sous {DELIVERY} après le cadrage.
             </p>
           </div>
 
@@ -650,7 +661,7 @@ export default function AvocatsPage() {
               </CheckItem>
               <CheckItem>
                 <span className="text-white/85">
-                  Vos spécialités mises en avant — jusqu&apos;à 3 pages dédiées
+                  Vos spécialités mises en avant : jusqu&apos;à 3 pages dédiées
                   incluses
                 </span>
               </CheckItem>
@@ -673,7 +684,7 @@ export default function AvocatsPage() {
             <div className="border-t border-border mt-8 pt-6">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                 <p className="font-heading font-semibold text-white">
-                  Option — Prise de rendez-vous en ligne
+                  Option : prise de rendez-vous en ligne
                 </p>
                 <p className="font-heading font-semibold text-primary shrink-0">
                   + {BOOKING_OPTION_PRICE} € <span className="text-sm">HT</span>
@@ -695,23 +706,23 @@ export default function AvocatsPage() {
                   Page spécialité supplémentaire
                   <span className="text-white/80">
                     {' '}
-                    — {EXTRA_SPECIALITY_PRICE} € HT
+                    : {EXTRA_SPECIALITY_PRICE} € HT
                   </span>
                 </li>
                 <li>
                   Rédaction d&apos;articles / veille juridique dans la durée
-                  <span className="text-white/80"> — sur devis</span>
+                  <span className="text-white/80"> : sur devis</span>
                 </li>
               </ul>
             </div>
 
             <p className="text-sm text-text-faint mt-8">
-              Devis précis et concis après l&apos;appel de cadrage — le prix
+              Devis précis et concis après l&apos;appel de cadrage : le prix
               annoncé est le prix payé.
             </p>
 
             <div className="mt-8">
-              <Button variant="primary" href="/rendez-vous">
+              <Button variant="primary" href={BOOKING_HREF}>
                 Obtenir mon devis précis en 30 minutes
               </Button>
             </div>
@@ -742,7 +753,7 @@ export default function AvocatsPage() {
             sont incluses dans le forfait : vous ne payez pas deux fois, et vous
             ne réglez pas le solde tant que le site n&apos;est pas conforme et
             publié. C&apos;est le fonctionnement d&apos;Appvise sur tous les
-            projets — les avocats n&apos;y font pas exception.
+            projets : les avocats n&apos;y font pas exception.
           </p>
         </div>
       </section>
@@ -761,7 +772,7 @@ export default function AvocatsPage() {
             className="w-40 h-40 rounded-full mx-auto object-cover"
           />
           <div className="mt-6">
-            <Eyebrow>Qui sommes-nous</Eyebrow>
+            <Eyebrow>Votre interlocuteur</Eyebrow>
           </div>
           <h2
             id="about-heading"
@@ -772,8 +783,8 @@ export default function AvocatsPage() {
           <p className="text-white/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
             Appvise Consulting accompagne les entreprises sur le développement
             sur-mesure, l&apos;automatisation et l&apos;IA. Votre projet est
-            piloté par Guillaume Occuly, 14 ans de développement : vous parlez
-            directement à la personne qui conçoit votre site — pas à un
+            piloté par Guillaume Occuly, plus de 10 ans de développement : vous parlez
+            directement à la personne qui conçoit votre site, pas à un
             commercial qui transmet à un prestataire.
           </p>
         </div>
@@ -826,11 +837,11 @@ export default function AvocatsPage() {
           </h2>
           <p className="text-text-muted mt-4 text-lg max-w-2xl mx-auto">
             30 minutes pour cadrer votre projet : vos spécialités, votre barreau,
-            vos objectifs. Sans engagement — vous repartez au minimum avec une
+            vos objectifs. Sans engagement : vous repartez au minimum avec une
             vision claire de ce qu&apos;un site peut vous apporter.
           </p>
           <div className="flex justify-center mt-10">
-            <Button variant="primary" href="/rendez-vous">
+            <Button variant="primary" href={BOOKING_HREF}>
               Réserver un appel gratuit
             </Button>
           </div>

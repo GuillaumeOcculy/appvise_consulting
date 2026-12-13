@@ -24,6 +24,9 @@ const PACK_PRICE: string | null = '2 000' // prix ferme HT ; `null` → « commu
 const BOOKING_OPTION_PRICE = '500' // option prise de RDV en ligne avec acompte, € HT
 // ───────────────────────────────────────────────────────────────────
 
+// /rendez-vous adapte son texte à la page d'origine.
+const BOOKING_HREF = '/rendez-vous?pour=geometres'
+
 const CASE_TESTIMONIAL =
   "J'ai pu disposer rapidement d'un site professionnel pour présenter mon activité et permettre à mes clients de me contacter facilement. Sans cet accompagnement, la création du site aurait été plus complexe et plus longue. Le processus a été clair et rassurant dès le départ, et j'utilise le site tous les jours."
 
@@ -55,7 +58,7 @@ function Eyebrow({ children, className = '' }: { children: React.ReactNode; clas
 const painPoints = [
   {
     title: 'Vous êtes invisible face aux gros cabinets',
-    body: 'Quand un particulier tape « géomètre bornage + votre ville », il tombe sur les cabinets régionaux ou les annuaires. Sans site optimisé, vous n’existez pas dans cette recherche — même si vous êtes le plus proche et le plus disponible.',
+    body: 'Quand un particulier tape « géomètre bornage + votre ville », il tombe sur les cabinets régionaux ou les annuaires. Sans site optimisé, vous n’existez pas dans cette recherche, même si vous êtes le plus proche et le plus disponible.',
   },
   {
     title: 'Les demandes de devis vous font perdre des heures',
@@ -81,12 +84,12 @@ const solutionBlocks = [
   {
     icon: CalendarCheck,
     title: 'Une prise de rendez-vous en ligne',
-    body: 'Vos disponibilités sont visibles, le client réserve son créneau — avec acompte en ligne si vous le souhaitez. Fini le ping-pong téléphonique.',
+    body: 'Vos disponibilités sont visibles, le client réserve son créneau, avec acompte en ligne si vous le souhaitez. Fini le ping-pong téléphonique. Proposé en option.',
   },
   {
     icon: Users,
     title: 'Une section pour vos prescripteurs',
-    body: 'Notaires, architectes, promoteurs et collectivités représentent une part importante de vos dossiers. Une page dédiée leur montre que vous êtes structuré pour travailler avec eux.',
+    body: 'Notaires, architectes, promoteurs et collectivités représentent une part importante de vos dossiers. Une page dédiée leur montre que vous êtes structuré pour travailler avec eux. Proposé en option.',
   },
 ]
 
@@ -94,7 +97,7 @@ const complianceCards = [
   {
     icon: FileCheck,
     title: 'Contenu conforme',
-    body: 'Information strictement factuelle sur votre activité de géomètre-expert, ton sobre, sans comparaison ni démarchage — les formulations sont pensées ainsi dès la première maquette.',
+    body: 'Information strictement factuelle sur votre activité de géomètre-expert, ton sobre, sans comparaison ni démarchage : les formulations sont pensées ainsi dès la première maquette.',
   },
   {
     icon: Landmark,
@@ -104,7 +107,7 @@ const complianceCards = [
   {
     icon: ShieldCheck,
     title: 'Communication préalable',
-    body: 'Vous repartez avec un dossier prêt à transmettre à votre conseil régional. Et je vous accompagne s’il a des questions — vous n’avez pas à devenir juriste de votre propre communication.',
+    body: 'Vous repartez avec un dossier prêt à transmettre à votre conseil régional. Et je vous accompagne s’il a des questions : vous n’avez pas à devenir juriste de votre propre communication.',
   },
 ]
 
@@ -138,7 +141,7 @@ const methodSteps = [
   },
   {
     title: 'Formation et prise en main',
-    body: 'Tutoriels vidéo personnalisés pour piloter votre site au quotidien — suivi des demandes, gestion des rendez-vous. Pour faire évoluer le site, je prends le relais.',
+    body: 'Tutoriels vidéo personnalisés pour piloter votre site au quotidien : suivi des demandes, gestion des rendez-vous. Pour faire évoluer le site, je prends le relais.',
   },
 ]
 
@@ -161,7 +164,7 @@ const faq = [
   },
   {
     q: 'Que se passe-t-il si j’ai besoin de modifications après la livraison ?',
-    a: 'Les bugs sont couverts 30 jours. Pour les évolutions (nouvelle page, nouvelle fonctionnalité), un forfait maintenance ou un devis ponctuel prend le relais — tout est cadré dès le départ.',
+    a: 'Les bugs sont couverts 30 jours. Pour les évolutions (nouvelle page, nouvelle fonctionnalité), un forfait maintenance ou un devis ponctuel prend le relais. Tout est cadré dès le départ.',
   },
   {
     q: 'Travaillez-vous avec des géomètres partout en France ?',
@@ -244,18 +247,17 @@ export default function GeometresPage() {
             id="hero-heading"
             className={`${heroEnter.title} font-heading font-semibold text-[32px] md:text-[44px] lg:text-[56px] leading-[1.05] tracking-[-0.03em] mt-6`}
           >
-            Un site conforme aux règles de l&apos;Ordre, qui vous amène des{' '}
-            <span className="text-primary">
-              demandes qualifiées de bornage et de division.
-            </span>
+            Des demandes de bornage et de division{' '}
+            <span className="text-primary">déjà qualifiées,</span>{' '}
+            sur un site conforme aux règles de l&apos;Ordre.
           </h1>
           <p className={`${heroEnter.body} text-text-muted text-lg mt-6 max-w-2xl mx-auto`}>
-            Un site professionnel qui vous apporte des demandes qualifiées de
-            bornage, division et topographie — et qui filtre les demandes avant
-            qu&apos;elles ne vous fassent perdre du temps.
+            Le visiteur précise sa prestation, sa parcelle et son contexte avant de
+            vous appeler. Vous ne rédigez plus de devis pour des dossiers qui ne
+            signent jamais.
           </p>
           <div className={`${heroEnter.actions} flex flex-col sm:flex-row gap-4 justify-center mt-10`}>
-            <Button variant="primary" href="/rendez-vous">
+            <Button variant="primary" href={BOOKING_HREF}>
               Réserver un appel gratuit
             </Button>
             <Button variant="secondary" href="#offre">
@@ -263,7 +265,7 @@ export default function GeometresPage() {
             </Button>
           </div>
           <p className={`${heroEnter.note} text-text-faint text-sm mt-6`}>
-            Déjà réalisé pour un cabinet de géomètre-expert —{' '}
+            Déjà réalisé pour un cabinet de géomètre-expert :{' '}
             <a
               href="#cas-client"
               className="text-white/70 underline underline-offset-4 hover:text-primary transition-colors"
@@ -277,7 +279,7 @@ export default function GeometresPage() {
         <div className="max-w-4xl mx-auto px-4 mt-14">
           <ul className={`${heroEnter.note} flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-text-muted`}>
             {[
-              '14 ans de développement',
+              'Plus de 10 ans de développement',
               'Conforme au code des devoirs professionnels',
               'Hébergement européen (RGPD)',
               'Forfait sans surprise',
@@ -347,7 +349,7 @@ export default function GeometresPage() {
             </h2>
             <p className="text-text-muted text-lg mt-4">
               Chaque site est développé sur-mesure, sans CMS générique, autour de
-              ce que cherchent réellement vos clients — particuliers comme
+              ce que cherchent réellement vos clients, particuliers comme
               prescripteurs.
             </p>
           </div>
@@ -391,7 +393,7 @@ export default function GeometresPage() {
               Votre site est une publicité personnelle au sens du code des devoirs
               professionnels (décret n&deg;96-478, art. 53) : contenu informatif,
               ton sobre, mentions obligatoires. Ces règles sont intégrées dès la
-              première maquette — pas corrigées après coup.
+              première maquette, pas corrigées après coup.
             </p>
           </div>
 
@@ -449,7 +451,7 @@ export default function GeometresPage() {
           <p className="text-text-faint text-sm max-w-2xl mx-auto mt-6 text-center leading-relaxed">
             Le référencement se construit dans le temps et dépend de la
             concurrence locale. Ce qui est inclus : des bases solides et bien
-            faites — pas une promesse de première place.
+            faites, pas une promesse de première place.
           </p>
         </div>
       </section>
@@ -507,7 +509,7 @@ export default function GeometresPage() {
             </blockquote>
 
             <figcaption className="mt-6 text-text-muted">
-              <span className="text-white font-semibold">Laurent Bazile</span> —
+              <span className="text-white font-semibold">Laurent Bazile</span>,
               Géomètre-Expert, Cabinet Laurent Bazile Géomètre-Expert (Guadeloupe)
             </figcaption>
 
@@ -654,18 +656,30 @@ export default function GeometresPage() {
                   acompte encaissé, zéro no-show)
                   <span className="text-white/80">
                     {' '}
-                    — + {BOOKING_OPTION_PRICE} € HT
+                    : + {BOOKING_OPTION_PRICE} € HT
                   </span>
                 </li>
-                <li>Espace dédié aux prescripteurs (notaires, architectes…)</li>
-                <li>Maintenance mensuelle</li>
+                <li>
+                  Espace dédié aux prescripteurs (notaires, architectes…)
+                  <span className="text-white/80"> : sur devis</span>
+                </li>
+                <li>
+                  Maintenance mensuelle
+                  <span className="text-white/80"> : sur devis</span>
+                </li>
               </ul>
             </div>
 
             <p className="text-sm text-text-faint mt-8">
-              Devis précis après l&apos;appel découverte — le prix annoncé est le
+              Devis précis après l&apos;appel découverte : le prix du devis est le
               prix payé.
             </p>
+
+            <div className="mt-8">
+              <Button variant="primary" href={BOOKING_HREF}>
+                Obtenir mon devis précis en 30 minutes
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -684,12 +698,15 @@ export default function GeometresPage() {
             id="guarantee-heading"
             className="font-heading font-semibold text-2xl md:text-4xl mt-4"
           >
-            Garantie 30 jours.
+            Vous ne soldez que lorsque votre site est en ligne et conforme aux
+            règles de l&apos;Ordre.
           </h2>
           <p className="text-white/80 mt-4 text-lg leading-relaxed">
-            Après la livraison, tout bug est corrigé gratuitement pendant 30
-            jours. Et vous repartez avec des tutoriels vidéo faits pour votre site
-            — pas une documentation générique.
+            Avant de commencer, le périmètre et le prix sont écrits. Tant qu&apos;un
+            point du périmètre ne fonctionne pas, je corrige sans frais et vous ne
+            réglez pas le solde. Après la mise en ligne, tout bug est corrigé
+            gratuitement pendant 30 jours, et vous repartez avec des tutoriels
+            vidéo faits pour votre site.
           </p>
         </div>
       </section>
@@ -717,7 +734,7 @@ export default function GeometresPage() {
             Vous parlez au développeur, pas à un commercial.
           </h2>
           <p className="text-white/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
-            Je suis Guillaume, développeur web freelance depuis 14 ans. Pas
+            Je suis Guillaume, développeur web freelance depuis plus de 10 ans. Pas
             d&apos;agence, pas d&apos;intermédiaire, pas de sous-traitance : la
             personne qui comprend votre besoin est celle qui construit votre site.
             J&apos;ai déjà accompagné un cabinet de géomètre-expert de la
@@ -779,7 +796,7 @@ export default function GeometresPage() {
             votre cabinet.
           </p>
           <div className="flex justify-center mt-10">
-            <Button variant="primary" href="/rendez-vous">
+            <Button variant="primary" href={BOOKING_HREF}>
               Réserver mon appel découverte
             </Button>
           </div>

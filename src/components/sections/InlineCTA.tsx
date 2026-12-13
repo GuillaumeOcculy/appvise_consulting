@@ -10,11 +10,11 @@ export default function InlineCTA() {
               Un projet similaire au vôtre ?
             </p>
             <p className="text-text-muted text-sm mt-1">
-              Audit gratuit de 30 min, sans engagement.
+              Diagnostic gratuit de 30 min, écrit sous 48&nbsp;h, sans engagement.
             </p>
           </div>
           <Button variant="primary" href="/rendez-vous" className="shrink-0">
-            Réserver un appel
+            Réserver mon diagnostic
           </Button>
         </div>
       </div>

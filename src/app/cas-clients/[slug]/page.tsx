@@ -66,8 +66,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
 
         <div className="mt-16 bg-surface border border-border rounded-2xl p-8 text-center">
-          <h2 className="font-heading font-semibold text-xl">Tu as un problème similaire ?</h2>
-          <p className="text-text-muted mt-2">Réserve un appel gratuit de 30 minutes pour en discuter.</p>
+          <h2 className="font-heading font-semibold text-xl">Un problème similaire au vôtre ?</h2>
+          <p className="text-text-muted mt-2">Réservez un appel gratuit de 30 minutes pour en discuter.</p>
           <div className="mt-6">
             <Button variant="primary" href="/rendez-vous">
               Réserver un appel gratuit
