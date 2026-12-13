@@ -1,5 +1,5 @@
 import { createMetadata } from '@/lib/metadata'
-import { ZCAL_URL, CONTACT_EMAIL } from '@/lib/constants'
+import { ZCAL_URL, ZCAL_EMBED_URL, CONTACT_EMAIL } from '@/lib/constants'
 import { BOOKING_AUDIENCES, type BookingAudience } from '@/lib/booking'
 import EmbedWrapper from '@/components/ui/EmbedWrapper'
 import TrackRendezVous from './TrackRendezVous'
@@ -83,13 +83,27 @@ export default async function RendezVousPage({
           <h2 className="font-heading font-semibold text-xl mb-4">Choisissez votre créneau</h2>
           <div className="bg-paper rounded-2xl p-2 sm:p-3 shadow-[0_24px_64px_rgba(2,2,7,0.55)] overflow-hidden">
             <EmbedWrapper
-              src={ZCAL_URL}
+              src={ZCAL_EMBED_URL}
               title="Calendrier de réservation d'appel gratuit"
-              height={650}
+              height={780}
               fallbackMessage="Le calendrier est temporairement indisponible."
               fallbackContact={CONTACT_EMAIL}
             />
           </div>
+          {/* Filet de sécurité : si l'iframe est bloquée (extension, réseau), la réservation reste possible. */}
+          {ZCAL_URL && (
+            <p className="text-text-faint text-sm mt-3">
+              Le calendrier ne s&apos;affiche pas ?{' '}
+              <a
+                href={ZCAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                Ouvrir la page de réservation
+              </a>
+            </p>
+          )}
         </div>
 
         <h2 className="font-heading font-semibold text-xl mt-12 mb-4">Comment ça se passe</h2>

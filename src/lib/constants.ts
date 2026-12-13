@@ -6,7 +6,15 @@ export const TALLY_QUIZ_EMBED_URL =
   TALLY_QUIZ_URL.replace('/r/', '/embed/') +
     (TALLY_QUIZ_URL.includes('?') ? '&' : '?') +
     'alignLeft=1&hideTitle=1&transparentBackground=1'
+// Lien de réservation Zcal. Ce doit être un lien d'invitation (zcal.co/i/…) : l'adresse
+// publique du profil (zcal.co/<compte>/<événement>) répond « X-Frame-Options: DENY » et
+// ne s'affiche donc jamais dans une iframe.
 export const ZCAL_URL = process.env.NEXT_PUBLIC_ZCAL_URL ?? ''
+// Version « embed » (iframe) du calendrier, dérivée du lien de réservation.
+export const ZCAL_EMBED_URL =
+  !ZCAL_URL || ZCAL_URL.includes('embed=')
+    ? ZCAL_URL
+    : ZCAL_URL + (ZCAL_URL.includes('?') ? '&' : '?') + 'embed=1&embedType=iframe'
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ''
 export const SITE_NAME = 'Appvise Consulting'
 export const SITE_DESCRIPTION = 'Intégrateur IA & automatisation pour indépendants et TPE'
