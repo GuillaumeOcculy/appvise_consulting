@@ -10,11 +10,14 @@ export const TALLY_QUIZ_EMBED_URL =
 // publique du profil (zcal.co/<compte>/<événement>) répond « X-Frame-Options: DENY » et
 // ne s'affiche donc jamais dans une iframe.
 export const ZCAL_URL = process.env.NEXT_PUBLIC_ZCAL_URL ?? ''
-// Version « embed » (iframe) du calendrier, dérivée du lien de réservation.
+// Version « embed » (iframe) du calendrier, dérivée du lien de réservation. `embedType=inline`
+// est le mode du script d'intégration officiel de Zcal : la page annonce sa hauteur au site,
+// qui ajuste le cadre (voir EmbedWrapper, `autoResizeOrigin`).
 export const ZCAL_EMBED_URL =
   !ZCAL_URL || ZCAL_URL.includes('embed=')
     ? ZCAL_URL
-    : ZCAL_URL + (ZCAL_URL.includes('?') ? '&' : '?') + 'embed=1&embedType=iframe'
+    : ZCAL_URL + (ZCAL_URL.includes('?') ? '&' : '?') + 'embed=1&embedType=inline'
+export const ZCAL_ORIGIN = 'https://zcal.co'
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ''
 export const SITE_NAME = 'Appvise Consulting'
 export const SITE_DESCRIPTION = 'Intégrateur IA & automatisation pour indépendants et TPE'
