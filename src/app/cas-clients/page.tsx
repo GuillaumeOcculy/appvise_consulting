@@ -96,7 +96,7 @@ export default function CaseStudiesPage() {
             SideCare : l&apos;IA intégrée à l&apos;échelle d&apos;une scale-up santé/RH.
           </h2>
           <p className="text-text-muted mt-3 leading-relaxed max-w-3xl">
-            En poste comme développeur Ruby on Rails · intégration IA, je déploie l&apos;IA dans les produits
+            Ingénieur IA et développeur Ruby on Rails chez SideCare, je déploie l&apos;IA dans les produits
             et les équipes d&apos;une scale-up de la complémentaire santé.
           </p>
           <div className="grid gap-4 sm:grid-cols-3 mt-8">

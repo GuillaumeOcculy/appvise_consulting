@@ -6,7 +6,7 @@ const highlights = [
   { icon: Code, label: '+10 ans de développement web' },
   { icon: Briefcase, label: '15+ projets livrés' },
   { icon: Brain, label: 'Double certifié n8n' },
-  { icon: Sparkles, label: 'Intégrateur IA' },
+  { icon: Sparkles, label: 'Ingénieur IA' },
 ]
 
 const sectors = [
