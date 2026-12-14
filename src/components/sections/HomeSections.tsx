@@ -13,7 +13,9 @@ import CTASection from '@/components/sections/CTASection'
 import AboutSection from '@/components/sections/AboutSection'
 
 // Les sections de l'accueil, dans l'ordre. Utilisées par l'accueil (/) et par
-// /style-sombre, qui montre la même page dans l'ancien style tout sombre.
+// les aperçus de style, qui montrent la même page dans un autre style
+// (src/lib/style-previews.ts). L'appel final doit rester le dernier bloc :
+// le style A le repère ainsi pour le garder sombre.
 // Ordre : problème → ce qui s'automatise → méthode → garantie (avec bouton) → preuves
 // (avis, missions, bouton) → crédibilité (références, badges) → objections → à propos → appel.
 export default function HomeSections() {
