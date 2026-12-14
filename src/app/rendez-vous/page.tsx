@@ -38,6 +38,12 @@ const variants: Record<BookingAudience | 'default', Variant> = {
     note: 'Gratuit et sans engagement. Tout se fait à distance, en visio.',
     call: 'On clarifie vos prestations, votre zone et vos objectifs. Le devis précis suit l\'appel.',
   },
+  'experts-comptables': {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me décrivez ce qui se répète dans votre cabinet\u00a0: relances de pièces, dossiers d\'entrée, rappels d\'échéance. Je vous dis ce qui peut tourner sans vos collaborateurs, ce qui ne vaut pas la peine d\'être automatisé, et par quoi commencer. Vous recevez le tout par écrit sous 48 h.',
+    note: 'Pas de démonstration commerciale. Si rien ne mérite d\'être automatisé dans votre cabinet, je vous le dis.',
+    call: 'Vous me décrivez le quotidien du cabinet, je pose des questions. Le diagnostic écrit arrive sous 48 h.',
+  },
 }
 
 export default async function RendezVousPage({
