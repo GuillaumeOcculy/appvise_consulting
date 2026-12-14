@@ -2,7 +2,8 @@ import { ShieldCheck } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import CheckItem from '@/components/ui/CheckItem'
 
-export default function GuaranteeBlock() {
+// `href` : une page métier peut envoyer vers sa propre variante de /rendez-vous.
+export default function GuaranteeBlock({ href = '/rendez-vous' }: { href?: string }) {
   return (
     <section aria-labelledby="guarantee-heading" className="text-white py-16 lg:py-24">
       <div className="text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[0_24px_64px_rgba(2,2,7,0.55)]">
@@ -25,7 +26,7 @@ export default function GuaranteeBlock() {
           Et ce qui me convient, à moi, ce n&apos;est pas que vous payiez. C&apos;est que <span className="text-primary">six mois plus tard,</span> l&apos;outil fasse encore partie de votre quotidien.
         </p>
         <div className="mt-8">
-          <Button variant="primary" href="/rendez-vous">
+          <Button variant="primary" href={href}>
             Réserver mon diagnostic gratuit
           </Button>
         </div>

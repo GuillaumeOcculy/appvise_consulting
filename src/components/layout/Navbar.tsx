@@ -79,13 +79,13 @@ export default function Navbar() {
     }
   }, [menuOpen])
 
-  // Sur les landing pages métier (/avocats, /geometres), on masque le
+  // Sur les landing pages métier (/avocats, /geometres, /expertise-comptable), on masque le
   // raccourci "Diagnostic" pour concentrer la navigation sur le CTA d'appel.
   const hideDiagnostic = isLandingPage(pathname)
   const navLinks: { label: string; href: string; external?: boolean }[] = hideDiagnostic
     ? []
     : [{ label: 'Quiz (2 min)', href: '/quiz' }]
-  // Depuis une page métier, /rendez-vous parle du site à cadrer, pas d'automatisation.
+  // Depuis une page métier, /rendez-vous reprend les mots de ce métier (voir src/lib/booking.ts).
   const booking = bookingHref(pathname)
 
   return (

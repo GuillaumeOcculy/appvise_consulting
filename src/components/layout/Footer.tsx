@@ -17,6 +17,7 @@ function TiktokIcon({ size = 24 }: { size?: number }) {
 const metiers = [
   { label: 'Avocats', href: '/avocats' },
   { label: 'Géomètres-experts', href: '/geometres' },
+  { label: 'Experts-comptables', href: '/expertise-comptable' },
 ]
 
 export default function Footer() {
