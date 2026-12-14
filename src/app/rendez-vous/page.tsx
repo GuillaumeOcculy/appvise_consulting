@@ -1,5 +1,5 @@
 import { createMetadata } from '@/lib/metadata'
-import { ZCAL_URL, ZCAL_EMBED_URL, CONTACT_EMAIL } from '@/lib/constants'
+import { ZCAL_URL, ZCAL_EMBED_URL, ZCAL_ORIGIN, CONTACT_EMAIL } from '@/lib/constants'
 import { BOOKING_AUDIENCES, type BookingAudience } from '@/lib/booking'
 import EmbedWrapper from '@/components/ui/EmbedWrapper'
 import TrackRendezVous from './TrackRendezVous'
@@ -87,11 +87,15 @@ export default async function RendezVousPage({
         {/* Le calendrier d'abord : c'est l'action de la page. Le déroulé vient après. */}
         <div className="mt-10">
           <h2 className="font-heading font-semibold text-xl mb-4">Choisissez votre créneau</h2>
-          <div className="bg-paper rounded-2xl p-2 sm:p-3 shadow-[0_24px_64px_rgba(2,2,7,0.55)] overflow-hidden">
+          {/* Largeur plafonnée pour que l'iframe reste sous 600 px : Zcal affiche alors sa version compacte,
+              la seule dont la hauteur suit le contenu à chaque étape (date, heure, formulaire). Au-delà de 600 px,
+              sa carte s'impose 1 000 px de haut et laisse un blanc sous le calendrier. */}
+          <div className="max-w-[623px] bg-paper rounded-2xl p-2 sm:p-3 shadow-[0_24px_64px_rgba(2,2,7,0.55)] overflow-hidden">
             <EmbedWrapper
               src={ZCAL_EMBED_URL}
               title="Calendrier de réservation d'appel gratuit"
-              height={780}
+              height={841}
+              autoResizeOrigin={ZCAL_ORIGIN}
               fallbackMessage="Le calendrier est temporairement indisponible."
               fallbackContact={CONTACT_EMAIL}
             />
