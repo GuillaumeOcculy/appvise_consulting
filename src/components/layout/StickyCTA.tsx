@@ -35,7 +35,7 @@ export default function StickyCTA() {
       }`}
       aria-label="Actions rapides"
     >
-      <div className="bg-[#020207]/95 backdrop-blur-md border-t border-border p-3">
+      <div className="site-bar backdrop-blur-md border-t border-border p-3">
         <div className="flex gap-2">
           <Button variant="primary" size="sm" href={bookingHref(pathname)} className="flex-1">
             Appel gratuit

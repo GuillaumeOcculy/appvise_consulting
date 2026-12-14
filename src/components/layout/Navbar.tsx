@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { bookingHref, isLandingPage } from '@/lib/booking'
+import { hasLightNav, isHomePage } from '@/lib/style-previews'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -13,10 +14,12 @@ export default function Navbar() {
   // Fermeture au clavier (Échap) : instantanée, sans fondu — une action clavier ne s'anime pas.
   const [instantClose, setInstantClose] = useState(false)
   const pathname = usePathname()
-  // La navbar n'est transparente que par-dessus le hero sombre de la home
-  // (et de /style-sombre, la même page dans l'ancien style). Ailleurs, et dès
-  // qu'on défile, elle est pleine : elle reste lisible au-dessus des feuilles claires.
-  const solid = scrolled || (pathname !== '/' && pathname !== '/style-sombre')
+  // La navbar n'est transparente que par-dessus le hero de la home (et de ses
+  // aperçus de style, la même page). Ailleurs, et dès qu'on défile, elle est
+  // pleine : elle reste lisible au-dessus des feuilles claires.
+  const solid = scrolled || !isHomePage(pathname)
+  // Logo blanc sur la barre sombre ; en encre sur la barre claire du style A.
+  const wordmark = hasLightNav(pathname) ? '/images/wordmark-appvise-encre.png' : '/images/wordmark-appvise.png'
   const menuRef = useRef<HTMLDivElement>(null)
   const openButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -93,14 +96,14 @@ export default function Navbar() {
     <>
       <nav
         aria-label="Navigation principale"
-        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-          solid ? 'bg-[#020207]/95 backdrop-blur-md border-b border-border' : 'bg-transparent'
+        className={`site-nav fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+          solid ? 'site-bar backdrop-blur-md border-b border-border' : 'bg-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
           <Link href="/" aria-label="Appvise Consulting — accueil" className="inline-flex items-center">
             <Image
-              src="/images/wordmark-appvise.png"
+              src={wordmark}
               alt="Appvise Consulting"
               width={1944}
               height={200}

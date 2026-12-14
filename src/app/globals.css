@@ -132,7 +132,9 @@ h1, h2, h3 {
    To go back to the all-dark site: put `style-sombre` on <body> (layout.tsx).
    /style-sombre shows the home page that way. */
 .tone-paper,
-.tone-white {
+.tone-white,
+.style-papier,
+body:has(.style-papier) :is(.site-nav, .site-bar) {
   --color-fg: #0B0B12;
   --color-text-primary: #0B0B12;
   --color-text-muted: rgba(11, 11, 18, 0.72);
@@ -155,7 +157,9 @@ h1, h2, h3 {
   background-color: #FFFFFF;
 }
 .tone-dark,
-.style-sombre :is(.tone-paper, .tone-white) {
+.style-sombre :is(.tone-paper, .tone-white),
+.style-nuit-eclairee :is(.tone-paper, .tone-white),
+.style-papier > :last-child {
   --color-fg: #FFFFFF;
   --color-text-primary: #F4F2EE;
   --color-text-muted: #B4B4BC;
@@ -171,7 +175,8 @@ h1, h2, h3 {
   --emphasis-weight: inherit;
   color: #FFFFFF;
 }
-.style-sombre :is(.tone-paper, .tone-white) {
+.style-sombre :is(.tone-paper, .tone-white),
+.style-nuit-eclairee :is(.tone-paper, .tone-white) {
   background-color: transparent;
 }
 
@@ -187,6 +192,65 @@ main > :is(.tone-paper, .tone-white):is(:last-child, :has(+ :not(.tone-paper, .t
 }
 .style-sombre main > :is(.tone-paper, .tone-white) {
   border-radius: 0;
+}
+
+/* The two fixed bars: the top navigation once it is solid, the mobile actions. */
+.site-bar {
+  background-color: rgba(2, 2, 7, 0.95);
+}
+
+/* ── Aperçus de style ─────────────────────────────────────────────────────
+   Hidden pages showing the home page in each proposed style, to collect
+   opinions (src/lib/style-previews.ts). A wrapper class around the home
+   sections does the work, like .style-sombre above:
+
+     .style-papier          A · everything light; the final call and the
+                            footer stay dark
+     (no class)             B · « Jour et nuit », the live site
+     .style-nuit-eclairee   C · dark canvas kept, every card becomes light
+     .style-sombre          the former all-dark site
+
+   Their variable sets are shared with the tones above (see the selector
+   lists there). What follows is what each one adds. */
+
+/* A · Papier — the canvas itself is Paper, and so are the two fixed bars.
+   The last block (the final call) keeps the signature gradient, so the page
+   still ends on the brand; the footer keeps Near Black. */
+html:has(.style-papier),
+body:has(.style-papier),
+body:has(.style-papier)::before {
+  background: #F4F2EE;
+}
+body:has(.style-papier) .site-bar {
+  background-color: rgba(244, 242, 238, 0.92);
+}
+body:has(.style-papier) .site-nav:not(.site-bar) {
+  background-color: transparent;
+}
+.style-papier > :last-child {
+  background: var(--gradient-signature);
+}
+body:has(.style-papier) footer {
+  background-color: #020207;
+}
+
+/* C · Nuit éclairée — sections go back to the dark canvas (selector lists
+   above); each card becomes a sheet of Paper with ink text, and a card inside
+   a card is white. */
+.style-nuit-eclairee :is(.bg-surface, .bg-surface-2) {
+  --color-fg: #0B0B12;
+  --color-text-primary: #0B0B12;
+  --color-text-muted: rgba(11, 11, 18, 0.72);
+  --color-text-faint: rgba(11, 11, 18, 0.6);
+  --color-surface: #F4F2EE;
+  --color-surface-2: #FFFFFF;
+  --color-border: rgba(11, 11, 18, 0.1);
+  --color-border-strong: rgba(11, 11, 18, 0.22);
+  --color-border-button: rgba(11, 11, 18, 0.28);
+  --shadow-card: none;
+  --logo-filter: brightness(0);
+  --emphasis-weight: 600;
+  color: #0B0B12;
 }
 
 @layer base {
