@@ -34,8 +34,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const { default: Content } = await import(`@/content/case-studies/${slug}.mdx`)
 
   return (
-    <div className="text-white py-24 lg:py-32">
-      <div className="max-w-prose mx-auto px-4">
+    <>
+      {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
+      <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
+        <div className="max-w-prose mx-auto px-4">
         <a href="/#cas-clients" className="text-primary hover:underline text-sm">
           &larr; Voir tous les cas clients
         </a>
@@ -49,7 +51,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <img
                 src={meta.logo}
                 alt={meta.title}
-                className={`${meta.logoClass ?? 'h-12'} w-auto max-w-[220px] object-contain ${meta.logoRaw ? '' : '[filter:brightness(0)_invert(1)]'}`}
+                className={`${meta.logoClass ?? 'h-12'} w-auto max-w-[220px] object-contain ${meta.logoRaw ? '' : '[filter:var(--logo-filter)]'}`}
               />
             ) : (
               meta.title
@@ -60,8 +62,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <span className="text-text-muted ml-2">{meta.statLabel}</span>
           </div>
         </div>
+        </div>
+      </header>
 
-        <div className="prose prose-lg prose-invert prose-a:text-primary prose-headings:font-semibold mt-8">
+      <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
+        <div className="max-w-prose mx-auto px-4">
+        <div className="prose prose-lg prose-a:text-primary prose-headings:font-semibold">
           <Content />
         </div>
 
@@ -74,7 +80,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </Button>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

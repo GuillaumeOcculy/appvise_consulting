@@ -49,7 +49,7 @@ export function MissionCards() {
 
 export default function CaseStudyCards() {
   return (
-    <section id="cas-clients" aria-labelledby="cases-heading" className="text-white py-16 lg:py-24">
+    <section id="cas-clients" aria-labelledby="cases-heading" className="tone-white text-fg py-16 lg:py-24">
       <div className="max-w-5xl mx-auto px-4">
         <h2 id="cases-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
           Quelques missions concrètes.

@@ -71,26 +71,32 @@ export default async function RendezVousPage({
   ]
 
   return (
-    <div className="text-white py-24 lg:py-32">
+    <>
       <TrackRendezVous />
-      <div className="max-w-3xl mx-auto px-4">
+      {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
+      <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
+        <div className="max-w-3xl mx-auto px-4">
         <h1 className="font-heading font-semibold text-3xl md:text-4xl">
           {v.title}
         </h1>
         <p className="text-text-muted text-lg mt-4">
           {v.intro}
         </p>
-        <p className="text-white/85 mt-3">
+        <p className="text-fg/85 mt-3">
           {v.note}
         </p>
+        </div>
+      </header>
 
+      <div className="tone-white text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
+        <div className="max-w-3xl mx-auto px-4">
         {/* Le calendrier d'abord : c'est l'action de la page. Le déroulé vient après. */}
-        <div className="mt-10">
+        <div>
           <h2 className="font-heading font-semibold text-xl mb-4">Choisissez votre créneau</h2>
           {/* Largeur plafonnée pour que l'iframe reste sous 600 px : Zcal affiche alors sa version compacte,
               la seule dont la hauteur suit le contenu à chaque étape (date, heure, formulaire). Au-delà de 600 px,
               sa carte s'impose 1 000 px de haut et laisse un blanc sous le calendrier. */}
-          <div className="max-w-[623px] bg-paper rounded-2xl p-2 sm:p-3 shadow-[0_24px_64px_rgba(2,2,7,0.55)] overflow-hidden">
+          <div className="max-w-[623px] bg-paper rounded-2xl p-2 sm:p-3 shadow-[var(--shadow-panel)] overflow-hidden">
             <EmbedWrapper
               src={ZCAL_EMBED_URL}
               title="Calendrier de réservation d'appel gratuit"
@@ -128,7 +134,8 @@ export default async function RendezVousPage({
             </li>
           ))}
         </ol>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

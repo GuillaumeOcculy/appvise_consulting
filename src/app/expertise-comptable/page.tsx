@@ -190,7 +190,7 @@ export default function ExpertiseComptablePage() {
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="text-white pt-36 pb-20 lg:pt-52 lg:pb-24"
+        className="text-fg pt-36 pb-20 lg:pt-52 lg:pb-24"
       >
         <div className="max-w-3xl mx-auto text-center px-4">
           {/* Entrée en vague, même rythme que l'accueil (heroEnter dans src/lib/motion.ts). */}
@@ -224,7 +224,7 @@ export default function ExpertiseComptablePage() {
           </p>
           {/* Phrase vraie de Guillaume, pas un témoignage : il est client d'un cabinet. */}
           <p
-            className={`${heroEnter.closing} inline-block bg-surface-2 border border-border-strong rounded-2xl px-6 py-4 mt-12 text-white text-base md:text-lg font-medium max-w-xl`}
+            className={`${heroEnter.closing} inline-block bg-surface-2 border border-border-strong rounded-2xl px-6 py-4 mt-12 text-fg text-base md:text-lg font-medium max-w-xl`}
           >
             Je suis moi-même client d&apos;un cabinet d&apos;expertise comptable.
             Vos relances de pièces, je les connais&nbsp;:{' '}
@@ -254,7 +254,7 @@ export default function ExpertiseComptablePage() {
       </section>
 
       {/* ── PROBLÈME ─────────────────────────────────────── */}
-      <section aria-labelledby="problem-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="problem-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h2 id="problem-heading" className="font-heading font-semibold text-2xl md:text-4xl">
@@ -270,26 +270,26 @@ export default function ExpertiseComptablePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
             {problems.map((block) => (
               <div key={block.title} className="bg-surface border border-border rounded-2xl p-6">
-                <h3 className="font-heading font-semibold text-lg text-white">{block.title}</h3>
+                <h3 className="font-heading font-semibold text-lg text-fg">{block.title}</h3>
                 <p className="text-text-muted text-[15px] leading-relaxed mt-3">{block.body}</p>
               </div>
             ))}
           </div>
 
           <div className="max-w-2xl mx-auto text-center mt-12 space-y-4">
-            <p className="text-white/85 text-lg leading-relaxed">
+            <p className="text-fg/85 text-lg leading-relaxed">
               Vous avez déjà des outils&nbsp;: un logiciel de production, un espace
               client, parfois une plateforme de collecte. Ils rangent ce qui
               arrive. Ce qui manque, il faut souvent encore le réclamer à la main.
               Ce qui passe d&apos;un outil à l&apos;autre, il faut souvent encore
               le recopier.
             </p>
-            <p className="text-white/85 text-lg leading-relaxed">
+            <p className="text-fg/85 text-lg leading-relaxed">
               Un bon collaborateur est difficile à recruter, et plus encore à
               garder. Chaque heure qu&apos;il passe à réclamer une pièce est une
               heure qu&apos;il ne passe pas sur un dossier.
             </p>
-            <p className="text-white/85 text-lg leading-relaxed">
+            <p className="text-fg/85 text-lg leading-relaxed">
               <span className="text-primary">C&apos;est là que le temps se perd.</span>{' '}
               Et ce n&apos;est la faute de personne dans votre équipe.
             </p>
@@ -301,7 +301,7 @@ export default function ExpertiseComptablePage() {
       <section
         id="exemples"
         aria-labelledby="examples-heading"
-        className="text-white py-16 lg:py-24 scroll-mt-24"
+        className="tone-white text-fg py-16 lg:py-24 scroll-mt-24"
       >
         <div className="max-w-5xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -334,7 +334,7 @@ export default function ExpertiseComptablePage() {
                 <div className="mt-6 space-y-5">
                   {col.items.map((item) => (
                     <CheckItem key={item.what}>
-                      <span className="block text-white text-[15px] leading-relaxed">{item.what}</span>
+                      <span className="block text-fg text-[15px] leading-relaxed">{item.what}</span>
                       <span className="block text-text-muted text-[15px] leading-relaxed mt-1">{item.gain}</span>
                     </CheckItem>
                   ))}
@@ -347,11 +347,11 @@ export default function ExpertiseComptablePage() {
             <p className="text-text-muted text-sm">
               Des exemples. La liste de votre cabinet sort du diagnostic.
             </p>
-            <p className="text-white/85 text-lg leading-relaxed mt-6">
+            <p className="text-fg/85 text-lg leading-relaxed mt-6">
               L&apos;IA ne passe aucune écriture et ne signe rien.{' '}
               <span className="text-primary">Elle prépare, un collaborateur valide.</span>
             </p>
-            <p className="text-white/85 text-lg leading-relaxed mt-4">
+            <p className="text-fg/85 text-lg leading-relaxed mt-4">
               Tout cela se met en place avant la période fiscale, pas pendant.
               Chaque saison passée sans, ce sont les mêmes relances à refaire à
               la main.
@@ -367,7 +367,7 @@ export default function ExpertiseComptablePage() {
       </section>
 
       {/* ── SECRET PROFESSIONNEL (différenciateur) ───────── */}
-      <section aria-labelledby="confidentiality-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="confidentiality-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>Secret professionnel</Eyebrow>
@@ -377,7 +377,7 @@ export default function ExpertiseComptablePage() {
             >
               Les données de vos clients restent sous votre contrôle.
             </h2>
-            <p className="text-white/80 text-lg mt-4">
+            <p className="text-fg/80 text-lg mt-4">
               Vous êtes tenu au secret professionnel. Une automatisation qui
               l&apos;ignore ne vaut rien. Trois règles s&apos;appliquent à chaque
               projet, écrites dans le périmètre avant de commencer.
@@ -393,7 +393,7 @@ export default function ExpertiseComptablePage() {
                 <span className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/15 mx-auto mb-5">
                   <card.icon size={24} className="text-primary" />
                 </span>
-                <h3 className="font-heading font-semibold text-lg text-white">{card.title}</h3>
+                <h3 className="font-heading font-semibold text-lg text-fg">{card.title}</h3>
                 <p className="text-text-muted text-[15px] leading-relaxed mt-3">{card.body}</p>
               </div>
             ))}
@@ -402,7 +402,7 @@ export default function ExpertiseComptablePage() {
       </section>
 
       {/* ── PREUVE ───────────────────────────────────────── */}
-      <section aria-labelledby="proof-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="proof-heading" className="tone-white text-fg py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <Eyebrow>Déjà réalisé</Eyebrow>
@@ -411,14 +411,14 @@ export default function ExpertiseComptablePage() {
             </h2>
           </div>
 
-          <div className="bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
-            <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-white">
+          <div className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+            <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg">
               Pour SideCare, scale-up de la complémentaire santé, j&apos;ai
               construit la vérification automatique des documents&nbsp;: cartes
               d&apos;identité, passeports, bulletins de salaire et Kbis, contrôlés
               par OCR et IA pour des milliers d&apos;entreprises.
             </p>
-            <p className="text-white/80 text-lg leading-relaxed mt-6">
+            <p className="text-fg/80 text-lg leading-relaxed mt-6">
               C&apos;est le même travail que le contrôle d&apos;un dossier
               d&apos;entrée&nbsp;: reconnaître le document, vérifier qu&apos;il
               est lisible, complet et au bon nom, puis signaler ce qui manque.
@@ -432,11 +432,11 @@ export default function ExpertiseComptablePage() {
                 key={item.name}
                 className="flex flex-col h-full bg-surface border border-border rounded-2xl p-6 lg:p-7"
               >
-                <blockquote className="text-[15px] leading-relaxed text-white/85 pb-5">
+                <blockquote className="text-[15px] leading-relaxed text-fg/85 pb-5">
                   «&nbsp;{item.quote}&nbsp;»
                 </blockquote>
                 <figcaption className="mt-auto flex flex-col border-t border-border pt-5">
-                  <span className="font-heading font-semibold text-sm text-white">{item.name}</span>
+                  <span className="font-heading font-semibold text-sm text-fg">{item.name}</span>
                   <span className="text-text-muted text-xs mt-0.5">{item.role}</span>
                 </figcaption>
               </figure>
@@ -450,7 +450,7 @@ export default function ExpertiseComptablePage() {
       <GuaranteeBlock href={BOOKING_HREF} />
 
       {/* ── À PROPOS ─────────────────────────────────────── */}
-      <section aria-labelledby="about-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="about-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <Image
             src="/images/profile_picture.png"
@@ -465,7 +465,7 @@ export default function ExpertiseComptablePage() {
           <h2 id="about-heading" className="font-heading font-semibold text-2xl md:text-4xl mt-4">
             Vous parlez à celui qui construit.
           </h2>
-          <p className="text-white/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-fg/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
             Je suis Guillaume Occuly, développeur depuis plus de 10 ans, ingénieur
             IA et double certifié n8n. J&apos;ai déjà eu un cabinet d&apos;expertise
             comptable pour client, et je suis moi-même client d&apos;un autre
@@ -478,7 +478,7 @@ export default function ExpertiseComptablePage() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────── */}
-      <section aria-labelledby="faq-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="faq-heading" className="tone-white text-fg py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4">
           <h2
             id="faq-heading"
@@ -492,7 +492,7 @@ export default function ExpertiseComptablePage() {
                 key={item.q}
                 className="group bg-surface border border-border rounded-2xl px-6 py-5 open:border-border-strong"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-heading font-semibold text-lg text-white marker:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-heading font-semibold text-lg text-fg marker:hidden">
                   {item.q}
                   <span
                     aria-hidden
@@ -509,7 +509,7 @@ export default function ExpertiseComptablePage() {
       </section>
 
       {/* ── CTA FINAL ────────────────────────────────────── */}
-      <section aria-labelledby="cta-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="cta-heading" className="text-fg py-16 lg:py-24">
         <div className="max-w-3xl mx-auto text-center px-4">
           <h2 id="cta-heading" className="font-heading font-semibold text-2xl md:text-4xl">
             Parlons de votre cabinet.

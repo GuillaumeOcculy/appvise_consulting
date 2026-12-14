@@ -19,13 +19,15 @@ export default function CaseStudiesPage() {
   const caseStudies = getCaseStudies().filter(cs => !redirected.has(cs.slug))
 
   return (
-    <div className="text-white py-24 lg:py-32">
-      <div className="max-w-6xl mx-auto px-4">
+    <>
+      {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
+      <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
+        <div className="max-w-6xl mx-auto px-4">
         <a href="/" className="text-primary hover:underline text-sm">
           &larr; Retour à l&apos;accueil
         </a>
 
-        <div className="text-center mt-8 mb-12">
+        <div className="text-center mt-8">
           <h1 className="font-heading font-semibold text-3xl md:text-4xl">
             Cas clients
           </h1>
@@ -33,7 +35,11 @@ export default function CaseStudiesPage() {
             Automatisation, développement sur-mesure et IA : chaque mission est différente, chaque résultat est concret.
           </p>
         </div>
+        </div>
+      </header>
 
+      <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
+        <div className="max-w-6xl mx-auto px-4">
         {/* Les missions pour indépendants et TPE d'abord : c'est le lecteur de ce site. */}
         <section aria-labelledby="tpe-heading">
           <h2 id="tpe-heading" className="font-heading font-semibold text-xl md:text-2xl mb-6">
@@ -64,7 +70,7 @@ export default function CaseStudiesPage() {
                   <img
                     src={cs.logo}
                     alt={cs.title}
-                    className={`absolute top-6 right-6 w-auto object-contain ${cs.slug === 'wifirst' ? 'h-[4.5rem] max-w-[88px]' : 'h-6 max-w-[88px]'} ${cs.logoRaw ? '' : '[filter:brightness(0)_invert(1)]'}`}
+                    className={`absolute top-6 right-6 w-auto object-contain ${cs.slug === 'wifirst' ? 'h-[4.5rem] max-w-[88px]' : 'h-6 max-w-[88px]'} ${cs.logoRaw ? '' : '[filter:var(--logo-filter)]'}`}
                   />
                 )}
                 <h3 className="font-heading font-semibold text-2xl mt-4">
@@ -89,7 +95,7 @@ export default function CaseStudiesPage() {
             <img
               src="/logos/sidecare.svg"
               alt="SideCare"
-              className="h-7 w-auto object-contain opacity-70 [filter:brightness(0)_invert(1)] self-start sm:self-auto"
+              className="h-7 w-auto object-contain opacity-70 [filter:var(--logo-filter)] self-start sm:self-auto"
             />
           </div>
           <h2 id="experience-ia-heading" className="font-heading font-semibold text-2xl md:text-3xl mt-4 tracking-[-0.02em]">
@@ -121,7 +127,7 @@ export default function CaseStudiesPage() {
               </p>
             </div>
           </div>
-          <p className="text-white/80 mt-8 border-t border-border pt-6 leading-relaxed">
+          <p className="text-fg/80 mt-8 border-t border-border pt-6 leading-relaxed">
             Ce que j&apos;intègre à l&apos;échelle d&apos;une scale-up, je l&apos;adapte pour les
             <span className="text-primary"> indépendants et les TPE</span> via Appvise Consulting.
           </p>
@@ -138,7 +144,8 @@ export default function CaseStudiesPage() {
             </Button>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

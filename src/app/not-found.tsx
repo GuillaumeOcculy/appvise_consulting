@@ -2,7 +2,7 @@ import Button from '@/components/ui/Button'
 
 export default function NotFound() {
   return (
-    <div className="text-white min-h-[70vh] flex items-center justify-center">
+    <div className="text-fg min-h-[70vh] flex items-center justify-center">
       <div className="text-center px-4">
         <h1 className="font-heading font-semibold text-4xl">Page introuvable</h1>
         <p className="text-text-muted text-lg mt-4">

@@ -238,7 +238,7 @@ export default function GeometresPage() {
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="text-white pt-36 pb-20 lg:pt-52 lg:pb-24"
+        className="text-fg pt-36 pb-20 lg:pt-52 lg:pb-24"
       >
         <div className="max-w-3xl mx-auto text-center px-4">
           {/* Entrée en vague, même rythme que l'accueil (heroEnter dans src/lib/motion.ts). */}
@@ -268,7 +268,7 @@ export default function GeometresPage() {
             Déjà réalisé pour un cabinet de géomètre-expert :{' '}
             <a
               href="#cas-client"
-              className="text-white/70 underline underline-offset-4 hover:text-primary transition-colors"
+              className="text-fg/70 underline underline-offset-4 hover:text-primary transition-colors"
             >
               voir le cas client
             </a>
@@ -300,7 +300,7 @@ export default function GeometresPage() {
       {/* ── DOULEURS ─────────────────────────────────────── */}
       <section
         aria-labelledby="pain-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-paper text-fg py-16 lg:py-24"
       >
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -320,7 +320,7 @@ export default function GeometresPage() {
                 key={point.title}
                 className="bg-surface border border-border rounded-2xl p-6"
               >
-                <h3 className="font-heading font-semibold text-lg text-white">
+                <h3 className="font-heading font-semibold text-lg text-fg">
                   {point.title}
                 </h3>
                 <p className="text-text-muted text-[15px] leading-relaxed mt-3">
@@ -336,7 +336,7 @@ export default function GeometresPage() {
       <section
         id="offre"
         aria-labelledby="solution-heading"
-        className="text-white py-16 lg:py-24 scroll-mt-24"
+        className="tone-white text-fg py-16 lg:py-24 scroll-mt-24"
       >
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -363,7 +363,7 @@ export default function GeometresPage() {
                 <span className="flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 mb-4">
                   <block.icon size={20} className="text-primary" />
                 </span>
-                <h3 className="font-heading font-semibold text-lg text-white">
+                <h3 className="font-heading font-semibold text-lg text-fg">
                   {block.title}
                 </h3>
                 <p className="text-text-muted text-[15px] leading-relaxed mt-3">
@@ -378,7 +378,7 @@ export default function GeometresPage() {
       {/* ── CONFORMITÉ (différenciateur) ─────────────────── */}
       <section
         aria-labelledby="compliance-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-paper text-fg py-16 lg:py-24"
       >
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -389,7 +389,7 @@ export default function GeometresPage() {
             >
               Conforme aux règles de l&apos;Ordre, dès la conception.
             </h2>
-            <p className="text-white/80 text-lg mt-4">
+            <p className="text-fg/80 text-lg mt-4">
               Votre site est une publicité personnelle au sens du code des devoirs
               professionnels (décret n&deg;96-478, art. 53) : contenu informatif,
               ton sobre, mentions obligatoires. Ces règles sont intégrées dès la
@@ -406,7 +406,7 @@ export default function GeometresPage() {
                 <span className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/15 mx-auto mb-5">
                   <card.icon size={24} className="text-primary" />
                 </span>
-                <h3 className="font-heading font-semibold text-lg text-white">
+                <h3 className="font-heading font-semibold text-lg text-fg">
                   {card.title}
                 </h3>
                 <p className="text-text-muted text-[15px] leading-relaxed mt-3">
@@ -421,7 +421,7 @@ export default function GeometresPage() {
       {/* ── SEO LOCAL ────────────────────────────────────── */}
       <section
         aria-labelledby="seo-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-white text-fg py-16 lg:py-24"
       >
         <div className="max-w-4xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -443,7 +443,7 @@ export default function GeometresPage() {
           <div className="max-w-2xl mx-auto mt-10 space-y-3">
             {seoSteps.map((step) => (
               <CheckItem key={step}>
-                <span className="text-white/85">{step}</span>
+                <span className="text-fg/85">{step}</span>
               </CheckItem>
             ))}
           </div>
@@ -460,7 +460,7 @@ export default function GeometresPage() {
       <section
         id="cas-client"
         aria-labelledby="case-heading"
-        className="text-white py-16 lg:py-24 scroll-mt-24"
+        className="tone-paper text-fg py-16 lg:py-24 scroll-mt-24"
       >
         <div className="max-w-5xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -481,13 +481,13 @@ export default function GeometresPage() {
           <div className="max-w-2xl mx-auto mt-10 space-y-3">
             {caseDeliverables.map((item) => (
               <CheckItem key={item}>
-                <span className="text-white/85">{item}</span>
+                <span className="text-fg/85">{item}</span>
               </CheckItem>
             ))}
           </div>
 
           {/* Témoignage mis en exergue */}
-          <figure className="bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <figure className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <div
               className="flex items-center gap-1 justify-center md:justify-start"
               role="img"
@@ -504,12 +504,12 @@ export default function GeometresPage() {
               <span className="sr-only">Note : 5 sur 5</span>
             </div>
 
-            <blockquote className="font-heading font-semibold text-xl md:text-2xl leading-snug text-white mt-6">
+            <blockquote className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg mt-6">
               «&nbsp;{CASE_TESTIMONIAL}&nbsp;»
             </blockquote>
 
             <figcaption className="mt-6 text-text-muted">
-              <span className="text-white font-semibold">Laurent Bazile</span>,
+              <span className="text-fg font-semibold">Laurent Bazile</span>,
               Géomètre-Expert, Cabinet Laurent Bazile Géomètre-Expert (Guadeloupe)
             </figcaption>
 
@@ -533,7 +533,7 @@ export default function GeometresPage() {
       {/* ── MÉTHODE ──────────────────────────────────────── */}
       <section
         aria-labelledby="method-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-white text-fg py-16 lg:py-24"
       >
         <div className="max-w-2xl mx-auto px-4">
           <div className="text-center">
@@ -581,7 +581,7 @@ export default function GeometresPage() {
       {/* ── TARIF ────────────────────────────────────────── */}
       <section
         aria-labelledby="pricing-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-paper text-fg py-16 lg:py-24"
       >
         <div className="max-w-4xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -598,7 +598,7 @@ export default function GeometresPage() {
             </p>
           </div>
 
-          <div className="bg-surface border border-border rounded-[24px] p-8 lg:p-10 mt-10 shadow-[0_24px_64px_rgba(2,2,7,0.55)]">
+          <div className="bg-surface border border-border rounded-[24px] p-8 lg:p-10 mt-10 shadow-[var(--shadow-panel)]">
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
               <h3 className="font-heading font-semibold text-xl">Pack Cabinet</h3>
               <p className="font-heading font-semibold text-2xl text-primary">
@@ -608,7 +608,7 @@ export default function GeometresPage() {
                     <span className="text-base">HT</span>
                   </>
                 ) : (
-                  <span className="text-lg text-white/80">
+                  <span className="text-lg text-fg/80">
                     Prix communiqué à l&apos;appel de cadrage
                   </span>
                 )}
@@ -617,29 +617,29 @@ export default function GeometresPage() {
 
             <div className="mt-6 space-y-3">
               <CheckItem>
-                <span className="text-white/85">
+                <span className="text-fg/85">
                   Site sur-mesure avec pages prestations (bornage, division,
                   topographie, implantation…)
                 </span>
               </CheckItem>
               <CheckItem>
-                <span className="text-white/85">
+                <span className="text-fg/85">
                   Formulaire de pré-qualification des demandes
                 </span>
               </CheckItem>
               <CheckItem>
-                <span className="text-white/85">
+                <span className="text-fg/85">
                   Référencement local + Fiche Google Business Profile
                 </span>
               </CheckItem>
               <CheckItem>
-                <span className="text-white/85">
+                <span className="text-fg/85">
                   Conformité au code des devoirs professionnels + dossier pour le
                   conseil régional
                 </span>
               </CheckItem>
               <CheckItem>
-                <span className="text-white/85">
+                <span className="text-fg/85">
                   Formation (tutoriels vidéo personnalisés) et hébergement européen
                   la première année
                 </span>
@@ -654,18 +654,18 @@ export default function GeometresPage() {
                 <li>
                   Prise de rendez-vous en ligne avec acompte (créneau réservé =
                   acompte encaissé, zéro no-show)
-                  <span className="text-white/80">
+                  <span className="text-fg/80">
                     {' '}
                     : + {BOOKING_OPTION_PRICE} € HT
                   </span>
                 </li>
                 <li>
                   Espace dédié aux prescripteurs (notaires, architectes…)
-                  <span className="text-white/80"> : sur devis</span>
+                  <span className="text-fg/80"> : sur devis</span>
                 </li>
                 <li>
                   Maintenance mensuelle
-                  <span className="text-white/80"> : sur devis</span>
+                  <span className="text-fg/80"> : sur devis</span>
                 </li>
               </ul>
             </div>
@@ -687,9 +687,9 @@ export default function GeometresPage() {
       {/* ── GARANTIE ─────────────────────────────────────── */}
       <section
         aria-labelledby="guarantee-heading"
-        className="text-white py-16 lg:py-24"
+        className="text-fg py-16 lg:py-24"
       >
-        <div className="text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[0_24px_64px_rgba(2,2,7,0.55)]">
+        <div className="text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[var(--shadow-panel)]">
           <div className="bg-primary/15 p-4 rounded-full inline-flex mx-auto mb-6">
             <ShieldCheck size={56} className="text-primary" />
           </div>
@@ -701,7 +701,7 @@ export default function GeometresPage() {
             Vous ne soldez que lorsque votre site est en ligne et conforme aux
             règles de l&apos;Ordre.
           </h2>
-          <p className="text-white/80 mt-4 text-lg leading-relaxed">
+          <p className="text-fg/80 mt-4 text-lg leading-relaxed">
             Avant de commencer, le périmètre et le prix sont écrits. Tant qu&apos;un
             point du périmètre ne fonctionne pas, je corrige sans frais et vous ne
             réglez pas le solde. Après la mise en ligne, tout bug est corrigé
@@ -714,7 +714,7 @@ export default function GeometresPage() {
       {/* ── À PROPOS ─────────────────────────────────────── */}
       <section
         aria-labelledby="about-heading"
-        className="text-white py-16 lg:py-24"
+        className="tone-paper text-fg py-16 lg:py-24"
       >
         <div className="max-w-3xl mx-auto px-4 text-center">
           <Image
@@ -733,7 +733,7 @@ export default function GeometresPage() {
           >
             Vous parlez au développeur, pas à un commercial.
           </h2>
-          <p className="text-white/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-fg/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
             Je suis Guillaume, développeur web freelance depuis plus de 10 ans. Pas
             d&apos;agence, pas d&apos;intermédiaire, pas de sous-traitance : la
             personne qui comprend votre besoin est celle qui construit votre site.
@@ -746,7 +746,7 @@ export default function GeometresPage() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────── */}
-      <section aria-labelledby="faq-heading" className="text-white py-16 lg:py-24">
+      <section aria-labelledby="faq-heading" className="tone-white text-fg py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4">
           <h2
             id="faq-heading"
@@ -760,7 +760,7 @@ export default function GeometresPage() {
                 key={item.q}
                 className="group bg-surface border border-border rounded-2xl px-6 py-5 open:border-border-strong"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-heading font-semibold text-lg text-white marker:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-heading font-semibold text-lg text-fg marker:hidden">
                   {item.q}
                   <span
                     aria-hidden
@@ -781,7 +781,7 @@ export default function GeometresPage() {
       {/* ── CTA FINAL ────────────────────────────────────── */}
       <section
         aria-labelledby="cta-heading"
-        className="text-white py-16 lg:py-24"
+        className="text-fg py-16 lg:py-24"
       >
         <div className="max-w-3xl mx-auto text-center px-4">
           <h2
