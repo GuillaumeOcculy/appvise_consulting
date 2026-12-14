@@ -37,11 +37,12 @@ export default function StickyCTA() {
     >
       <div className="site-bar backdrop-blur-md border-t border-border p-3">
         <div className="flex gap-2">
-          <Button variant="primary" size="sm" href={bookingHref(pathname)} className="flex-1">
-            Appel gratuit
+          {/* Le diagnostic mène ; le quiz reste un second choix, plus étroit et plus discret. */}
+          <Button variant="primary" size="sm" href={bookingHref(pathname)} className="flex-[2]">
+            Diagnostic gratuit
           </Button>
           {!landing && (
-            <Button variant="secondary" size="sm" href="/quiz" className="flex-1">
+            <Button variant="secondary" size="sm" href="/quiz" className="flex-1 !px-3">
               Quiz 2 min
             </Button>
           )}

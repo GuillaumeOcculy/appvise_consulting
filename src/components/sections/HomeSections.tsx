@@ -1,12 +1,8 @@
 import HeroSection from '@/components/sections/HeroSection'
 import ProblemSection from '@/components/sections/ProblemSection'
 import AutomationExamples from '@/components/sections/AutomationExamples'
-import TrustBar from '@/components/sections/TrustBar'
 import CaseStudyCards from '@/components/sections/CaseStudyCards'
-import ClientLogos from '@/components/sections/ClientLogos'
 import Testimonials from '@/components/sections/Testimonials'
-import InlineCTA from '@/components/sections/InlineCTA'
-import HonestySection from '@/components/sections/HonestySection'
 import MethodTimeline from '@/components/sections/MethodTimeline'
 import GuaranteeBlock from '@/components/sections/GuaranteeBlock'
 import CTASection from '@/components/sections/CTASection'
@@ -16,8 +12,9 @@ import AboutSection from '@/components/sections/AboutSection'
 // les aperçus de style, qui montrent la même page dans un autre style
 // (src/lib/style-previews.ts). L'appel final doit rester le dernier bloc :
 // le style A le repère ainsi pour le garder sombre.
-// Ordre : problème → ce qui s'automatise → méthode → garantie (avec bouton) → preuves
-// (avis, missions, bouton) → crédibilité (références, badges) → objections → à propos → appel.
+// Ordre : problème → ce qui s'automatise → méthode → garantie (seul endroit où elle est
+// détaillée, avec bouton) → preuves (avis, missions + bouton) → à propos (qui je suis,
+// ce que je ne ferai pas, expérience passée) → appel. 9 sections : ne pas rallonger.
 export default function HomeSections() {
   return (
     <>
@@ -28,10 +25,6 @@ export default function HomeSections() {
       <GuaranteeBlock />
       <Testimonials />
       <CaseStudyCards />
-      <InlineCTA />
-      <ClientLogos />
-      <TrustBar />
-      <HonestySection />
       <AboutSection />
       <CTASection />
     </>

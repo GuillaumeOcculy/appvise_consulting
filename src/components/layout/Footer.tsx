@@ -46,7 +46,7 @@ export default function Footer() {
               <li><Link href="/" className="text-text-muted hover:text-fg transition-colors text-sm">Accueil</Link></li>
               <li><Link href="/cas-clients" className="text-text-muted hover:text-fg transition-colors text-sm">Cas clients</Link></li>
               <li><Link href="/quiz" className="text-text-muted hover:text-fg transition-colors text-sm">Quiz (2 min)</Link></li>
-              <li><Link href="/rendez-vous" className="text-text-muted hover:text-fg transition-colors text-sm">Appel gratuit</Link></li>
+              <li><Link href="/rendez-vous" className="text-text-muted hover:text-fg transition-colors text-sm">Diagnostic gratuit</Link></li>
             </ul>
           </div>
 

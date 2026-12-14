@@ -22,18 +22,19 @@ export default function ProblemSection() {
             Le problème, ce n&apos;est pas votre métier. C&apos;est tout ce qu&apos;il y a autour.
           </h2>
           <p className="text-text-muted text-lg mt-4">
-            Vous êtes doué pour ce que vous faites. Mais votre journée part ailleurs.
+            Votre métier, vous le maîtrisez. Mais votre journée part ailleurs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        {/* Une liste, pas une grille de cartes : trois constats qui se lisent d'un trait. */}
+        <ul role="list" className="max-w-4xl mx-auto mt-12 divide-y divide-border border-y border-border">
           {blocks.map((block) => (
-            <div key={block.title} className="bg-surface border border-border rounded-2xl p-6">
-              <h3 className="font-heading font-semibold text-lg text-fg">{block.title}</h3>
-              <p className="text-text-muted text-[15px] leading-relaxed mt-3">{block.body}</p>
-            </div>
+            <li key={block.title} className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 md:gap-10 py-6 md:py-7">
+              <h3 className="font-heading font-semibold text-lg md:text-xl text-fg tracking-[-0.02em]">{block.title}</h3>
+              <p className="text-text-muted text-[15px] md:text-base leading-relaxed">{block.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="max-w-2xl mx-auto text-center mt-12 space-y-4">
           <p className="text-fg/85 text-lg leading-relaxed">

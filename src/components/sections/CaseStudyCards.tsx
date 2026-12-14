@@ -1,3 +1,7 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import Button from '@/components/ui/Button'
+
 const missions = [
   {
     label: 'Géomètre-expert · Cabinet Laurent Bazile',
@@ -7,6 +11,8 @@ const missions = [
       value: 'Tous les jours',
       caption: 'il s\'en sert pour son activité',
     },
+    // Le cas est détaillé sur la page des géomètres-experts.
+    link: { href: '/geometres', label: 'Lire le cas en détail' },
   },
   {
     label: 'Confiserie · Savoirs Sucrés',
@@ -17,7 +23,13 @@ const missions = [
       caption: 'de calcul manuel en moins',
     },
   },
-]
+] as {
+  label: string
+  title: string
+  body: string
+  stat?: { value: string; caption: string }
+  link?: { href: string; label: string }
+}[]
 
 // Grille seule, réutilisée en tête de /cas-clients.
 export function MissionCards() {
@@ -41,20 +53,46 @@ export function MissionCards() {
               <p className="text-text-muted text-[13px] mt-1">{m.stat.caption}</p>
             </div>
           )}
+          {m.link && (
+            <Link
+              href={m.link.href}
+              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-fg underline underline-offset-4 decoration-fg/30 hover:decoration-primary"
+            >
+              {m.link.label}
+              <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          )}
         </div>
       ))}
     </div>
   )
 }
 
+// Les missions, puis la relance du milieu de page (l'ancien bloc InlineCTA).
 export default function CaseStudyCards() {
   return (
     <section id="cas-clients" aria-labelledby="cases-heading" className="tone-white text-fg py-16 lg:py-24">
       <div className="max-w-5xl mx-auto px-4">
-        <h2 id="cases-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
+        <h2 id="cases-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12 tracking-[-0.02em]">
           Quelques missions concrètes.
         </h2>
         <MissionCards />
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-border pt-10 text-center sm:text-left">
+          <div>
+            <p className="font-heading font-semibold text-lg lg:text-xl text-fg">
+              Un besoin proche du vôtre ?
+            </p>
+            <p className="text-text-muted text-sm mt-1">
+              Diagnostic gratuit de 30 min, écrit sous 48&nbsp;h, sans engagement.{' '}
+              <Link href="/cas-clients" className="underline underline-offset-4 decoration-fg/30 hover:text-fg hover:decoration-primary">
+                Voir tous les cas clients
+              </Link>
+            </p>
+          </div>
+          <Button variant="primary" href="/rendez-vous" className="shrink-0">
+            Réserver mon diagnostic gratuit
+          </Button>
+        </div>
       </div>
     </section>
   )

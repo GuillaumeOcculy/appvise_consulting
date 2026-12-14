@@ -39,7 +39,7 @@ export default function AutomationExamples() {
           <h2 id="examples-heading" className="font-heading font-semibold text-2xl md:text-4xl mt-3 tracking-[-0.02em]">
             Ce qui se répète peut tourner sans vous.
           </h2>
-          <p className="text-text-muted text-lg mt-4 leading-relaxed">
+          <p className="text-text-muted text-lg mt-4 leading-relaxed max-w-2xl mx-auto">
             La plupart du temps, il n&apos;y a pas besoin d&apos;intelligence artificielle. Il faut un process clair et des outils qui se parlent. L&apos;IA vient en renfort, là où il faut comprendre un texte ou en écrire un.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function AutomationExamples() {
             Des exemples. Votre liste à vous sort du diagnostic.
           </p>
           <p className="text-fg/85 text-lg leading-relaxed mt-6">
-            Je fais les deux. Et si rien ne mérite d&apos;être automatisé chez vous, <span className="text-primary">je vous le dis.</span>
+            Sans IA ou avec, je fais les deux. Et si rien ne mérite d&apos;être automatisé chez vous, <span className="text-primary">je vous le dis.</span>
           </p>
         </div>
       </div>

@@ -1,83 +1,107 @@
+/* eslint-disable @next/next/no-img-element */
 import Image from 'next/image'
-import { Youtube, Briefcase, Code, Brain, Sparkles } from 'lucide-react'
+import { Youtube } from 'lucide-react'
 import { YOUTUBE_URL } from '@/lib/constants'
 
-const highlights = [
-  { icon: Code, label: '+10 ans de développement web' },
-  { icon: Briefcase, label: '15+ projets livrés' },
-  { icon: Brain, label: 'Double certifié n8n' },
-  { icon: Sparkles, label: 'Ingénieur IA' },
+// Qui je suis, ce que je ne ferai pas, et d'où vient mon expérience : un seul
+// bloc de crédibilité avant l'appel final (il remplace les anciens blocs
+// « Une base technique solide », badges et « Ce que je ne ferai pas »).
+
+// Ce que je ne ferai pas. Ne pas y redire la garantie (déjà dans GuaranteeBlock).
+const refusals = [
+  'Vous vendre de l\'IA là où une règle simple suffit.',
+  'Vous parler en jargon : on parle de vos relances et de vos clients, pas de technologies.',
 ]
 
-const sectors = [
-  'Énergie', 'Santé', 'Télécoms', 'Data Intelligence',
-  'Assurance', 'Tourisme', 'Événementiel', 'Crowdfunding',
+// Logos de l'expérience passée (pas des missions d'automatisation).
+// `h` est réglé logo par logo pour un poids optique égal.
+type Client = { name: string; src: string; h: string }
+
+const clients: Client[] = [
+  { name: 'Effy', src: '/logos/effy.svg', h: 'h-7 lg:h-8' },
+  { name: 'Altares D&B', src: '/logos/altares.svg', h: 'h-5 lg:h-6' },
+  { name: 'Wifirst', src: '/logos/wifirst.svg', h: 'h-20 lg:h-24' },
+  { name: 'SideCare', src: '/logos/sidecare.svg', h: 'h-11 lg:h-12' },
+  { name: 'Solocal', src: '/logos/solocal.svg', h: 'h-6 lg:h-7' },
+  { name: 'Weezevent', src: '/logos/weezevent.svg', h: 'h-7 lg:h-8' },
+  { name: 'Hubflo', src: '/logos/hubflo.svg', h: 'h-7 lg:h-8' },
+  { name: 'EasyCrowd', src: '/logos/easycrowd.svg', h: 'h-6 lg:h-7' },
+  { name: 'Prium Solutions', src: '/logos/prium.png', h: 'h-6 lg:h-7' },
 ]
+
+function LogoItem({ name, src, h, hidden = false }: Client & { hidden?: boolean }) {
+  return (
+    <li className="flex shrink-0 items-center justify-center px-8 lg:px-12" aria-hidden={hidden || undefined}>
+      <img
+        src={src}
+        alt={hidden ? '' : name}
+        loading="lazy"
+        className={`${h} w-auto max-w-[170px] object-contain opacity-60 transition-opacity duration-200 hover:opacity-100 [filter:var(--logo-filter)]`}
+      />
+    </li>
+  )
+}
 
 export default function AboutSection() {
   return (
-    <section aria-labelledby="about-heading" className="tone-white text-fg py-16 lg:py-24">
+    <section aria-labelledby="about-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-4xl mx-auto px-4">
-        <div className="text-center">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
           <Image
             src="/images/profile_picture.png"
             alt="Guillaume Occuly"
-            width={160}
-            height={160}
-            className="w-40 h-40 rounded-full mx-auto object-cover"
+            width={176}
+            height={176}
+            className="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover shrink-0"
           />
-          <h2 id="about-heading" className="font-heading font-semibold text-2xl md:text-4xl mt-6">
-            Guillaume Occuly
-          </h2>
-          <p className="text-fg/80 mt-4 text-lg leading-relaxed max-w-2xl mx-auto">
-            Développeur web depuis plus de 10 ans et double certifié n8n, j&apos;automatise les process des indépendants et des TPE. Ce qui peut l&apos;être, je l&apos;automatise. Ce qui ne peut pas, je le développe sur-mesure. Et l&apos;IA, jamais pour le principe : seulement là où elle rapporte du temps ou des clients.
-          </p>
-        </div>
+          <div className="max-w-[62ch]">
+            <h2 id="about-heading" className="font-heading font-semibold text-2xl md:text-4xl tracking-[-0.02em] text-center md:text-left">
+              Guillaume Occuly
+            </h2>
+            <p className="text-fg/85 mt-4 text-lg leading-relaxed">
+              Développeur web depuis plus de 10 ans, doublement certifié sur n8n, l&apos;outil d&apos;automatisation que j&apos;utilise, j&apos;automatise les process des indépendants et des TPE. Ce qui peut l&apos;être, je l&apos;automatise. Ce qui ne peut pas, je le développe sur mesure.
+            </p>
+            <p className="text-text-muted mt-4 leading-relaxed">
+              Avant, j&apos;ai construit des outils utilisés par des millions de personnes, pour des entreprises comme Effy, Solocal ou Wifirst. Ce qui compte pour vous : ce que je livre est fait pour tenir dans la durée.
+            </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
-          {highlights.map((item) => (
-            <div key={item.label} className="flex flex-col items-center text-center gap-2 p-4">
-              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10">
-                <item.icon size={20} className="text-primary" />
-              </span>
-              <span className="text-sm text-fg/80">{item.label}</span>
-            </div>
-          ))}
-        </div>
+            <h3 className="font-heading font-semibold text-lg mt-8">Ce que je ne ferai pas</h3>
+            <ul role="list" className="mt-3 space-y-2">
+              {refusals.map((item) => (
+                <li key={item} className="flex gap-3 text-fg/85 leading-relaxed text-left">
+                  <span aria-hidden className="mt-[0.6em] w-1.5 h-1.5 bg-primary shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
 
-        <div className="mt-10 text-center">
-          <p className="text-sm text-fg/50 uppercase tracking-wider mb-4">Secteurs d&apos;intervention</p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {sectors.map((sector) => (
-              <span
-                key={sector}
-                className="text-xs px-3 py-1.5 rounded-full border border-fg/20 text-fg/70"
+            {YOUTUBE_URL && (
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-8 text-sm font-medium text-fg underline underline-offset-4 decoration-fg/30 hover:decoration-primary"
               >
-                {sector}
-              </span>
-            ))}
+                <Youtube size={18} className="text-primary" />
+                Ma chaîne YouTube
+              </a>
+            )}
           </div>
         </div>
+      </div>
 
-        <div className="mt-10 text-center max-w-2xl mx-auto">
-          <p className="text-fg/60 text-sm leading-relaxed">
-            Des startups early-stage aux grands groupes (Effy, Altares D&amp;B, Solocal, Wifirst), j&apos;ai construit des APIs servant des millions d&apos;utilisateurs, lancé mon propre produit mobile, et j&apos;intègre aujourd&apos;hui l&apos;IA en entreprise : chatbots spécialisés santé, formation d&apos;équipes à l&apos;IA et aux outils comme Claude Code. Je combine cette expérience pour offrir un diagnostic unique : automatiser quand c&apos;est possible, intégrer l&apos;IA quand c&apos;est utile, développer quand c&apos;est nécessaire.
-          </p>
-        </div>
-
-        {YOUTUBE_URL && (
-          <div className="text-center mt-8">
-            <a
-              href={YOUTUBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary hover:underline"
-            >
-              <Youtube size={20} />
-              Ma chaîne YouTube
-            </a>
-          </div>
-        )}
+      <p className="text-center text-text-muted text-sm mt-16 px-4">
+        J&apos;ai développé pour eux avant de me consacrer aux indépendants.
+      </p>
+      <div className="marquee-group marquee-mask mt-6 overflow-hidden">
+        <ul className="animate-marquee flex w-max items-center">
+          {clients.map((c) => (
+            <LogoItem key={c.name} {...c} />
+          ))}
+          {clients.map((c) => (
+            <LogoItem key={`dup-${c.name}`} {...c} hidden />
+          ))}
+        </ul>
       </div>
     </section>
   )

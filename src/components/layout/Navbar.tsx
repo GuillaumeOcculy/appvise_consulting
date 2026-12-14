@@ -135,7 +135,7 @@ export default function Navbar() {
               )
             )}
             <Button variant="primary" size="sm" href={booking}>
-              Appel gratuit
+              Diagnostic gratuit
             </Button>
           </div>
 
@@ -221,7 +221,7 @@ export default function Navbar() {
 
         <div className="mobile-menu-content p-4">
           <Button variant="primary" href={booking} className="w-full" onClick={() => setMenuOpen(false)}>
-            Appel gratuit
+            Diagnostic gratuit
           </Button>
         </div>
       </div>
