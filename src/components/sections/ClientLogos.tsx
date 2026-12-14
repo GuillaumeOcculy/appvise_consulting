@@ -24,7 +24,7 @@ function LogoItem({ name, src, h, hidden = false }: Client & { hidden?: boolean 
         src={src}
         alt={hidden ? '' : name}
         loading="lazy"
-        className={`${h} w-auto max-w-[170px] object-contain opacity-55 transition-opacity duration-200 hover:opacity-100 [filter:brightness(0)_invert(1)]`}
+        className={`${h} w-auto max-w-[170px] object-contain opacity-55 transition-opacity duration-200 hover:opacity-100 [filter:var(--logo-filter)]`}
       />
     </li>
   )
@@ -32,7 +32,7 @@ function LogoItem({ name, src, h, hidden = false }: Client & { hidden?: boolean 
 
 export default function ClientLogos() {
   return (
-    <section aria-labelledby="trust-heading" className="text-white py-16 lg:py-24">
+    <section aria-labelledby="trust-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-3xl mx-auto px-4 text-center">
         <h2 id="trust-heading" className="font-heading font-semibold text-2xl md:text-4xl">
           Une base technique solide.

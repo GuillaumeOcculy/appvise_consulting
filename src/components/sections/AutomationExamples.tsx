@@ -30,7 +30,7 @@ const columns = [
 
 export default function AutomationExamples() {
   return (
-    <section id="exemples" aria-labelledby="examples-heading" className="text-white py-16 lg:py-24 scroll-mt-24">
+    <section id="exemples" aria-labelledby="examples-heading" className="tone-white text-fg py-16 lg:py-24 scroll-mt-24">
       <div className="max-w-5xl mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
@@ -57,7 +57,7 @@ export default function AutomationExamples() {
               <div className="mt-6 space-y-3">
                 {col.items.map((item) => (
                   <CheckItem key={item}>
-                    <span className="text-white/85 text-[15px] leading-relaxed">{item}</span>
+                    <span className="text-fg/85 text-[15px] leading-relaxed">{item}</span>
                   </CheckItem>
                 ))}
               </div>
@@ -69,7 +69,7 @@ export default function AutomationExamples() {
           <p className="text-text-muted text-sm">
             Des exemples. Votre liste à vous sort du diagnostic.
           </p>
-          <p className="text-white/85 text-lg leading-relaxed mt-6">
+          <p className="text-fg/85 text-lg leading-relaxed mt-6">
             Je fais les deux. Et si rien ne mérite d&apos;être automatisé chez vous, <span className="text-primary">je vous le dis.</span>
           </p>
         </div>

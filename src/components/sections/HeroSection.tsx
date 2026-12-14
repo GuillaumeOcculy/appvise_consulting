@@ -3,7 +3,7 @@ import { heroEnter } from '@/lib/motion'
 
 export default function HeroSection() {
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="text-white pt-36 pb-24 lg:pt-52 lg:pb-32">
+    <section id="hero" aria-labelledby="hero-heading" className="text-fg pt-36 pb-24 lg:pt-52 lg:pb-32">
       <div className="max-w-3xl mx-auto text-center px-4">
         <p className={`${heroEnter.eyebrow} text-primary text-[13px] font-semibold uppercase tracking-[0.2em] mb-6`}>
           Automatisation de vos process, avec ou sans IA
@@ -27,7 +27,7 @@ export default function HeroSection() {
         </p>
         {/* Retour client (accord de Laurent Bazile pour être cité, cas détaillé sur /geometres). */}
         <figure className={`${heroEnter.closing} inline-block bg-surface-2 border border-border-strong rounded-2xl px-6 py-4 mt-12`}>
-          <blockquote className="text-white text-base md:text-lg font-medium">
+          <blockquote className="text-fg text-base md:text-lg font-medium">
             «&nbsp;J&apos;utilise le site <span className="text-primary">tous les jours.</span>&nbsp;»
           </blockquote>
           <figcaption className="text-text-muted text-sm mt-1">

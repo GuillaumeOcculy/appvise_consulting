@@ -24,8 +24,12 @@
   --color-cobalt: #102A8F;
   --color-framboise: #9C1A50;
 
-  /* Text on dark */
+  /* Text. `fg` is the text colour of the zone you are in: white on the dark
+     canvas, ink inside a light tone (.tone-paper / .tone-white below). Use
+     `text-fg` for text; keep `white` for what must stay white everywhere
+     (the label of a corail button). */
   --color-white: #FFFFFF;
+  --color-fg: #FFFFFF;
   --color-text-primary: #F4F2EE;
   --color-text-muted: #B4B4BC;  /* secondary text on near-black */
   --color-text-faint: #6B6B73;  /* muted / captions */
@@ -33,6 +37,7 @@
   /* Borders — hairlines on dark */
   --color-border: rgba(244, 242, 238, 0.12);
   --color-border-strong: rgba(244, 242, 238, 0.22);
+  --color-border-button: rgba(244, 242, 238, 0.12); /* outline of a secondary button */
 
   /* Success → corail (the brand has no green; emphasis is corail) */
   --color-success: #FF4D6D;
@@ -65,6 +70,12 @@
   --shadow-md: 0 8px 24px rgba(2, 2, 7, 0.45);
   --shadow-lg: 0 24px 64px rgba(2, 2, 7, 0.55);
   --shadow-accent: 0 6px 24px rgba(255, 77, 109, 0.28); /* corail glow — primary CTA only */
+
+  /* Tone-dependent values (redefined by the light tones below). */
+  --shadow-card: none;                                 /* a card (bg-surface + border) */
+  --shadow-panel: 0 24px 64px rgba(2, 2, 7, 0.55);     /* a large raised panel */
+  --logo-filter: brightness(0) invert(1);              /* client logos: white on dark */
+  --emphasis-weight: inherit;                          /* corail words inside a paragraph */
 }
 
 html {
@@ -105,6 +116,111 @@ h1, h2, h3 {
     #020207;
 }
 
+/* ── Tones — « Jour et nuit » ─────────────────────────────────────────────
+   The page opens on the dark signature canvas (hero, page header), then the
+   body reads on light « sheets ». A sheet is a block carrying .tone-paper or
+   .tone-white: it redefines the theme variables, so everything inside keeps
+   its usual classes (text-fg, text-text-muted, bg-surface, border-border…)
+   and simply reads dark-on-light. Blocks without a tone stay on the canvas
+   (hero, guarantee, final call, footer).
+
+     .tone-paper   Paper ground, white cards
+     .tone-white   white ground, Paper cards — alternate with paper
+     .tone-dark    back to the dark values (a dark block inside a sheet)
+
+   Only charter colours: Paper, white, Ink, and Ink at reduced opacity.
+   To go back to the all-dark site: put `style-sombre` on <body> (layout.tsx).
+   /style-sombre shows the home page that way. */
+.tone-paper,
+.tone-white {
+  --color-fg: #0B0B12;
+  --color-text-primary: #0B0B12;
+  --color-text-muted: rgba(11, 11, 18, 0.72);
+  --color-text-faint: rgba(11, 11, 18, 0.6);
+  --color-surface: #FFFFFF;
+  --color-surface-2: rgba(11, 11, 18, 0.045);
+  --color-border: rgba(11, 11, 18, 0.1);
+  --color-border-strong: rgba(11, 11, 18, 0.22);
+  --color-border-button: rgba(11, 11, 18, 0.28);
+  --shadow-card: 0 1px 2px rgba(11, 11, 18, 0.04), 0 10px 28px -14px rgba(11, 11, 18, 0.14);
+  --shadow-panel: 0 24px 64px -24px rgba(11, 11, 18, 0.22);
+  --logo-filter: brightness(0);
+  --emphasis-weight: 600;
+  background-color: #F4F2EE;
+  color: #0B0B12;
+}
+.tone-white {
+  --color-surface: #F4F2EE;
+  --shadow-card: none;
+  background-color: #FFFFFF;
+}
+.tone-dark,
+.style-sombre :is(.tone-paper, .tone-white) {
+  --color-fg: #FFFFFF;
+  --color-text-primary: #F4F2EE;
+  --color-text-muted: #B4B4BC;
+  --color-text-faint: #6B6B73;
+  --color-surface: rgba(244, 242, 238, 0.04);
+  --color-surface-2: rgba(244, 242, 238, 0.07);
+  --color-border: rgba(244, 242, 238, 0.12);
+  --color-border-strong: rgba(244, 242, 238, 0.22);
+  --color-border-button: rgba(244, 242, 238, 0.12);
+  --shadow-card: none;
+  --shadow-panel: 0 24px 64px rgba(2, 2, 7, 0.55);
+  --logo-filter: brightness(0) invert(1);
+  --emphasis-weight: inherit;
+  color: #FFFFFF;
+}
+.style-sombre :is(.tone-paper, .tone-white) {
+  background-color: transparent;
+}
+
+/* A sheet has rounded corners where it starts and where it stops, so the
+   signature canvas shows around it. Neighbouring sheets stay square. */
+main > :not(.tone-paper, .tone-white) + :is(.tone-paper, .tone-white) {
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+main > :is(.tone-paper, .tone-white):is(:last-child, :has(+ :not(.tone-paper, .tone-white))) {
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+.style-sombre main > :is(.tone-paper, .tone-white) {
+  border-radius: 0;
+}
+
+@layer base {
+  /* Cards: a very light shadow on Paper, none elsewhere. A shadow-* utility
+     on the card still wins (utilities come after base). */
+  .bg-surface.border {
+    box-shadow: var(--shadow-card);
+  }
+  /* Corail emphasis inside a paragraph: bolder on a light ground, where
+     corail alone reads weaker than on near-black. */
+  p span.text-primary {
+    font-weight: var(--emphasis-weight);
+  }
+}
+
+/* Long-form text (legal pages, case studies) follows the tone it sits in.
+   Unlayered on purpose: it must win over the typography plugin's own colours. */
+.prose {
+  --tw-prose-body: var(--color-text-muted);
+  --tw-prose-headings: var(--color-fg);
+  --tw-prose-lead: var(--color-text-muted);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-fg);
+  --tw-prose-counters: var(--color-text-faint);
+  --tw-prose-bullets: var(--color-text-faint);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-fg);
+  --tw-prose-quote-borders: var(--color-border-strong);
+  --tw-prose-captions: var(--color-text-faint);
+  --tw-prose-code: var(--color-fg);
+  --tw-prose-th-borders: var(--color-border-strong);
+  --tw-prose-td-borders: var(--color-border);
+}
+
 /* The square corail accent dot — sharp corners (radius 0), never rounded.
    Sized to cap-height, sits at the end of a wordmark. */
 .accent-dot {
@@ -139,6 +255,11 @@ h1, h2, h3 {
    The text never hides: only the dots and the connector lines change.
    Transitions live on the "play" state only, so arming is instant. */
 .method-steps[data-state="armed"] .step-fill { opacity: 0; }
+/* The number follows its dot: text colour while the dot is off, white once lit. */
+.method-steps[data-state="armed"] .step-num { color: var(--color-fg); }
+.method-steps[data-state="play"] .step-num {
+  transition: color 200ms ease var(--dot-delay, 0ms);
+}
 .method-steps[data-state="armed"] .step-line { clip-path: inset(0 0 100% 0); }
 
 .method-steps[data-state="play"] .step-fill {

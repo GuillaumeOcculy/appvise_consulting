@@ -2,7 +2,7 @@ import Button from '@/components/ui/Button'
 
 export default function CTASection() {
   return (
-    <section aria-labelledby="cta-heading" className="text-white py-16 lg:py-24">
+    <section aria-labelledby="cta-heading" className="text-fg py-16 lg:py-24">
       <div className="max-w-3xl mx-auto text-center px-4">
         <h2 id="cta-heading" className="font-heading font-semibold text-2xl md:text-4xl">
           Parlons de votre projet.

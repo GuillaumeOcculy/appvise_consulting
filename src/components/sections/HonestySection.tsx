@@ -8,7 +8,7 @@ const items = [
 
 export default function HonestySection() {
   return (
-    <section aria-labelledby="honesty-heading" className="text-white py-16 lg:py-24">
+    <section aria-labelledby="honesty-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4">
         <h2 id="honesty-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
           Ce que je ne ferai pas
@@ -17,7 +17,7 @@ export default function HonestySection() {
           {items.map((item) => (
             <div key={item} className="bg-surface border border-border rounded-2xl p-6">
               <X size={24} className="text-primary mb-3" />
-              <p className="text-white/90">{item}</p>
+              <p className="text-fg/90">{item}</p>
             </div>
           ))}
         </div>

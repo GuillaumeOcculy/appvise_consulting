@@ -69,7 +69,7 @@ fbq('track', 'PageView');`}
         </noscript>
         {/* End Meta Pixel Code */}
       </head>
-      <body className="font-body text-white antialiased">
+      <body className="font-body text-fg antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded">
           Aller au contenu principal
         </a>

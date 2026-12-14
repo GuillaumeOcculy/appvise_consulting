@@ -11,7 +11,7 @@ export default function Badge({ icon: Icon, label }: BadgeProps) {
       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10">
         <Icon size={20} className="text-primary" />
       </span>
-      <span className="text-sm text-white">{label}</span>
+      <span className="text-sm text-fg">{label}</span>
     </li>
   )
 }

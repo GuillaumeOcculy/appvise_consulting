@@ -11,15 +11,21 @@ export default function MentionsLegalesPage() {
   const email = CONTACT_EMAIL || 'guillaume@appvise-consulting.com'
 
   return (
-    <div className="text-white py-24 lg:py-32">
-      <div className="max-w-prose mx-auto px-4">
+    <>
+      {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
+      <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
+        <div className="max-w-prose mx-auto px-4">
         <a href="/" className="text-primary hover:underline text-sm">
           &larr; Retour à l&apos;accueil
         </a>
 
         <h1 className="font-heading font-semibold text-3xl md:text-4xl mt-8">Mentions légales</h1>
+        </div>
+      </header>
 
-        <div className="prose prose-lg prose-invert prose-a:text-primary prose-headings:font-semibold mt-8">
+      <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
+        <div className="max-w-prose mx-auto px-4">
+        <div className="prose prose-lg prose-a:text-primary prose-headings:font-semibold">
           <h2>Éditeur du site</h2>
           <p>
             Le site <strong>{SITE_URL}</strong> est édité par :
@@ -72,7 +78,8 @@ export default function MentionsLegalesPage() {
             à l&apos;adresse : <a href={`mailto:${email}`}>{email}</a>.
           </p>
         </div>
+        </div>
       </div>
-    </div>
+    </>
   )
 }

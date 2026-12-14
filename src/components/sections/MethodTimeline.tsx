@@ -43,7 +43,7 @@ export default function MethodTimeline() {
   }, [])
 
   return (
-    <section aria-labelledby="method-heading" className="text-white py-16 lg:py-24">
+    <section aria-labelledby="method-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-2xl mx-auto px-4">
         <h2 id="method-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
           Ma méthode en 4 étapes
@@ -57,7 +57,7 @@ export default function MethodTimeline() {
               <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full border border-border-strong text-white font-heading font-semibold text-sm shrink-0">
                 {/* Pastille éteinte = simple contour ; le remplissage corail recouvre le contour une fois allumée. */}
                 <span aria-hidden className="step-fill absolute -inset-px rounded-full bg-primary" />
-                <span className="relative">{i + 1}</span>
+                <span className="step-num relative">{i + 1}</span>
               </div>
               <div className="pt-1.5">
                 <h3 className="font-heading font-semibold text-lg">{step.title}</h3>

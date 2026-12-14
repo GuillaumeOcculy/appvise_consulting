@@ -42,12 +42,12 @@ function TestimonialCard({ quote, name, company }: Testimonial) {
         </span>
       </div>
 
-      <blockquote className="mt-5 text-[15px] leading-relaxed text-white/85">
+      <blockquote className="mt-5 text-[15px] leading-relaxed text-fg/85">
         «&nbsp;{quote}&nbsp;»
       </blockquote>
 
       <figcaption className="mt-auto flex flex-col border-t border-border pt-5">
-        <span className="font-heading font-semibold text-sm text-white">{name}</span>
+        <span className="font-heading font-semibold text-sm text-fg">{name}</span>
         <span className="text-text-muted text-xs mt-0.5">{company}</span>
       </figcaption>
     </figure>
@@ -56,7 +56,7 @@ function TestimonialCard({ quote, name, company }: Testimonial) {
 
 export default function Testimonials() {
   return (
-    <section aria-labelledby="reviews-heading" className="text-white py-16 lg:py-24">
+    <section aria-labelledby="reviews-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4">
         <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em] text-center mb-4">
           Avis clients

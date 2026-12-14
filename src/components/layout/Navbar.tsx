@@ -13,9 +13,10 @@ export default function Navbar() {
   // Fermeture au clavier (Échap) : instantanée, sans fondu — une action clavier ne s'anime pas.
   const [instantClose, setInstantClose] = useState(false)
   const pathname = usePathname()
-  // La navbar n'est transparente que par-dessus le hero sombre de la home.
-  // Sur les autres pages (fond clair), elle reste solide pour rester lisible.
-  const solid = scrolled || pathname !== '/'
+  // La navbar n'est transparente que par-dessus le hero sombre de la home
+  // (et de /style-sombre, la même page dans l'ancien style). Ailleurs, et dès
+  // qu'on défile, elle est pleine : elle reste lisible au-dessus des feuilles claires.
+  const solid = scrolled || (pathname !== '/' && pathname !== '/style-sombre')
   const menuRef = useRef<HTMLDivElement>(null)
   const openButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -93,7 +94,7 @@ export default function Navbar() {
       <nav
         aria-label="Navigation principale"
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-          solid ? 'bg-[#020207]/80 backdrop-blur-md border-b border-border' : 'bg-transparent'
+          solid ? 'bg-[#020207]/95 backdrop-blur-md border-b border-border' : 'bg-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
@@ -116,7 +117,7 @@ export default function Navbar() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/80 hover:text-white transition-colors"
+                  className="text-sm text-fg/80 hover:text-fg transition-colors"
                 >
                   {link.label}
                 </a>
@@ -124,7 +125,7 @@ export default function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="text-sm text-white/80 hover:text-white transition-colors"
+                  className="text-sm text-fg/80 hover:text-fg transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -137,7 +138,7 @@ export default function Navbar() {
 
           <button
             ref={openButtonRef}
-            className="lg:hidden p-2 text-white"
+            className="lg:hidden p-2 text-fg"
             onClick={() => { setInstantClose(false); setMenuOpen(true) }}
             aria-label="Menu"
             aria-expanded={menuOpen}
@@ -180,7 +181,7 @@ export default function Navbar() {
           </Link>
           <button
             onClick={() => { setMenuOpen(false); openButtonRef.current?.focus() }}
-            className="p-2 text-white"
+            className="p-2 text-fg"
             aria-label="Fermer le menu"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -197,7 +198,7 @@ export default function Navbar() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-lg text-white hover:text-primary transition-colors"
+                className="text-lg text-fg hover:text-primary transition-colors"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
@@ -206,7 +207,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-lg text-white hover:text-primary transition-colors"
+                className="text-lg text-fg hover:text-primary transition-colors"
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
