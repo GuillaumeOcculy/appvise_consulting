@@ -14,13 +14,13 @@ export default function CTASection() {
         <p className="text-text-muted mt-3 text-[15px] max-w-xl mx-auto">
           Vous choisissez un créneau. Pendant l&apos;appel, on regarde ensemble votre semaine.
         </p>
-        <div className="flex flex-col items-center gap-4 mt-10">
+        <div className="flex flex-col items-center gap-1 mt-10">
           <Button variant="primary" href="/rendez-vous">
             Réserver mon diagnostic gratuit
           </Button>
           <Link
             href="/quiz"
-            className="text-sm text-text-muted underline underline-offset-4 decoration-fg/30 hover:text-fg hover:decoration-primary transition-colors"
+            className="inline-block py-3 text-sm text-text-muted underline underline-offset-4 decoration-fg/30 hover:text-fg hover:decoration-primary transition-colors"
           >
             Pas encore prêt ? Faites le quiz (2&nbsp;min)
           </Link>

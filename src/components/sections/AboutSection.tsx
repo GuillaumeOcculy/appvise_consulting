@@ -13,14 +13,14 @@ const refusals = [
   'Vous parler en jargon : on parle de vos relances et de vos clients, pas de technologies.',
 ]
 
-// Logos de l'expérience passée (pas des missions d'automatisation).
+// Logos de l'expérience passée, en grille fixe (pas des missions d'automatisation).
 // `h` est réglé logo par logo pour un poids optique égal.
 type Client = { name: string; src: string; h: string }
 
 const clients: Client[] = [
   { name: 'Effy', src: '/logos/effy.svg', h: 'h-7 lg:h-8' },
   { name: 'Altares D&B', src: '/logos/altares.svg', h: 'h-5 lg:h-6' },
-  { name: 'Wifirst', src: '/logos/wifirst.svg', h: 'h-20 lg:h-24' },
+  { name: 'Wifirst', src: '/logos/wifirst.svg', h: 'h-20' },
   { name: 'SideCare', src: '/logos/sidecare.svg', h: 'h-11 lg:h-12' },
   { name: 'Solocal', src: '/logos/solocal.svg', h: 'h-6 lg:h-7' },
   { name: 'Weezevent', src: '/logos/weezevent.svg', h: 'h-7 lg:h-8' },
@@ -29,14 +29,14 @@ const clients: Client[] = [
   { name: 'Prium Solutions', src: '/logos/prium.png', h: 'h-6 lg:h-7' },
 ]
 
-function LogoItem({ name, src, h, hidden = false }: Client & { hidden?: boolean }) {
+function LogoItem({ name, src, h }: Client) {
   return (
-    <li className="flex shrink-0 items-center justify-center px-8 lg:px-12" aria-hidden={hidden || undefined}>
+    <li className="flex min-w-0 items-center justify-center h-16 md:h-20">
       <img
         src={src}
-        alt={hidden ? '' : name}
+        alt={name}
         loading="lazy"
-        className={`${h} w-auto max-w-[170px] object-contain opacity-60 transition-opacity duration-200 hover:opacity-100 [filter:var(--logo-filter)]`}
+        className={`${h} w-auto max-w-full md:max-w-[150px] max-h-full object-contain opacity-70 [filter:var(--logo-filter)]`}
       />
     </li>
   )
@@ -93,16 +93,12 @@ export default function AboutSection() {
       <p className="text-center text-text-muted text-sm mt-16 px-4">
         J&apos;ai développé pour eux avant de me consacrer aux indépendants.
       </p>
-      <div className="marquee-group marquee-mask mt-6 overflow-hidden">
-        <ul className="animate-marquee flex w-max items-center">
-          {clients.map((c) => (
-            <LogoItem key={c.name} {...c} />
-          ))}
-          {clients.map((c) => (
-            <LogoItem key={`dup-${c.name}`} {...c} hidden />
-          ))}
-        </ul>
-      </div>
+      {/* Grille fixe, pas de défilé : lisible au toucher et sans mouvement continu. */}
+      <ul role="list" className="max-w-4xl mx-auto mt-6 px-4 grid grid-cols-3 md:grid-cols-5 gap-x-5 md:gap-x-6 gap-y-2">
+        {clients.map((c) => (
+          <LogoItem key={c.name} {...c} />
+        ))}
+      </ul>
     </section>
   )
 }

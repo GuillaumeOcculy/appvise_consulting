@@ -56,7 +56,7 @@ export function MissionCards() {
           {m.link && (
             <Link
               href={m.link.href}
-              className="group mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-fg underline underline-offset-4 decoration-fg/30 hover:decoration-primary"
+              className="group mt-2 py-3 self-start inline-flex items-center gap-1.5 text-sm font-medium text-fg underline underline-offset-4 decoration-fg/30 hover:decoration-primary"
             >
               {m.link.label}
               <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -84,7 +84,7 @@ export default function CaseStudyCards() {
             </p>
             <p className="text-text-muted text-sm mt-1">
               Diagnostic gratuit de 30 min, écrit sous 48&nbsp;h, sans engagement.{' '}
-              <Link href="/cas-clients" className="underline underline-offset-4 decoration-fg/30 hover:text-fg hover:decoration-primary">
+              <Link href="/cas-clients" className="inline-block py-2 underline underline-offset-4 decoration-fg/30 hover:text-fg hover:decoration-primary">
                 Voir tous les cas clients
               </Link>
             </p>

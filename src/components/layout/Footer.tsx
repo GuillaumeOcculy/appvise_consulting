@@ -63,24 +63,24 @@ export default function Footer() {
 
           <div>
             <h3 className="font-heading font-semibold text-sm uppercase tracking-[0.2em] mb-4">Suivez-moi</h3>
-            <div className="flex gap-4 justify-center md:justify-start">
+            <div className="flex gap-1 justify-center md:justify-start -mx-3">
               {LINKEDIN_URL && (
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-text-muted hover:text-fg transition-colors">
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 text-text-muted hover:text-fg transition-colors">
                   <Linkedin size={20} />
                 </a>
               )}
               {YOUTUBE_URL && (
-                <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-text-muted hover:text-fg transition-colors">
+                <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="p-3 text-text-muted hover:text-fg transition-colors">
                   <Youtube size={20} />
                 </a>
               )}
               {INSTAGRAM_URL && (
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-text-muted hover:text-fg transition-colors">
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-3 text-text-muted hover:text-fg transition-colors">
                   <Instagram size={20} />
                 </a>
               )}
               {TIKTOK_URL && (
-                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-text-muted hover:text-fg transition-colors">
+                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="p-3 text-text-muted hover:text-fg transition-colors">
                   <TiktokIcon size={20} />
                 </a>
               )}
