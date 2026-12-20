@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 
-const steps = [
+type Step = { title: string; description: string }
+
+const defaultSteps: Step[] = [
   { title: 'Diagnostic', description: 'On identifie ensemble ce qui se répète dans votre semaine. Vous recevez le diagnostic par écrit sous 48 h.' },
   { title: 'Proposition', description: 'Je vous dis ce qui s\'automatise simplement, ce qui demande de l\'IA, et ce qu\'il vaut mieux laisser tel quel.' },
   { title: 'Réalisation', description: 'Je construis, vous validez à chaque étape.' },
@@ -19,7 +21,15 @@ const thread = [
   '[--dot-delay:920ms]',
 ]
 
-export default function MethodTimeline() {
+// `steps` et `title` : une page métier peut dire la même méthode avec ses mots.
+// Toujours 4 étapes : le fil ci-dessus est réglé pour 4.
+export default function MethodTimeline({
+  steps = defaultSteps,
+  title = 'Ma méthode en 4 étapes',
+}: {
+  steps?: Step[]
+  title?: string
+}) {
   const listRef = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
@@ -46,7 +56,7 @@ export default function MethodTimeline() {
     <section aria-labelledby="method-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-2xl mx-auto px-4">
         <h2 id="method-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center mb-12">
-          Ma méthode en 4 étapes
+          {title}
         </h2>
         <ol ref={listRef} role="list" className="method-steps relative">
           {steps.map((step, i) => (

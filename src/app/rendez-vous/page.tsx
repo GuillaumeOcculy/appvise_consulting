@@ -44,6 +44,12 @@ const variants: Record<BookingAudience | 'default', Variant> = {
     note: 'Pas de démonstration commerciale. Si rien ne mérite d\'être automatisé dans votre cabinet, je vous le dis.',
     call: 'Vous me décrivez le quotidien du cabinet, je pose des questions. Le diagnostic écrit arrive sous 48 h.',
   },
+  'site-sur-mesure': {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me montrez comment vos clients commandent ou réservent aujourd\'hui, et ce que vous recopiez ensuite. Je vous dis ce qui peut se faire en ligne, ce qui peut se faire tout seul, et ce qu\'il vaut mieux laisser tel quel. Vous recevez le tout par écrit sous 48 h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Vous me montrez comment une commande arrive chez vous, je pose des questions. L\'écrit arrive sous 48 h.',
+  },
 }
 
 export default async function RendezVousPage({
