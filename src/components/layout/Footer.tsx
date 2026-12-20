@@ -18,6 +18,7 @@ const metiers = [
   { label: 'Avocats', href: '/avocats' },
   { label: 'Géomètres-experts', href: '/geometres' },
   { label: 'Experts-comptables', href: '/expertise-comptable' },
+  { label: 'Commerces et artisans', href: '/site-sur-mesure' },
 ]
 
 export default function Footer() {
