@@ -5,15 +5,17 @@ import { ExternalLink } from 'lucide-react'
 import { BrowserFrame, PhoneFrame } from '@/components/ui/DeviceFrames'
 import { useTabs } from '@/lib/useTabs'
 
-// Haut de /site-sur-mesure : trois vrais sites, un par geste du client (commander,
+// Haut de /site-sur-mesure : trois sites, un par geste du client (commander,
 // réserver, prendre rendez-vous), montrés sur ordinateur et sur téléphone.
 //
-// Ce sont des captures de sites réels, prises le 20 décembre 2026. Règles :
+// Captures prises les 20 et 21 décembre 2026. Règles :
 // - n'ajouter un site qu'avec l'accord du client pour être cité (A Tavola : prévu au
-//   devis ; Cabinet Laurent Bazile : déjà cité sur /geometres ; Maison Ayaba : projet
-//   de Guillaume, et c'est écrit).
+//   devis ; Cabinet Laurent Bazile : déjà cité sur /geometres ; Maison Ayaba :
+//   « En ligne », sans autre précision).
 // - `status` et `href` seulement pour un site public. Pour les autres, on ne donne pas
 //   l'adresse et on ne dit rien de plus (demande de Guillaume) : ne pas écrire « en ligne ».
+// - A Tavola : c'est la nouvelle version du site, « Les envies ». Une pizza n'a pas encore
+//   sa photo (Alla Bolognese) : la garder hors du cadre si on refait la capture.
 // - pas de maquette de prospect ici : ce ne sont pas des clients.
 // Pour refaire une capture : 1440×900 (ordinateur) et iPhone 14 (téléphone), puis
 // `public/images/sites/<nom>-ordinateur.webp` et `<nom>-telephone.webp`.
@@ -40,7 +42,7 @@ const sites: Site[] = [
     kind: 'pizzeria à Abidjan',
     what: 'Le client compose sa commande depuis son téléphone, sans application à installer. Rien ne part en cuisine sans l’accord de la gérante.',
     address: 'Commande en ligne',
-    image: 'atavola',
+    image: 'atavola-envies',
   },
   {
     id: 'reserver',
@@ -48,7 +50,7 @@ const sites: Site[] = [
     name: 'Maison Ayaba',
     kind: 'appartements à Cotonou',
     what: 'Le visiteur compare les appartements et les prix, puis réserve ou pose sa question sur WhatsApp, avec un message déjà rédigé.',
-    status: 'En ligne · mon propre projet',
+    status: 'En ligne',
     address: 'maison-ayaba.com',
     href: 'https://maison-ayaba.com',
     image: 'ayaba',
@@ -75,7 +77,7 @@ export default function SiteShowcase() {
     <div className="w-full">
       <div
         role="tablist"
-        aria-label="Trois sites réalisés, selon ce que fait le client"
+        aria-label="Trois sites, selon ce que fait le client"
         className="flex flex-wrap justify-center lg:justify-start gap-2"
       >
         {sites.map((s, i) => {

@@ -248,7 +248,7 @@ export default function SiteSurMesurePage() {
         }}
       />
 
-      {/* ── HERO : la promesse à gauche, trois vrais sites à droite ── */}
+      {/* ── HERO : la promesse à gauche, trois sites à droite ── */}
       <section
         id="hero"
         aria-labelledby="hero-heading"
