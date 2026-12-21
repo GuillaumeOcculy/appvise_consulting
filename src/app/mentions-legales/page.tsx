@@ -31,13 +31,20 @@ export default function MentionsLegalesPage() {
             Le site <strong>{SITE_URL}</strong> est édité par :
           </p>
           <ul>
-            <li><strong>Nom :</strong> Guillaume Occuly</li>
-            <li><strong>Statut :</strong> Entrepreneur individuel</li>
-            <li><strong>Activité :</strong> Appvise Consulting — Automatisation et développement sur-mesure</li>
-            <li><strong>Adresse :</strong> Paris, France</li>
-            <li><strong>Email :</strong> {email}</li>
-            <li><strong>SIRET :</strong> 918 882 614 00012</li>
+            <li><strong>Dénomination sociale :</strong> Appvise Consulting</li>
+            <li><strong>Forme juridique :</strong> société par actions simplifiée à associé unique (SASU)</li>
+            <li><strong>Capital social :</strong> 1&nbsp;000&nbsp;€</li>
+            <li><strong>Siège social :</strong> 62 rue des Grands Moulins, 75013 Paris, France</li>
+            <li><strong>Immatriculation :</strong> RCS Paris 918&nbsp;882&nbsp;614</li>
+            <li><strong>SIRET du siège :</strong> 918&nbsp;882&nbsp;614&nbsp;00012</li>
+            <li><strong>TVA intracommunautaire :</strong> FR04&nbsp;918882614</li>
+            <li><strong>Président :</strong> OGEE Investments, représentée par Guillaume Occuly</li>
+            <li><strong>Téléphone :</strong> <a href="tel:+33618666612">+33&nbsp;6&nbsp;18&nbsp;66&nbsp;66&nbsp;12</a></li>
+            <li><strong>Email :</strong> <a href={`mailto:${email}`}>{email}</a></li>
           </ul>
+
+          <h2>Directeur de la publication</h2>
+          <p>Guillaume Occuly.</p>
 
           <h2>Hébergeur</h2>
           <p>
@@ -52,7 +59,7 @@ export default function MentionsLegalesPage() {
           <h2>Propriété intellectuelle</h2>
           <p>
             L&apos;ensemble du contenu de ce site (textes, images, logos, icônes, mise en page) est la propriété
-            exclusive de Guillaume Occuly / Appvise Consulting, sauf mention contraire. Toute reproduction,
+            exclusive d&apos;Appvise Consulting, sauf mention contraire. Toute reproduction,
             représentation, modification ou distribution, même partielle, est interdite sans autorisation
             écrite préalable.
           </p>
@@ -63,6 +70,12 @@ export default function MentionsLegalesPage() {
             de les maintenir à jour mais ne saurait garantir leur exactitude, complétude ou actualité.
             L&apos;utilisation des informations et contenus disponibles sur ce site se fait sous la pleine
             responsabilité de l&apos;utilisateur.
+          </p>
+
+          <h2>Données personnelles</h2>
+          <p>
+            Le traitement de vos données et vos droits sont décrits dans
+            la <a href="/confidentialite">politique de confidentialité</a>.
           </p>
 
           <h2>Liens externes</h2>
