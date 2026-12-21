@@ -8,13 +8,13 @@ import { useTabs } from '@/lib/useTabs'
 // ordinateur (c'est là qu'on fait l'administratif), avec le même écran sur téléphone.
 // Un onglet par activité, pour que chacun reconnaisse la sienne.
 //
-// D'où viennent les captures (20 décembre 2026) :
+// D'où viennent les captures (20 et 21 décembre 2026) :
 // - « Pâtisserie » : la gestion conçue pour Harold (pains au beurre en précommande).
 //   Guillaume a demandé de la montrer, sans donner l'adresse du site. Écran choisi
 //   sans chiffre d'affaires.
-// - les trois autres : des écrans conçus pendant la prospection. Le nom et le logo de
-//   l'entreprise ont été remplacés par « Votre club », « Votre pension », « Votre atelier »
-//   avant la capture : ce ne sont pas des clients, ne pas remettre leur nom.
+// - les quatre autres : des écrans conçus pendant la prospection. Le nom et le logo de
+//   l'entreprise ont été remplacés par « Votre maison », « Votre club », « Votre pension »,
+//   « Votre atelier » avant la capture, y compris sur les photos de produits : ce ne sont pas des clients, ne pas remettre leur nom.
 // Toutes les données affichées sont inventées, et la note sous le bloc le dit.
 // Ne jamais écrire qu'un de ces écrans est « en service » tant que ce n'est pas vrai.
 
@@ -38,6 +38,14 @@ const screens: Screen[] = [
     what: 'À partir des commandes reçues, l’écran dit combien de pains faire, saveur par saveur. Les étiquettes s’impriment d’un geste.',
     alt: 'Écran « À préparer » : 8 pains à faire jeudi, détaillés par saveur, puis les commandes du jour',
     phoneHeight: 945,
+  },
+  {
+    id: 'charcuterie',
+    tab: 'Charcuterie',
+    address: 'Gestion · Une seule saisie',
+    title: 'Vous écrivez une fois, les trois papiers se remplissent.',
+    what: 'La commande habituelle du client est déjà remplie, il reste à changer une quantité. Le bon de commande, le bon de livraison et la facture suivent.',
+    alt: 'Écran « Une seule saisie » : la commande d’un client à gauche, et à droite le bon de commande, le bon de livraison et la facture déjà remplis',
   },
   {
     id: 'plongee',
@@ -140,7 +148,7 @@ export default function GestionShowcase() {
       </div>
 
       <p className="text-text-muted text-xs mt-6 text-center lg:text-left">
-        Écrans de gestion conçus pour quatre activités. Les noms et les chiffres affichés sont des exemples.
+        Écrans de gestion conçus pour cinq activités. Les noms et les chiffres affichés sont des exemples.
       </p>
     </div>
   )
