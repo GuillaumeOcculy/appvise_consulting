@@ -18,7 +18,8 @@ import { useTabs } from '@/lib/useTabs'
 //   sa photo (Alla Bolognese) : la garder hors du cadre si on refait la capture.
 // - « Commander » : un site conçu pendant la prospection, ajouté à la demande de Guillaume
 //   (21/12/2026). Ce n'est pas un client : son nom et sa marque sont remplacés par « Votre
-//   maison », y compris sur les étiquettes, et la ligne sous le site dit que c'est un exemple.
+//   maison », y compris sur les étiquettes. Pas de mention sous le site (demande de Guillaume),
+//   mais ne jamais écrire que c'est un client ou que le site est en ligne.
 // Pour refaire une capture : 1440×900 (ordinateur) et iPhone 14 (téléphone), puis
 // `public/images/sites/<nom>-ordinateur.webp` et `<nom>-telephone.webp`.
 
@@ -28,7 +29,7 @@ type Site = {
   name: string
   kind: string
   what: string
-  // Un site public (« En ligne ») ou un exemple. Sinon rien : on ne dit rien d'un site dont l'adresse n'est pas donnée.
+  // Renseigné seulement pour un site public : on ne dit rien d'un site dont l'adresse n'est pas donnée.
   status?: string
   // Texte de la barre d'adresse dessinée. Le domaine réel seulement si le site est public.
   address: string
@@ -52,7 +53,6 @@ const sites: Site[] = [
     name: 'Votre maison',
     kind: 'charcuterie vendue aux épiceries',
     what: 'L’épicier touche un paquet, et il s’ajoute à sa demande. S’il est déjà client, il reprend sa dernière commande. Le site se lit en quatre langues.',
-    status: 'Site d’exemple',
     address: 'Commande en ligne',
     image: 'charcuterie',
   },
