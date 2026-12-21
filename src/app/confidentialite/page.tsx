@@ -30,8 +30,8 @@ export default function ConfidentialitePage() {
 
           <h2>Responsable du traitement</h2>
           <p>
-            Le responsable du traitement des données personnelles est Guillaume Occuly,
-            exerçant sous le nom commercial Appvise Consulting.
+            Le responsable du traitement des données personnelles est la société
+            Appvise Consulting (SASU, RCS Paris 918&nbsp;882&nbsp;614), 62 rue des Grands Moulins, 75013 Paris.
           </p>
           <p>Contact : <a href={`mailto:${email}`}>{email}</a></p>
 
