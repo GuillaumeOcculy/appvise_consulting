@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' https://tally.so https://connect.facebook.net https://va.vercel-scripts.com https://eu-assets.i.posthog.com",
               "style-src 'self' 'unsafe-inline'",
-              "font-src 'self' https://fonts.gstatic.com",
+              "font-src 'self'",
               "img-src 'self' data: https:",
               "connect-src 'self' https://vitals.vercel-insights.com https://connect.facebook.net https://www.facebook.com https://eu.i.posthog.com https://eu.posthog.com",
               "worker-src 'self' blob:",

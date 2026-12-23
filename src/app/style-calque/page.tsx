@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Archivo, Red_Hat_Mono } from 'next/font/google'
+import { archivoCalque as archivo, redHatMono as mono } from '@/fonts'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import CalqueHero from '@/components/styles/CalqueHero'
@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-calque' })
-const mono = Red_Hat_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-calque-mono' })
 
 export default function StyleCalquePage() {
   return (

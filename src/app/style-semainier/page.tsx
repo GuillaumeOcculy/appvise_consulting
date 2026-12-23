@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Barlow, Barlow_Condensed } from 'next/font/google'
+import { barlow, barlowCondensed } from '@/fonts'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import SemainierHero from '@/components/styles/SemainierHero'
@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const barlow = Barlow({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-semainier' })
-const barlowCondensed = Barlow_Condensed({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-semainier-label' })
 
 export default function StyleSemainierPage() {
   return (
