@@ -60,13 +60,13 @@ export function HeroSemaine() {
 }
 
 /** 2 · Tableau : le texte centré, le tableau en grand dessous, sur fond sombre. */
-export function HeroTableau() {
+export function HeroTableau({ tone = 'dark' }: { tone?: 'light' | 'dark' }) {
   return (
     <section id="hero" aria-labelledby="hero-heading" className="ac-hero text-fg pt-32 pb-20 lg:pt-44 lg:pb-28">
       <div className="max-w-6xl mx-auto px-4">
         <HeroCopy center />
         <div className={`${heroEnter.closing} mt-16 lg:mt-20 max-w-4xl mx-auto`}>
-          <LedgerDiagram tone="dark" />
+          <LedgerDiagram tone={tone} />
           <Quote className="mt-8 text-center" />
         </div>
       </div>

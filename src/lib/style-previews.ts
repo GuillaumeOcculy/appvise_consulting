@@ -83,7 +83,7 @@ export const stylePreviews = [
     short: '6',
     rest: ' · Recommandé',
     href: '/style-recommande',
-    description: 'Ma recommandation : le tableau du style 2 en haut, la semaine avant / après du style 3 plus bas.',
+    description: 'Ma recommandation : le tableau du style 2, en clair, en haut ; la semaine avant / après du style 3 plus bas.',
     cta: 'Voir le style 6',
     image: '/images/styles/style-recommande.webp',
   },
