@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Instagram, Linkedin, Youtube } from 'lucide-react'
+import { FooterBookingLink, FooterTagline } from '@/components/layout/FooterMetier'
 import { INSTAGRAM_URL, LINKEDIN_URL, TIKTOK_URL, YOUTUBE_URL } from '@/lib/constants'
 
 // Lucide n'a pas d'icône TikTok : tracé « brand-tiktok » de Tabler Icons (licence MIT),
@@ -13,12 +14,15 @@ function TiktokIcon({ size = 24 }: { size?: number }) {
   )
 }
 
-// Pages par métier — en ajouter au fur et à mesure.
-const metiers = [
+// Les métiers qui ont leur propre page, puis la page commune à tous les autres.
+const sites = [
   { label: 'Avocats', href: '/avocats' },
-  { label: 'Géomètres-experts', href: '/geometres' },
-  { label: 'Experts-comptables', href: '/expertise-comptable' },
-  { label: 'Commerces et artisans', href: '/site-sur-mesure' },
+  { label: 'Métiers de bouche', href: '/metiers-de-bouche' },
+  { label: 'Éleveurs, producteurs, vignerons', href: '/producteurs' },
+  { label: 'Clubs, sorties, locations', href: '/loisirs' },
+  { label: 'Pensions, écoles, centres équestres', href: '/ecoles-et-pensions' },
+  { label: 'Artisans, créateurs, loueurs', href: '/artisans' },
+  { label: 'Site sur mesure', href: '/site-sur-mesure' },
 ]
 
 export default function Footer() {
@@ -37,7 +41,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-text-muted text-sm mt-2">
-              Intégrateur IA &amp; automatisation pour indépendants et TPE.
+              <FooterTagline />
             </p>
           </div>
 
@@ -47,16 +51,16 @@ export default function Footer() {
               <li><Link href="/" className="text-text-muted hover:text-fg transition-colors text-sm">Accueil</Link></li>
               <li><Link href="/cas-clients" className="text-text-muted hover:text-fg transition-colors text-sm">Cas clients</Link></li>
               <li><Link href="/quiz" className="text-text-muted hover:text-fg transition-colors text-sm">Quiz (2 min)</Link></li>
-              <li><Link href="/rendez-vous" className="text-text-muted hover:text-fg transition-colors text-sm">Appel gratuit</Link></li>
+              <li><FooterBookingLink className="text-text-muted hover:text-fg transition-colors text-sm">Appel gratuit</FooterBookingLink></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-[0.2em] mb-4">Métiers</h3>
+            <h3 className="font-heading font-semibold text-sm uppercase tracking-[0.2em] mb-4">Sites internet</h3>
             <ul className="space-y-2">
-              {metiers.map((metier) => (
-                <li key={metier.href}>
-                  <Link href={metier.href} className="text-text-muted hover:text-fg transition-colors text-sm">{metier.label}</Link>
+              {sites.map((site) => (
+                <li key={site.href}>
+                  <Link href={site.href} className="text-text-muted hover:text-fg transition-colors text-sm">{site.label}</Link>
                 </li>
               ))}
             </ul>

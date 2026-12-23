@@ -1,9 +1,10 @@
 import Image from 'next/image'
 
 // Cadres dessinés autour d'une capture d'écran : une fenêtre de navigateur et un téléphone.
-// Utilisés sur /site-sur-mesure (vrais sites en haut de page, maquette de gestion plus bas).
+// Utilisés sur /site-sur-mesure et sur les pages métier (sites en haut, gestion plus bas).
 // Les captures sont dans `public/images/sites/` : 16:10 pour l'ordinateur, portrait pour le téléphone.
-// Prévu pour le fond sombre du site (bordures et barre d'adresse claires sur encre).
+// Le cadre est à l'encre sur toutes les pages : sa barre d'adresse prend le ton sombre, pour que
+// l'adresse et les trois points restent lisibles sur le fond clair du site.
 
 export function BrowserFrame({
   src,
@@ -30,9 +31,9 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-border-strong bg-ink shadow-[var(--shadow-lg)] ${className}`}
+      className={`overflow-hidden rounded-xl border border-border-strong bg-ink shadow-[var(--shadow-panel)] ${className}`}
     >
-      <div className="flex items-center gap-3 px-3 py-2 border-b border-border">
+      <div className="tone-dark flex items-center gap-3 px-3 py-2 border-b border-border">
         <span aria-hidden className="flex gap-1.5">
           <span className="w-2 h-2 rounded-full bg-fg/25" />
           <span className="w-2 h-2 rounded-full bg-fg/25" />
@@ -74,7 +75,7 @@ export function PhoneFrame({
 }) {
   return (
     <div
-      className={`rounded-[18px] sm:rounded-[24px] bg-ink p-1 sm:p-1.5 border border-border-strong shadow-[var(--shadow-lg)] ${className}`}
+      className={`rounded-[18px] sm:rounded-[24px] bg-ink p-1 sm:p-1.5 border border-border-strong shadow-[var(--shadow-panel)] ${className}`}
     >
       <Image
         src={src}

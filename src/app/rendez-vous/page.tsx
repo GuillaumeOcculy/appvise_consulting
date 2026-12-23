@@ -50,6 +50,36 @@ const variants: Record<BookingAudience | 'default', Variant> = {
     note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
     call: 'Vous me montrez comment une commande arrive chez vous, je pose des questions. L\'écrit arrive sous 48 h.',
   },
+  'metiers-de-bouche': {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me montrez comment une commande arrive chez vous\u00a0: au téléphone, au comptoir, par message. Et ce que vous recopiez avant de préparer. Je vous dis ce qui peut se commander en ligne, ce qui peut se faire tout seul, et ce qu\'il vaut mieux garder au cahier. Vous recevez le tout par écrit sous 48\u00a0h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Votre carte, votre bon de commande, votre cahier\u00a0: montrez-moi ce que vous avez. L\'écrit arrive sous 48\u00a0h.',
+  },
+  producteurs: {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me racontez votre dernière vente\u00a0: comment vous l\'avez annoncée, qui a réservé, et où vous l\'avez noté. Je vous dis ce que vos clients peuvent réserver en ligne, ce qui peut se compter tout seul, et ce qu\'il vaut mieux garder comme aujourd\'hui. Vous recevez le tout par écrit sous 48\u00a0h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Votre liste de clients, votre bon de commande, une page de votre cahier\u00a0: montrez-moi ce que vous avez. L\'écrit arrive sous 48\u00a0h.',
+  },
+  loisirs: {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me montrez votre planning, votre carnet ou vos messages, et une journée chargée de l\'été dernier. Je vous dis ce que vos clients peuvent réserver seuls, ce qui peut se faire sans vous, et ce qu\'il vaut mieux garder au téléphone. Vous recevez le tout par écrit sous 48\u00a0h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Votre planning, vos tarifs, vos règles d\'annulation\u00a0: montrez-moi ce que vous avez. L\'écrit arrive sous 48\u00a0h.',
+  },
+  'ecoles-et-pensions': {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me montrez votre fiche d\'inscription, les papiers que vous demandez et votre planning. Je vous dis ce qui peut se remplir en ligne, ce qui peut se relancer sans vous, et ce qu\'il vaut mieux garder comme aujourd\'hui. Vous recevez le tout par écrit sous 48\u00a0h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Votre fiche d\'inscription, votre planning, vos tarifs\u00a0: montrez-moi ce que vous avez. L\'écrit arrive sous 48\u00a0h.',
+  },
+  artisans: {
+    title: 'Votre diagnostic gratuit en 30 minutes',
+    intro: 'Vous me montrez les dernières demandes reçues, et la façon dont vous en tirez un devis. Je vous dis quelles questions poser en ligne, ce qui peut se chiffrer tout seul, et ce qu\'il vaut mieux garder entre vos mains. Vous recevez le tout par écrit sous 48\u00a0h.',
+    note: 'Pas de démonstration commerciale. Si cela ne vaut pas la peine chez vous, je vous le dis.',
+    call: 'Un message reçu, une photo de chantier, un devis\u00a0: montrez-moi ce que vous avez. L\'écrit arrive sous 48\u00a0h.',
+  },
 }
 
 export default async function RendezVousPage({

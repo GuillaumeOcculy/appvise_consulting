@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Onglets accessibles au clavier (flèches, Début, Fin) : la tabulation n'entre que sur
-// l'onglet actif, les flèches passent de l'un à l'autre. Partagé par les deux blocs à
-// onglets de /site-sur-mesure. Poser `ref`, `tabIndex`, `onKeyDown` et `onClick` sur chaque bouton.
+// l'onglet actif, les flèches passent de l'un à l'autre. Partagé par les blocs à onglets de
+// /site-sur-mesure et des pages métier ; les boutons sont dans TabPills.
 //
 // `autoplay` (en ms) : les onglets défilent seuls tant que le bloc est à l'écran
 // (`rootRef` sur son conteneur). Le défilement s'arrête au survol et pour de bon dès
@@ -63,6 +63,10 @@ export function useTabs(count: number, autoplay = 0) {
     tabRefs.current[next]?.focus()
   }
 
+  const registerTab = (i: number, el: HTMLButtonElement | null) => {
+    tabRefs.current[i] = el
+  }
+
   const rootProps = {
     ref: rootRef,
     onPointerEnter: () => setHovered(true),
@@ -72,5 +76,5 @@ export function useTabs(count: number, autoplay = 0) {
   // `cycling` : le défilement n'a pas été arrêté (la barre se montre, en pause au survol).
   const cycling = autoplay > 0 && !stopped && !reduced
 
-  return { active, setActive, tabRefs, onKeyDown, rootProps, playing, cycling, autoplay }
+  return { active, setActive, registerTab, onKeyDown, rootProps, playing, cycling, autoplay }
 }

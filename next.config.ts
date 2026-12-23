@@ -1,6 +1,6 @@
 import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
-import { REDIRECTED_CASE_SLUGS } from './src/lib/constants'
+import { MERGED_PAGES, REDIRECTED_CASE_SLUGS } from './src/lib/constants'
 
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
@@ -15,12 +15,20 @@ const nextConfig: NextConfig = {
   },
   // Cas clients non publiables : on conserve les pages (.mdx) mais on redirige en 301
   // permanent vers l'accueil. Le redirect intercepte la route statique avant le rendu.
+  // Même principe pour les pages métier regroupées dans la page commune.
   async redirects() {
-    return REDIRECTED_CASE_SLUGS.map((slug) => ({
-      source: `/cas-clients/${slug}`,
-      destination: '/',
-      statusCode: 301,
-    }))
+    return [
+      ...REDIRECTED_CASE_SLUGS.map((slug) => ({
+        source: `/cas-clients/${slug}`,
+        destination: '/',
+        statusCode: 301 as const,
+      })),
+      ...MERGED_PAGES.map((source) => ({
+        source,
+        destination: '/site-sur-mesure',
+        statusCode: 301 as const,
+      })),
+    ]
   },
   async headers() {
     return [

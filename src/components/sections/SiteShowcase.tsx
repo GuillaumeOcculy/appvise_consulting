@@ -3,23 +3,25 @@
 import { useId } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { BrowserFrame, PhoneFrame } from '@/components/ui/DeviceFrames'
+import TabPills from '@/components/ui/TabPills'
 import { useTabs } from '@/lib/useTabs'
 
 // Haut de /site-sur-mesure : quatre sites, un par geste du client (se faire
 // livrer, commander, réserver, prendre rendez-vous), montrés sur ordinateur et sur téléphone.
 //
-// Captures prises les 20 et 21 décembre 2026. Règles :
+// Captures prises les 20, 21 et 23 décembre 2026. Règles :
 // - n'ajouter un site qu'avec l'accord du client pour être cité (A Tavola : prévu au
-//   devis ; Cabinet Laurent Bazile : déjà cité sur /geometres ; Maison Ayaba :
+//   devis ; Cabinet Laurent Bazile : déjà cité sur le site ; Maison Ayaba :
 //   « En ligne », sans autre précision).
 // - `status` et `href` seulement pour un site public. Pour les autres, on ne donne pas
 //   l'adresse et on ne dit rien de plus (demande de Guillaume) : ne pas écrire « en ligne ».
 // - A Tavola : c'est la nouvelle version du site, « Les envies ». Une pizza n'a pas encore
 //   sa photo (Alla Bolognese) : la garder hors du cadre si on refait la capture.
-// - « Commander » : un site conçu pendant la prospection, ajouté à la demande de Guillaume
-//   (21/12/2026). Ce n'est pas un client : son nom et sa marque sont remplacés par « Votre
-//   maison », y compris sur les étiquettes. Pas de mention sous le site (demande de Guillaume),
-//   mais ne jamais écrire que c'est un client ou que le site est en ligne.
+// - « Commander » : un site conçu pendant la prospection, ajouté à la demande de Guillaume.
+//   Ce n'est pas un client. Refait le 23/12/2026 : jamais la proposition retenue, et une autre
+//   couleur, un autre titre, d'autres photos, d'autres prix. Voir docs/captures-maquettes.md
+//   avant d'y toucher. Pas de mention sous le site (demande de Guillaume), mais ne jamais écrire
+//   que c'est un client ou que le site est en ligne.
 // Pour refaire une capture : 1440×900 (ordinateur) et iPhone 14 (téléphone), puis
 // `public/images/sites/<nom>-ordinateur.webp` et `<nom>-telephone.webp`.
 
@@ -51,10 +53,10 @@ const sites: Site[] = [
     id: 'commander',
     tab: 'Commander',
     name: 'Votre maison',
-    kind: 'charcuterie vendue aux épiceries',
-    what: 'L’épicier touche un paquet, et il s’ajoute à sa demande. S’il est déjà client, il reprend sa dernière commande. Le site se lit en quatre langues.',
+    kind: 'traiteur',
+    what: 'Le client touche un plat, et il s’ajoute à sa commande. Il choisit son jour, puis passe la prendre au magasin.',
     address: 'Commande en ligne',
-    image: 'charcuterie',
+    image: 'plats',
   },
   {
     id: 'reserver',
@@ -82,52 +84,13 @@ const sites: Site[] = [
 
 export default function SiteShowcase() {
   // Les exemples défilent seuls toutes les 6 s tant qu'on ne choisit pas (useTabs).
-  const { active, setActive, tabRefs, onKeyDown, rootProps, playing, cycling, autoplay } = useTabs(sites.length, 6000)
+  const { rootProps, ...tabs } = useTabs(sites.length, 6000)
   const baseId = useId()
-  const site = sites[active]
+  const site = sites[tabs.active]
 
   return (
     <div className="w-full" {...rootProps}>
-      <div
-        role="tablist"
-        aria-label="Quatre sites, selon ce que fait le client"
-        className="flex flex-wrap justify-center lg:justify-start gap-2"
-      >
-        {sites.map((s, i) => {
-          const selected = i === active
-          return (
-            <button
-              key={s.id}
-              ref={(el) => {
-                tabRefs.current[i] = el
-              }}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${s.id}`}
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              onKeyDown={onKeyDown}
-              className={`relative overflow-hidden min-h-11 px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
-                selected
-                  ? 'bg-dark text-white'
-                  : 'border border-border-strong text-fg/80 hover:text-fg hover:border-fg/50'
-              }`}
-            >
-              {s.tab}
-              {selected && cycling && (
-                <span
-                  key={active}
-                  aria-hidden
-                  className="tab-progress"
-                  style={{ animationDuration: `${autoplay}ms`, animationPlayState: playing ? 'running' : 'paused' }}
-                />
-              )}
-            </button>
-          )
-        })}
-      </div>
+      <TabPills items={sites} tabs={tabs} baseId={baseId} label="Quatre sites, selon ce que fait le client" />
 
       <div
         role="tabpanel"
@@ -142,14 +105,14 @@ export default function SiteShowcase() {
             alt={`Le site de ${site.name}, ${site.kind}, sur ordinateur`}
             address={site.address}
             sizes="(min-width: 1024px) 600px, 92vw"
-            priority={active === 0}
+            priority={tabs.active === 0}
             className="hero-enter [--enter-dur:320ms] [--enter-rise:8px]"
           />
           <PhoneFrame
             src={`/images/sites/${site.image}-telephone.webp`}
             alt="Le même site sur téléphone"
             sizes="176px"
-            priority={active === 0}
+            priority={tabs.active === 0}
             className="hero-enter [--enter-dur:320ms] [--enter-rise:14px] [--enter-delay:120ms] absolute bottom-0 right-0 w-[30%] min-w-[104px] max-w-[176px]"
           />
         </div>

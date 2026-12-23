@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import CheckItem from '@/components/ui/CheckItem'
 import SiteShowcase from '@/components/sections/SiteShowcase'
@@ -8,9 +9,10 @@ import GuaranteeBlock from '@/components/sections/GuaranteeBlock'
 import { createMetadata } from '@/lib/metadata'
 import { heroEnter } from '@/lib/motion'
 
-// Page unique pour les commerces, artisans, producteurs et clubs contactés en prospection :
-// un site où l'on commande ou réserve, et une gestion qui s'occupe du reste. Elle remplace
-// les pages par métier prévues.
+// Page commune à tous les métiers : un site où l'on commande, réserve ou prend rendez-vous, et
+// une gestion qui s'occupe du reste. Les avocats et cinq familles de métiers ont leur propre page
+// (voir `activities`). /geometres et /expertise-comptable mènent ici (MERGED_PAGES,
+// src/lib/constants.ts).
 //
 // Le mot « petites entreprises » n'apparaît nulle part, ni dans l'adresse ni dans le texte :
 // ceux qui lisent la page ne se décrivent pas ainsi (demande de Guillaume, 20/12/2026).
@@ -121,36 +123,53 @@ const sides = [
   },
 ]
 
-const activities = [
+// `page` : le métier a sa propre page, et elle est en ligne.
+const activities: {
+  who: string
+  clients: string
+  you: string
+  page?: { href: string; label: string }
+}[] = [
   {
-    who: 'Pâtissiers, chocolatiers, traiteurs, charcutiers',
+    who: 'Commerces, traiteurs, pâtissiers, chocolatiers, charcutiers',
     clients: 'Ils choisissent leurs produits et leur jour de retrait.',
     you: 'Vous ouvrez la liste à préparer, jour par jour.',
+    page: { href: '/metiers-de-bouche', label: 'La page des métiers de bouche' },
   },
   {
     who: 'Éleveurs, producteurs, vignerons',
     clients: 'Ils réservent leur colis ou composent leur carton dès que vous ouvrez une vente.',
     you: 'Vous avez la liste par client, et chacun est prévenu quand sa commande est prête.',
+    page: { href: '/producteurs', label: 'La page des producteurs' },
   },
   {
     who: 'Clubs, sorties, locations',
     clients: 'Ils voient les places et les dates libres, réservent et versent l’acompte.',
     you: 'Vous retrouvez les inscrits, les départs et les retours du jour.',
+    page: { href: '/loisirs', label: 'La page des clubs et des loueurs' },
   },
   {
     who: 'Pensions, écoles, centres équestres',
     clients: 'Ils s’inscrivent en ligne et joignent leurs documents.',
     you: 'Vous suivez les dossiers, les pièces qui manquent et les paiements.',
+    page: { href: '/ecoles-et-pensions', label: 'La page des écoles et des pensions' },
   },
   {
     who: 'Artisans, créateurs, location de matériel',
     clients: 'Ils décrivent leur demande étape par étape, au lieu d’un simple «\u00a0contactez-nous\u00a0».',
     you: 'Vous suivez chaque devis, chaque relance et chaque fabrication au même endroit.',
+    page: { href: '/artisans', label: 'La page des artisans et des créateurs' },
+  },
+  {
+    who: 'Experts-comptables, géomètres, avocats',
+    clients: 'Ils prennent rendez-vous, répondent à vos questions et joignent leurs pièces.',
+    you: 'Vous ouvrez un dossier déjà préparé. Quand une pièce manque, la relance part toute seule.',
+    page: { href: '/avocats', label: 'La page des avocats' },
   },
 ]
 
 // Preuves réelles, déjà publiées sur le site (Laurent Bazile : accord pour être cité,
-// cas détaillé sur /geometres ; Thierry : avis Malt). Ne pas en ajouter sans l'accord
+// cas détaillé ici, l'accueil y renvoie ; Thierry : avis Malt). Ne pas en ajouter sans l'accord
 // écrit du client. Les maquettes de prospection ne sont pas des preuves : ne pas les citer.
 const proof = {
   deliverables: [
@@ -426,8 +445,9 @@ export default function SiteSurMesurePage() {
               id="activities-heading"
               className="font-heading font-semibold text-2xl md:text-4xl"
             >
-              Commande, réservation, inscription ou devis&nbsp;: le principe est
-              le même.
+              Commande, réservation,{' '}
+              <span className="whitespace-nowrap">rendez-vous</span>{' '}
+              ou devis&nbsp;: le principe est le même.
             </h2>
             <p className="text-text-muted text-lg mt-4 leading-relaxed">
               Seuls les mots changent d’un métier à l’autre. L’outil
@@ -450,7 +470,14 @@ export default function SiteSurMesurePage() {
                   key={row.who}
                   className="grid gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_minmax(0,6fr)] md:gap-8 py-6 border-b border-border"
                 >
-                  <h3 className="font-heading font-semibold text-lg text-fg">{row.who}</h3>
+                  <div>
+                    <h3 className="font-heading font-semibold text-lg text-fg">{row.who}</h3>
+                    {row.page && (
+                      <Link href={row.page.href} className="inline-block text-primary hover:underline text-sm mt-2">
+                        {row.page.label}
+                      </Link>
+                    )}
+                  </div>
                   <p className="text-text-muted text-[15px] leading-relaxed">
                     <span className="md:hidden block text-fg text-[11px] font-semibold uppercase tracking-[0.2em] mb-1">
                       Vos clients
@@ -470,14 +497,18 @@ export default function SiteSurMesurePage() {
 
           <p className="text-fg/85 text-lg leading-relaxed max-w-2xl mt-10">
             Votre activité n’est pas dans la liste&nbsp;? Si vos clients
-            doivent vous appeler ou vous écrire pour commander, cette page est
-            pour vous.
+            doivent vous appeler pour commander ou prendre rendez-vous, cette
+            page est pour vous.
           </p>
         </div>
       </section>
 
       {/* ── PREUVE ───────────────────────────────────────── */}
-      <section aria-labelledby="proof-heading" className="tone-paper text-fg py-16 lg:py-24">
+      <section
+        id="cas-client"
+        aria-labelledby="proof-heading"
+        className="tone-paper text-fg py-16 lg:py-24 scroll-mt-16"
+      >
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl">
             <Eyebrow>Déjà en service</Eyebrow>
