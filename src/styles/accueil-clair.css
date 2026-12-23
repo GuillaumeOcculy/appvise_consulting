@@ -22,7 +22,10 @@ body:has(.accueil-clair) :is(.site-nav, .site-bar, .mobile-menu) {
   --color-border-button: rgba(11, 11, 18, 0.24);
   color: #0B0B12;
 }
-.accueil-clair {
+/* .ac-scope : les mêmes réglages pour un dessin ou des étapes posés sur une
+   autre page du site (pages métier). */
+.accueil-clair,
+.ac-scope {
   --ac-ground: #F4F2EE;  /* Paper */
   --ac-alt: #FFFFFF;
   --ac-card: #FFFFFF;
@@ -144,6 +147,7 @@ body:has(.accueil-clair) { background: #F4F2EE; }
   }
 }
 .ac-step { position: relative; }
+.ac-step-aside { margin-top: 2px; font-size: 13px; color: var(--color-text-muted); }
 /* Téléphone : numéro à gauche, texte à droite, un trait vertical relie les étapes */
 @media (max-width: 1023px) {
   .ac-step { padding-left: 60px; min-height: 40px; }
@@ -405,6 +409,24 @@ body:has(.accueil-clair) { background: #F4F2EE; }
   box-decoration-break: clone;
 }
 .ac-ledger-stamp { display: inline-flex; }
+.ac-ledger--check .ac-ledger-table :is(th, td):last-child { width: 15rem; }
+.ac-ledger--check .ac-ledger-table tfoot td { white-space: nowrap; }
+.ac-check-label { display: block; color: var(--color-fg); }
+.ac-check-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6B6B73;
+}
+@media (max-width: 639px) {
+  .ac-ledger--check .ac-ledger-table :is(th, td):last-child { width: 8.5rem; }
+  .ac-ledger--check .ac-tag { white-space: normal; text-align: right; }
+  .ac-ledger--check .ac-ledger-table tfoot :is(th, td) { font-size: 16px; }
+  .ac-ledger--check .ac-ledger-table tfoot td { white-space: normal; }
+}
 .ac-ledger--dark {
   background: #020207;
   border-color: rgba(255, 255, 255, 0.08);

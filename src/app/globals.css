@@ -154,6 +154,43 @@ main > .tone-paper + :is(section, div):not(.tone-paper, .tone-white, .tone-dark)
   background-color: #FFFFFF;
 }
 
+/* Scroll reveal: a card (.reveal) or the children of a grid (.reveal-group)
+   rise into place as they enter the screen, the next column a little later.
+   Scroll-driven, CSS only: where animation-timeline is not supported, or with
+   reduced motion, everything simply shows. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal-group > * {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .reveal-group > :nth-child(3n + 2) { animation-range: entry 10% entry 80%; }
+    .reveal-group > :nth-child(3n + 3) { animation-range: entry 20% entry 90%; }
+  }
+}
+
+/* Tabs that play on their own (useTabs autoplay): a corail line fills the
+   active tab until the next one. Hidden when it does not play. */
+.tab-progress {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  background: var(--color-primary);
+  transform-origin: left;
+  animation-name: tab-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes tab-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .tab-progress { display: none; } }
+
 /* The two fixed bars: the top navigation once it is solid, the mobile actions. */
 .site-bar {
   background-color: rgba(244, 242, 238, 0.94);

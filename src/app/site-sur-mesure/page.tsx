@@ -324,7 +324,7 @@ export default function SiteSurMesurePage() {
               </p>
             </div>
 
-            <ul role="list" className="border-t border-border-strong lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <ul role="list" className="reveal-group border-t border-border-strong lg:col-start-2 lg:row-start-1 lg:row-span-2">
               {situations.map((item) => (
                 <li key={item.title} className="border-b border-border py-5">
                   <h3 className="font-heading font-semibold text-lg text-fg">{item.title}</h3>
@@ -365,7 +365,7 @@ export default function SiteSurMesurePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+          <div className="reveal-group grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
             {sides.map((side) => (
               <div key={side.label} className="bg-surface border border-border rounded-2xl p-7 lg:p-8">
                 <Eyebrow>{side.label}</Eyebrow>
@@ -444,7 +444,7 @@ export default function SiteSurMesurePage() {
               <span>Vos clients</span>
               <span>Vous</span>
             </div>
-            <ul role="list">
+            <ul role="list" className="reveal-group">
               {activities.map((row) => (
                 <li
                   key={row.who}
@@ -486,7 +486,7 @@ export default function SiteSurMesurePage() {
             </h2>
           </div>
 
-          <div className="bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <div className="reveal bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
                 <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg">
@@ -518,7 +518,7 @@ export default function SiteSurMesurePage() {
             <span aria-hidden className="accent-dot absolute bottom-6 right-6" />
           </div>
 
-          <figure className="bg-surface border border-border rounded-2xl p-6 lg:p-8 mt-6 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-10 md:items-center">
+          <figure className="reveal bg-surface border border-border rounded-2xl p-6 lg:p-8 mt-6 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-10 md:items-center">
             <p className="text-fg text-[15px] leading-relaxed">
               <span className="block font-heading font-semibold text-lg mb-2">
                 Savoirs Sucrés, confiserie

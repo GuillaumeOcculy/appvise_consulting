@@ -81,12 +81,13 @@ const sites: Site[] = [
 ]
 
 export default function SiteShowcase() {
-  const { active, setActive, tabRefs, onKeyDown } = useTabs(sites.length)
+  // Les exemples défilent seuls toutes les 6 s tant qu'on ne choisit pas (useTabs).
+  const { active, setActive, tabRefs, onKeyDown, rootProps, playing, cycling, autoplay } = useTabs(sites.length, 6000)
   const baseId = useId()
   const site = sites[active]
 
   return (
-    <div className="w-full">
+    <div className="w-full" {...rootProps}>
       <div
         role="tablist"
         aria-label="Quatre sites, selon ce que fait le client"
@@ -108,13 +109,21 @@ export default function SiteShowcase() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={onKeyDown}
-              className={`min-h-11 px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
+              className={`relative overflow-hidden min-h-11 px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
                 selected
                   ? 'bg-dark text-white'
                   : 'border border-border-strong text-fg/80 hover:text-fg hover:border-fg/50'
               }`}
             >
               {s.tab}
+              {selected && cycling && (
+                <span
+                  key={active}
+                  aria-hidden
+                  className="tab-progress"
+                  style={{ animationDuration: `${autoplay}ms`, animationPlayState: playing ? 'running' : 'paused' }}
+                />
+              )}
             </button>
           )
         })}
