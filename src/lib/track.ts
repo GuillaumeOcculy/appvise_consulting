@@ -1,3 +1,4 @@
+import posthog from 'posthog-js'
 import { fbqTrack } from './fbpixel'
 
 type FbCommand = 'track' | 'trackCustom'
@@ -22,6 +23,13 @@ export function trackEvent(
   customData?: Record<string, unknown>,
 ) {
   const eventId = newEventId()
+
+  // 0) PostHog : le même événement (sans effet si PostHog n'a pas démarré).
+  try {
+    if (posthog.__loaded) posthog.capture(name, customData)
+  } catch {
+    // on ignore
+  }
 
   // 1) Pixel navigateur. Le 4e argument {eventID} active la déduplication Meta.
   fbqTrack(command, name, customData ?? {}, { eventID: eventId })
