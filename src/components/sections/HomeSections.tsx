@@ -18,10 +18,12 @@ import AboutSection from '@/components/sections/AboutSection'
 // le style A le repère ainsi pour le garder sombre.
 // Ordre : problème → ce qui s'automatise → méthode → garantie (avec bouton) → preuves
 // (avis, missions, bouton) → crédibilité (références, badges) → objections → à propos → appel.
-export default function HomeSections() {
+// `hero` : un aperçu de style peut remplacer le haut de page par le sien
+// (les cinq styles clairs, src/components/styles). L'accueil garde HeroSection.
+export default function HomeSections({ hero }: { hero?: React.ReactNode }) {
   return (
     <>
-      <HeroSection />
+      {hero ?? <HeroSection />}
       <ProblemSection />
       <AutomationExamples />
       <MethodTimeline />

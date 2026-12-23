@@ -7,7 +7,9 @@ import { STYLES_INDEX_PATH, stylePreviews, type StylePreviewId } from '@/lib/sty
 // style à l'autre, pour comparer la même section ; le premier bouton ramène à
 // l'index (/styles). Sur mobile, seul le style affiché porte son nom en entier ;
 // elle se place au-dessus de la barre d'actions.
+// Elle ne montre que les styles du même groupe (les cinq clairs, ou les aperçus d'avant).
 export default function StyleBar({ current }: { current: StylePreviewId }) {
+  const group = stylePreviews.find((style) => style.id === current)?.group
   return (
     <nav
       aria-label="Aperçu des styles"
@@ -22,7 +24,7 @@ export default function StyleBar({ current }: { current: StylePreviewId }) {
         <span className="hidden sm:inline">Tous les styles</span>
       </Link>
       <span aria-hidden="true" className="shrink-0 w-px h-4 bg-border-strong" />
-      {stylePreviews.map((style) => {
+      {stylePreviews.filter((style) => style.group === group).map((style) => {
         const active = style.id === current
         return (
           <Link
