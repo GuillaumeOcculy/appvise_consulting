@@ -44,8 +44,6 @@ export default function ConfidentialitePage() {
             <li><strong>Via le formulaire de contact / quiz (Tally) :</strong> nom, prénom, adresse email,
               nom de l&apos;entreprise, description du besoin</li>
             <li><strong>Via la prise de rendez-vous (Zcal) :</strong> nom, prénom, adresse email</li>
-            <li><strong>Via Vercel Analytics :</strong> données de navigation anonymisées (pages
-              visitées, durée de visite, type d&apos;appareil), sans cookie.</li>
             <li><strong>Via PostHog :</strong> pages visitées, clics, provenance de la visite, type
               d&apos;appareil et navigateur, et l&apos;enregistrement anonyme du parcours sur le site
               (défilement, clics). Les champs de saisie sont masqués : ce que vous tapez n&apos;est
@@ -81,7 +79,7 @@ export default function ConfidentialitePage() {
           <ul>
             <li><strong>Tally</strong> — gestion des formulaires (hébergé en Europe)</li>
             <li><strong>Zcal</strong> — gestion des rendez-vous</li>
-            <li><strong>Vercel</strong> — hébergement du site et mesure d&apos;audience sans cookie</li>
+            <li><strong>Vercel</strong> — hébergement du site et mesure anonyme de sa vitesse (sans cookie)</li>
             <li><strong>PostHog</strong> — mesure d&apos;audience et analyse des parcours (données hébergées dans l&apos;Union européenne)</li>
             <li><strong>Meta Platforms</strong> — mesure des campagnes publicitaires</li>
             <li><strong>Airtable</strong> — CRM et suivi des prospects</li>
@@ -122,9 +120,8 @@ export default function ConfidentialitePage() {
               visites venues des publicités.</li>
           </ul>
           <p>
-            <strong>Vercel Analytics</strong> ne dépose aucun cookie. Vous pouvez supprimer ou
-            bloquer ces cookies à tout moment depuis les réglages de votre navigateur, ou nous
-            écrire pour vous opposer à leur usage.
+            Vous pouvez supprimer ou bloquer ces cookies à tout moment depuis les réglages de
+            votre navigateur, ou nous écrire pour vous opposer à leur usage.
           </p>
 
           <h2>Modifications</h2>
