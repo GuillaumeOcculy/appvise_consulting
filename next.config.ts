@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://tally.so https://connect.facebook.net https://va.vercel-scripts.com https://eu-assets.i.posthog.com",
+              "script-src 'self' 'unsafe-inline' https://tally.so https://connect.facebook.net https://eu-assets.i.posthog.com",
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self'",
               "img-src 'self' data: https:",
