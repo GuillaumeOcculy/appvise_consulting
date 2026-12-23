@@ -53,7 +53,7 @@ export const metadata = {
 
 function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`text-primary text-[13px] font-semibold uppercase tracking-[0.2em] ${className}`}>
+    <p className={`text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   )
@@ -548,7 +548,7 @@ export default function AvocatsPage() {
             saines, pas une promesse de première position.
           </p>
 
-          <div className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <div className="bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg">
               Un site : développement de clientèle, évolution de carrière,
               prospérité.
@@ -592,9 +592,9 @@ export default function AvocatsPage() {
                 className="relative flex gap-6 pb-10 last:pb-0"
               >
                 {i < methodSteps.length - 1 && (
-                  <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary" />
+                  <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-primary" />
                 )}
-                <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-heading font-semibold text-sm shrink-0">
+                <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-dark text-white font-heading font-semibold text-sm shrink-0">
                   {i + 1}
                 </div>
                 <div className="pt-1.5">

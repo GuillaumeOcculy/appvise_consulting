@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { WeekDiagram } from './diagrams'
 
 // Parties interactives des aperçus clairs (série 2) : la bascule avant/après
@@ -73,6 +73,38 @@ export function BeforeAfter() {
           : 'La même semaine : ces tâches tournent sans vous.'}
       </p>
     </div>
+  )
+}
+
+/** Les quatre étapes : quand la liste entre à l'écran, un trait corail avance
+ *  d'une étape à l'autre, chaque numéro s'allume au passage et son texte apparaît.
+ *  Sans JavaScript ou en mouvement réduit, la liste s'affiche telle quelle. */
+export function StepsReveal({ children }: { children: ReactNode }) {
+  const reduced = usePrefersReducedMotion()
+  const [seen, setSeen] = useState(false)
+  const ref = useRef<HTMLOListElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduced) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setSeen(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [reduced])
+
+  const state = reduced ? 'static' : seen ? 'go' : 'wait'
+  return (
+    <ol ref={ref} className="ac-steps mt-12" data-steps={state}>
+      {children}
+    </ol>
   )
 }
 

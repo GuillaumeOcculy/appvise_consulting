@@ -62,11 +62,11 @@ export default function MethodTimeline({
           {steps.map((step, i) => (
             <li key={step.title} role="listitem" aria-label={`Étape ${i + 1} sur 4`} className={`relative flex gap-6 pb-10 last:pb-0 ${thread[i]}`}>
               {i < steps.length - 1 && (
-                <div className="step-line absolute left-5 top-10 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary" />
+                <div className="step-line absolute left-5 top-10 bottom-0 w-0.5 bg-primary" />
               )}
               <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full border border-border-strong text-white font-heading font-semibold text-sm shrink-0">
-                {/* Pastille éteinte = simple contour ; le remplissage corail recouvre le contour une fois allumée. */}
-                <span aria-hidden className="step-fill absolute -inset-px rounded-full bg-primary" />
+                {/* Pastille éteinte = simple contour ; le remplissage noir recouvre le contour une fois allumée. */}
+                <span aria-hidden className="step-fill absolute -inset-px rounded-full bg-dark" />
                 <span className="step-num relative">{i + 1}</span>
               </div>
               <div className="pt-1.5">

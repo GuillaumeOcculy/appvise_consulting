@@ -89,7 +89,7 @@ export default function CaseStudiesPage() {
         {/* Expérience salariée — distincte des missions client Appvise (SideCare = CDI en scale-up, pas un client). */}
         <section aria-labelledby="experience-ia-heading" className="mt-16 lg:mt-20 bg-surface border border-border rounded-2xl p-7 lg:p-10">
           <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
+            <span className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
               Expérience salariée · Intégration IA en entreprise
             </span>
             <img

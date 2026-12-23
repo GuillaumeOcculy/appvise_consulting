@@ -58,7 +58,7 @@ export default function Testimonials() {
   return (
     <section aria-labelledby="reviews-heading" className="tone-paper text-fg py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4">
-        <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em] text-center mb-4">
+        <p className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em] text-center mb-4">
           Avis clients
         </p>
         <h2 id="reviews-heading" className="font-heading font-semibold text-2xl md:text-4xl text-center">

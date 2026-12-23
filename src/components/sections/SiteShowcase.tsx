@@ -110,7 +110,7 @@ export default function SiteShowcase() {
               onKeyDown={onKeyDown}
               className={`min-h-11 px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
                 selected
-                  ? 'bg-paper text-ink'
+                  ? 'bg-dark text-white'
                   : 'border border-border-strong text-fg/80 hover:text-fg hover:border-fg/50'
               }`}
             >

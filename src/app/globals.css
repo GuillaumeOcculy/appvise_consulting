@@ -3,7 +3,9 @@
 
 @theme {
   /* ── Appvise Consulting — Design System ─────────────────────
-     Dark-first. Corail is an ACCENT only — never a large surface.
+     Site clair depuis le 23/12/2026 (style 6) : fond Paper, texte Ink, le
+     sombre seulement en bloc (.tone-dark) et pour le pied de page.
+     Corail is an ACCENT only — never a large surface.
      Exact hex from the charte graphique. */
 
   /* Base / surfaces */
@@ -11,8 +13,8 @@
   --color-ink: #0B0B12;         /* text surface */
   --color-paper: #F4F2EE;       /* light / print contexts */
   --color-light: #F4F2EE;       /* alias paper (light contexts) */
-  --color-surface: rgba(244, 242, 238, 0.04);   /* raised panel on near-black */
-  --color-surface-2: rgba(244, 242, 238, 0.07);
+  --color-surface: #FFFFFF;                     /* a card on Paper */
+  --color-surface-2: rgba(11, 11, 18, 0.045);
   --color-guarantee: #0B0B12;
 
   /* Accent — Corail ONLY (buttons, links, emphasis, the square dot) */
@@ -24,20 +26,20 @@
   --color-cobalt: #102A8F;
   --color-framboise: #9C1A50;
 
-  /* Text. `fg` is the text colour of the zone you are in: white on the dark
-     canvas, ink inside a light tone (.tone-paper / .tone-white below). Use
+  /* Text. `fg` is the text colour of the zone you are in: ink on the light
+     site, white inside a dark block (.tone-dark below). Use
      `text-fg` for text; keep `white` for what must stay white everywhere
      (the label of a corail button). */
   --color-white: #FFFFFF;
-  --color-fg: #FFFFFF;
-  --color-text-primary: #F4F2EE;
-  --color-text-muted: #B4B4BC;  /* secondary text on near-black */
-  --color-text-faint: #6B6B73;  /* muted / captions */
+  --color-fg: #0B0B12;
+  --color-text-primary: #0B0B12;
+  --color-text-muted: #6B6B73;  /* Muted — secondary text */
+  --color-text-faint: #6B6B73;  /* captions */
 
-  /* Borders — hairlines on dark */
-  --color-border: rgba(244, 242, 238, 0.12);
-  --color-border-strong: rgba(244, 242, 238, 0.22);
-  --color-border-button: rgba(244, 242, 238, 0.12); /* outline of a secondary button */
+  /* Borders — Ink hairlines on light */
+  --color-border: rgba(11, 11, 18, 0.1);
+  --color-border-strong: rgba(11, 11, 18, 0.2);
+  --color-border-button: rgba(11, 11, 18, 0.24); /* outline of a secondary button */
 
   /* Success → corail (the brand has no green; emphasis is corail) */
   --color-success: #FF4D6D;
@@ -72,10 +74,10 @@
   --shadow-accent: 0 6px 24px rgba(255, 77, 109, 0.28); /* corail glow — primary CTA only */
 
   /* Tone-dependent values (redefined by the light tones below). */
-  --shadow-card: none;                                 /* a card (bg-surface + border) */
-  --shadow-panel: 0 24px 64px rgba(2, 2, 7, 0.55);     /* a large raised panel */
-  --logo-filter: brightness(0) invert(1);              /* client logos: white on dark */
-  --emphasis-weight: inherit;                          /* corail words inside a paragraph */
+  --shadow-card: 0 1px 2px rgba(11, 11, 18, 0.04), 0 10px 28px -14px rgba(11, 11, 18, 0.14); /* a card (bg-surface + border) */
+  --shadow-panel: 0 1px 2px rgba(11, 11, 18, 0.04), 0 24px 60px -30px rgba(11, 11, 18, 0.22); /* a large raised panel */
+  --logo-filter: brightness(0);                        /* client logos: ink on light */
+  --emphasis-weight: 600;                              /* corail words inside a paragraph */
 }
 
 html {
@@ -83,24 +85,13 @@ html {
   scroll-padding-top: 60px;
 }
 
-/* The signature gradient is the page canvas, rendered as a fixed layer behind
-   content. Using a position:fixed pseudo-element (instead of
-   `background-attachment: fixed`) keeps the light source anchored reliably,
-   including on iOS Safari where attachment:fixed misbehaves. */
+/* The page canvas is Paper. The signature gradient lives on blocks only
+   (.bg-signature inside a .tone-dark block). */
+html,
 body {
-  background-color: #020207;
+  background-color: #F4F2EE;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(640px 560px at 12% 118%, #9C1A50 0%, transparent 62%),
-    radial-gradient(560px 500px at 10% -6%, #102A8F 0%, transparent 62%),
-    #020207;
-}
+::selection { background: rgba(255, 77, 109, 0.2); }
 
 /* Tight negative tracking + balanced wrapping — essential to the brand feel. */
 h1, h2, h3 {
@@ -116,38 +107,18 @@ h1, h2, h3 {
     #020207;
 }
 
-/* ── Tones — « Jour et nuit » ─────────────────────────────────────────────
-   The page opens on the dark signature canvas (hero, page header), then the
-   body reads on light « sheets ». A sheet is a block carrying .tone-paper or
-   .tone-white: it redefines the theme variables, so everything inside keeps
-   its usual classes (text-fg, text-text-muted, bg-surface, border-border…)
-   and simply reads dark-on-light. Blocks without a tone stay on the canvas
-   (hero, guarantee, final call, footer).
+/* ── Tones ──────────────────────────────────────────────────────────────
+   The site reads ink on Paper. Content sections alternate two grounds; a
+   dark block inside the page takes .tone-dark, which redefines the theme
+   variables so everything inside keeps its usual classes (text-fg,
+   text-text-muted, bg-surface, border-border…) and reads light on dark.
 
      .tone-paper   Paper ground, white cards
      .tone-white   white ground, Paper cards — alternate with paper
-     .tone-dark    back to the dark values (a dark block inside a sheet)
+     .tone-dark    dark values (a dark block, the footer)
 
-   Only charter colours: Paper, white, Ink, and Ink at reduced opacity.
-   To go back to the all-dark site: put `style-sombre` on <body> (layout.tsx).
-   /style-sombre shows the home page that way. */
-.tone-paper,
-.tone-white,
-.style-papier,
-body:has(.style-papier) :is(.site-nav, .site-bar) {
-  --color-fg: #0B0B12;
-  --color-text-primary: #0B0B12;
-  --color-text-muted: rgba(11, 11, 18, 0.72);
-  --color-text-faint: rgba(11, 11, 18, 0.6);
-  --color-surface: #FFFFFF;
-  --color-surface-2: rgba(11, 11, 18, 0.045);
-  --color-border: rgba(11, 11, 18, 0.1);
-  --color-border-strong: rgba(11, 11, 18, 0.22);
-  --color-border-button: rgba(11, 11, 18, 0.28);
-  --shadow-card: 0 1px 2px rgba(11, 11, 18, 0.04), 0 10px 28px -14px rgba(11, 11, 18, 0.14);
-  --shadow-panel: 0 24px 64px -24px rgba(11, 11, 18, 0.22);
-  --logo-filter: brightness(0);
-  --emphasis-weight: 600;
+   Only charter colours: Paper, white, Ink, Ink at reduced opacity, Near Black. */
+.tone-paper {
   background-color: #F4F2EE;
   color: #0B0B12;
 }
@@ -155,102 +126,37 @@ body:has(.style-papier) :is(.site-nav, .site-bar) {
   --color-surface: #F4F2EE;
   --shadow-card: none;
   background-color: #FFFFFF;
+  color: #0B0B12;
 }
-.tone-dark,
-.style-sombre :is(.tone-paper, .tone-white),
-.style-nuit-eclairee :is(.tone-paper, .tone-white),
-.style-papier > :last-child {
+.tone-dark {
   --color-fg: #FFFFFF;
   --color-text-primary: #F4F2EE;
   --color-text-muted: #B4B4BC;
-  --color-text-faint: #6B6B73;
+  --color-text-faint: rgba(255, 255, 255, 0.56);
   --color-surface: rgba(244, 242, 238, 0.04);
   --color-surface-2: rgba(244, 242, 238, 0.07);
   --color-border: rgba(244, 242, 238, 0.12);
   --color-border-strong: rgba(244, 242, 238, 0.22);
-  --color-border-button: rgba(244, 242, 238, 0.12);
+  --color-border-button: rgba(244, 242, 238, 0.3);
   --shadow-card: none;
   --shadow-panel: 0 24px 64px rgba(2, 2, 7, 0.55);
   --logo-filter: brightness(0) invert(1);
   --emphasis-weight: inherit;
   color: #FFFFFF;
 }
-.style-sombre :is(.tone-paper, .tone-white),
-.style-nuit-eclairee :is(.tone-paper, .tone-white) {
-  background-color: transparent;
-}
 
-/* A sheet has rounded corners where it starts and where it stops, so the
-   signature canvas shows around it. Neighbouring sheets stay square. */
-main > :not(.tone-paper, .tone-white) + :is(.tone-paper, .tone-white) {
-  border-top-left-radius: var(--radius-xl);
-  border-top-right-radius: var(--radius-xl);
-}
-main > :is(.tone-paper, .tone-white):is(:last-child, :has(+ :not(.tone-paper, .tone-white))) {
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
-}
-.style-sombre main > :is(.tone-paper, .tone-white) {
-  border-radius: 0;
+/* Two Paper blocks in a row would merge into one wide empty band: a block
+   without a tone that follows a Paper sheet (a guarantee, a final call) takes
+   the white ground instead. */
+main > .tone-paper + :is(section, div):not(.tone-paper, .tone-white, .tone-dark) {
+  --color-surface: #F4F2EE;
+  --shadow-card: none;
+  background-color: #FFFFFF;
 }
 
 /* The two fixed bars: the top navigation once it is solid, the mobile actions. */
 .site-bar {
-  background-color: rgba(2, 2, 7, 0.95);
-}
-
-/* ── Aperçus de style ─────────────────────────────────────────────────────
-   Hidden pages showing the home page in each proposed style, to collect
-   opinions (src/lib/style-previews.ts). A wrapper class around the home
-   sections does the work, like .style-sombre above:
-
-     .style-papier          A · everything light; the final call and the
-                            footer stay dark
-     (no class)             B · « Jour et nuit », the live site
-     .style-nuit-eclairee   C · dark canvas kept, every card becomes light
-     .style-sombre          the former all-dark site
-
-   Their variable sets are shared with the tones above (see the selector
-   lists there). What follows is what each one adds. */
-
-/* A · Papier — the canvas itself is Paper, and so are the two fixed bars.
-   The last block (the final call) keeps the signature gradient, so the page
-   still ends on the brand; the footer keeps Near Black. */
-html:has(.style-papier),
-body:has(.style-papier),
-body:has(.style-papier)::before {
-  background: #F4F2EE;
-}
-body:has(.style-papier) .site-bar {
-  background-color: rgba(244, 242, 238, 0.92);
-}
-body:has(.style-papier) .site-nav:not(.site-bar) {
-  background-color: transparent;
-}
-.style-papier > :last-child {
-  background: var(--gradient-signature);
-}
-body:has(.style-papier) footer {
-  background-color: #020207;
-}
-
-/* C · Nuit éclairée — sections go back to the dark canvas (selector lists
-   above); each card becomes a sheet of Paper with ink text, and a card inside
-   a card is white. */
-.style-nuit-eclairee :is(.bg-surface, .bg-surface-2) {
-  --color-fg: #0B0B12;
-  --color-text-primary: #0B0B12;
-  --color-text-muted: rgba(11, 11, 18, 0.72);
-  --color-text-faint: rgba(11, 11, 18, 0.6);
-  --color-surface: #F4F2EE;
-  --color-surface-2: #FFFFFF;
-  --color-border: rgba(11, 11, 18, 0.1);
-  --color-border-strong: rgba(11, 11, 18, 0.22);
-  --color-border-button: rgba(11, 11, 18, 0.28);
-  --shadow-card: none;
-  --logo-filter: brightness(0);
-  --emphasis-weight: 600;
-  color: #0B0B12;
+  background-color: rgba(244, 242, 238, 0.94);
 }
 
 @layer base {

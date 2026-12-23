@@ -98,6 +98,7 @@ body:has(.accueil-clair) { background: #F4F2EE; }
   background: var(--color-primary);
 }
 .ac-divided > li + li { border-top: 1px solid var(--ac-line); }
+.ac-problem-item { padding-top: 20px; border-top: 2px solid var(--color-fg); }
 
 .ac-text-link {
   display: inline-flex;
@@ -143,6 +144,59 @@ body:has(.accueil-clair) { background: #F4F2EE; }
   }
 }
 .ac-step { position: relative; }
+/* Téléphone : numéro à gauche, texte à droite, un trait vertical relie les étapes */
+@media (max-width: 1023px) {
+  .ac-step { padding-left: 60px; min-height: 40px; }
+  .ac-step > .ac-step-num { position: absolute; left: 0; top: 0; }
+  .ac-step > h3 { margin-top: 8px; }
+  .ac-step:not(:last-child)::before,
+  .ac-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 40px;
+    bottom: -32px;
+    width: 1px;
+    background: var(--ac-line);
+  }
+  .ac-step:not(:last-child)::after { width: 2px; left: 19.5px; background: var(--color-primary); transform-origin: top; }
+}
+@media (min-width: 1024px) {
+  .ac-steps::after {
+    content: "";
+    position: absolute;
+    top: 19.5px;
+    left: 20px;
+    right: calc(25% - 20px);
+    height: 2px;
+    background: var(--color-primary);
+    transform-origin: left;
+  }
+}
+/* L'animation : état d'attente, puis tout se met en place étape par étape */
+.ac-steps[data-steps="wait"]::after,
+.ac-steps[data-steps="wait"] .ac-step::after { transform: scale(0); }
+.ac-steps[data-steps="wait"] .ac-step-num {
+  background: #FFFFFF;
+  color: #6B6B73;
+  box-shadow: 0 0 0 6px var(--ac-alt), inset 0 0 0 1px rgba(11, 11, 18, 0.2);
+  transform: scale(0.88);
+}
+.ac-steps[data-steps="wait"] .ac-step > :not(.ac-step-num) { opacity: 0; transform: translateY(10px); }
+.ac-steps[data-steps="go"]::after { transition: transform 1350ms linear 150ms; }
+.ac-steps[data-steps="go"] .ac-step::after { transition: transform 450ms linear calc(150ms + var(--i) * 450ms); }
+.ac-steps[data-steps="go"] .ac-step-num {
+  transition: background-color 260ms ease, color 260ms ease, box-shadow 260ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(150ms + var(--i) * 450ms);
+}
+.ac-steps[data-steps="go"] .ac-step > :not(.ac-step-num) {
+  transition: opacity 500ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(250ms + var(--i) * 450ms);
+}
+.ac-steps[data-steps="static"]::after { display: none; }
+@media (max-width: 1023px) {
+  .ac-steps[data-steps="static"] .ac-step::after { display: none; }
+}
 .ac-step-num {
   position: relative;
   display: inline-flex;
@@ -156,6 +210,7 @@ body:has(.accueil-clair) { background: #F4F2EE; }
   font-weight: 600;
   font-size: 15px;
   box-shadow: 0 0 0 6px var(--ac-alt);
+  z-index: 1;
 }
 
 .ac-guarantee {

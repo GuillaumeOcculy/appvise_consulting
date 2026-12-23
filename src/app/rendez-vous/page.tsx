@@ -132,7 +132,7 @@ export default async function RendezVousPage({
         <ol className="grid gap-6 sm:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="bg-surface border border-border rounded-xl p-6">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-white font-heading font-semibold">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark text-white font-heading font-semibold">
                 {index + 1}
               </span>
               <h3 className="font-heading font-semibold text-base mt-4">{step.title}</h3>

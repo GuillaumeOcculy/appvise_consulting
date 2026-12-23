@@ -40,7 +40,7 @@ export const metadata = {
 
 function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`text-primary text-[11px] font-semibold uppercase tracking-[0.2em] ${className}`}>
+    <p className={`text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   )
@@ -397,8 +397,8 @@ export default function SiteSurMesurePage() {
         </div>
       </section>
 
-      {/* ── DERRIÈRE LE SITE : la gestion, en grand, sur le fond sombre ── */}
-      <section aria-labelledby="demo-heading" className="text-fg py-16 lg:py-24">
+      {/* ── DERRIÈRE LE SITE : la gestion, en grand ── */}
+      <section aria-labelledby="demo-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl text-center lg:text-left mx-auto lg:mx-0">
             <Eyebrow>Derrière le site</Eyebrow>
@@ -419,7 +419,7 @@ export default function SiteSurMesurePage() {
       </section>
 
       {/* ── SELON VOTRE ACTIVITÉ ─────────────────────────── */}
-      <section aria-labelledby="activities-heading" className="tone-paper text-fg py-16 lg:py-24">
+      <section aria-labelledby="activities-heading" className="tone-white text-fg py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl">
             <h2
@@ -477,7 +477,7 @@ export default function SiteSurMesurePage() {
       </section>
 
       {/* ── PREUVE ───────────────────────────────────────── */}
-      <section aria-labelledby="proof-heading" className="tone-white text-fg py-16 lg:py-24">
+      <section aria-labelledby="proof-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-6xl mx-auto px-4">
           <div className="max-w-3xl">
             <Eyebrow>Déjà en service</Eyebrow>
@@ -486,7 +486,7 @@ export default function SiteSurMesurePage() {
             </h2>
           </div>
 
-          <div className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <div className="bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
                 <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg">
@@ -546,7 +546,7 @@ export default function SiteSurMesurePage() {
       <GuaranteeBlock href={BOOKING_HREF} />
 
       {/* ── À PROPOS ─────────────────────────────────────── */}
-      <section aria-labelledby="about-heading" className="tone-paper text-fg py-16 lg:py-24">
+      <section aria-labelledby="about-heading" className="tone-white text-fg py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 grid gap-8 md:grid-cols-[160px_minmax(0,1fr)] md:gap-12 md:items-center">
           <Image
             src="/images/profile_picture.png"
@@ -571,7 +571,7 @@ export default function SiteSurMesurePage() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────── */}
-      <section aria-labelledby="faq-heading" className="tone-white text-fg py-16 lg:py-24">
+      <section aria-labelledby="faq-heading" className="tone-paper text-fg py-16 lg:py-24">
         <div className="max-w-3xl mx-auto px-4">
           <h2
             id="faq-heading"

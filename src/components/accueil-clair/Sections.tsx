@@ -1,9 +1,10 @@
+import type React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, BadgeCheck, Check, Star, X, Youtube } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { YOUTUBE_URL } from '@/lib/constants'
-import { BeforeAfter } from './interactive'
+import { BeforeAfter, StepsReveal } from './interactive'
 import { about, automations, finalCta, guarantee, method, problem, proofs } from './content'
 
 // Le corps de l'accueil réécrit (série 2 des aperçus clairs), après le haut de
@@ -17,19 +18,17 @@ const h2 = 'font-heading font-semibold text-[28px] md:text-[38px] leading-[1.1] 
 function ProblemBlock() {
   return (
     <section aria-labelledby="ac-problem" className="ac-band text-fg py-20 lg:py-28">
-      <div className={`${container} grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-20`}>
-        <h2 id="ac-problem" className={h2}>{problem.title}</h2>
-        <div>
-          <ul className="ac-divided">
-            {problem.items.map((item) => (
-              <li key={item.title} className="py-6 first:pt-0">
-                <h3 className="font-heading font-semibold text-lg">{item.title}</h3>
-                <p className="text-text-muted mt-2">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="text-fg text-lg mt-8 max-w-2xl">{problem.close}</p>
-        </div>
+      <div className={container}>
+        <h2 id="ac-problem" className={`${h2} max-w-3xl`}>{problem.title}</h2>
+        <ul className="grid md:grid-cols-3 gap-x-10 gap-y-8 mt-12">
+          {problem.items.map((item) => (
+            <li key={item.title} className="ac-problem-item">
+              <h3 className="font-heading font-semibold text-lg">{item.title}</h3>
+              <p className="text-text-muted mt-2">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-fg text-lg mt-12 max-w-2xl">{problem.close}</p>
       </div>
     </section>
   )
@@ -129,15 +128,15 @@ function MethodBlock() {
     <section aria-labelledby="ac-method" className="ac-band ac-alt text-fg py-20 lg:py-28">
       <div className={container}>
         <h2 id="ac-method" className={h2}>{method.title}</h2>
-        <ol className="ac-steps mt-12">
+        <StepsReveal>
           {method.steps.map((step, i) => (
-            <li key={step.title} className="ac-step">
+            <li key={step.title} className="ac-step" style={{ '--i': i } as React.CSSProperties}>
               <span className="ac-step-num" aria-hidden="true">{i + 1}</span>
               <h3 className="font-heading font-semibold text-lg mt-5">{step.title}</h3>
               <p className="text-text-muted mt-2">{step.body}</p>
             </li>
           ))}
-        </ol>
+        </StepsReveal>
       </div>
     </section>
   )
