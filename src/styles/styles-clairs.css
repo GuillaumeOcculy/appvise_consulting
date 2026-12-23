@@ -1,0 +1,806 @@
+/* ── Les cinq styles clairs (décembre 2026) ──────────────────────────────
+   Aperçus cachés de l'accueil (src/lib/style-previews.ts). Chaque page pose
+   `style-clair style-<nom>` autour des sections et remplace le haut de page
+   par le sien (src/components/styles). Ici :
+     · la base commune, qui passe tout le site en encre sur clair ;
+     · puis un bloc par style : fond, encadrés, caractères, haut de page.
+   Les sections gardent leurs classes habituelles (text-fg, bg-surface,
+   border-border…) : seules les variables changent, comme pour les tons de
+   globals.css. Fichier non « layered » : il passe devant les utilitaires. */
+
+/* ── Base commune ─────────────────────────────────────────────────────── */
+.style-clair,
+body:has(.style-clair) :is(.site-nav, .site-bar, .mobile-menu) {
+  --color-fg: #0B0B12;
+  --color-text-primary: #0B0B12;
+  --color-text-muted: rgba(11, 11, 18, 0.72);
+  --color-text-faint: rgba(11, 11, 18, 0.6);
+  --color-surface: #FFFFFF;
+  --color-surface-2: rgba(11, 11, 18, 0.045);
+  --color-border: rgba(11, 11, 18, 0.1);
+  --color-border-strong: rgba(11, 11, 18, 0.22);
+  --color-border-button: rgba(11, 11, 18, 0.28);
+  --shadow-card: none;
+  --shadow-panel: none;
+  --logo-filter: brightness(0);
+  --emphasis-weight: 600;
+  color: #0B0B12;
+}
+body:has(.style-clair)::before {
+  display: none;
+}
+body:has(.style-clair) .site-nav:not(.site-bar) {
+  background-color: transparent;
+}
+body:has(.style-clair) .mobile-menu {
+  background: #FFFFFF;
+}
+.style-clair ::selection {
+  background: rgba(255, 77, 109, 0.22);
+}
+
+/* Le bas de page sombre d'un style : l'appel final (dernier bloc) et/ou le pied de page. */
+.style-registre > :last-child,
+.style-pochette > :last-child,
+.style-calque > :last-child {
+  --color-fg: #FFFFFF;
+  --color-text-primary: #F4F2EE;
+  --color-text-muted: #B4B4BC;
+  --color-text-faint: #8A8A93;
+  --color-surface: rgba(244, 242, 238, 0.04);
+  --color-surface-2: rgba(244, 242, 238, 0.07);
+  --color-border: rgba(244, 242, 238, 0.14);
+  --color-border-strong: rgba(244, 242, 238, 0.24);
+  --color-border-button: rgba(244, 242, 238, 0.3);
+  --logo-filter: brightness(0) invert(1);
+  --emphasis-weight: inherit;
+  color: #FFFFFF;
+}
+
+/* Le texte barré, le tampon, les tâches : un seul mouvement au chargement,
+   et seulement si le visiteur l'accepte. Sans mouvement, l'état final s'affiche. */
+
+/* ── 1 · Registre ─────────────────────────────────────────────────────────
+   Un registre de comptable : papier vert d'eau, filets verts, marge rouge
+   double (le corail), colonnes et double trait sous les totaux. Libre Franklin
+   pour les titres, chiffres en colonnes. Le bas (appel final, pied) en encre. */
+.style-registre {
+  --font-heading: var(--font-registre), ui-sans-serif, system-ui, sans-serif;
+  --rg-paper: #EDF1EA;
+  --rg-paper-2: #F5F7F2;
+  --rg-sheet: #FBFCF9;
+  --rg-rule: rgba(46, 92, 68, 0.14);
+  --rg-rule-strong: rgba(46, 92, 68, 0.34);
+  --color-surface: var(--rg-sheet);
+  --color-surface-2: rgba(46, 92, 68, 0.06);
+  --color-border: rgba(46, 92, 68, 0.26);
+  --color-border-strong: rgba(46, 92, 68, 0.42);
+  font-variant-numeric: tabular-nums;
+  background-color: var(--rg-paper);
+}
+html:has(.style-registre),
+body:has(.style-registre) {
+  background: #EDF1EA;
+}
+body:has(.style-registre) .site-bar {
+  background-color: rgba(237, 241, 234, 0.94);
+}
+body:has(.style-registre) footer {
+  background-color: #0B0B12;
+}
+.style-registre .tone-paper { background-color: var(--rg-paper); }
+.style-registre .tone-white { background-color: var(--rg-paper-2); }
+.style-registre :is(.rounded-2xl, .rounded-\[24px\]) { border-radius: 3px; }
+body:has(.style-registre) :is(.style-registre, .site-nav, .site-bar) .rounded-lg { border-radius: 4px; }
+
+/* La marge rouge double, tenue sur toute la page (grands écrans). */
+@media (min-width: 1280px) {
+  .style-registre::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 552px);
+    width: 5px;
+    border-left: 1px solid rgba(255, 77, 109, 0.75);
+    border-right: 1px solid rgba(255, 77, 109, 0.75);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* Les titres de section se terminent par le double trait des totaux. */
+.style-registre > section:not(#hero) h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 18px auto 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.55;
+}
+.style-registre section[aria-labelledby="guarantee-heading"] > div {
+  border-top: 3px double rgba(11, 11, 18, 0.6);
+}
+.style-registre > :last-child {
+  background-color: #0B0B12;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255, 255, 255, 0.045) 31px 32px);
+}
+
+.registre-hero {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rg-rule) 31px 32px);
+}
+.registre-page {
+  margin: 0;
+  background: var(--rg-sheet);
+  border: 1px solid var(--rg-rule-strong);
+  box-shadow: 0 1px 0 rgba(46, 92, 68, 0.08), 0 22px 48px -30px rgba(26, 52, 38, 0.35);
+}
+.registre-table {
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.registre-table th,
+.registre-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--rg-rule-strong);
+  vertical-align: middle;
+}
+.registre-table :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--rg-rule);
+  width: 9.5rem;
+}
+.registre-table thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 18, 0.62);
+  background: rgba(46, 92, 68, 0.06);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.registre-table tfoot :is(th, td) {
+  border-top: 3px double rgba(11, 11, 18, 0.7);
+  border-bottom: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+}
+.registre-table tfoot td {
+  color: var(--color-primary);
+}
+.registre-strike {
+  color: rgba(11, 11, 18, 0.58);
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.registre-stamp {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-primary);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 3px 8px;
+  transform: rotate(-3deg);
+}
+.registre-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 12px 20px 14px;
+  font-size: 13px;
+  color: rgba(11, 11, 18, 0.6);
+}
+.registre-quote {
+  color: rgba(11, 11, 18, 0.78);
+}
+@media (max-width: 639px) {
+  .registre-table th,
+  .registre-table td { padding: 13px 14px; font-size: 14px; }
+  .registre-table :is(th, td) + :is(th, td) { width: 7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .registre-strike {
+    animation: registre-strike 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(650ms + var(--row) * 360ms);
+  }
+  .registre-stamp {
+    animation: registre-stamp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(900ms + var(--row) * 360ms);
+  }
+}
+@keyframes registre-strike {
+  from { background-size: 0% 1.5px; color: #0B0B12; }
+}
+@keyframes registre-stamp {
+  from { opacity: 0; transform: rotate(-3deg) scale(1.35); }
+}
+
+/* ── 2 · Semainier ────────────────────────────────────────────────────────
+   Un agenda de bureau : papier blanc, filets gris-bleu, la semaine en
+   colonnes, un signet corail. Barlow pour les titres, Barlow Condensed pour
+   les jours et les petits libellés. Le pied de page est la couverture. */
+.style-semainier {
+  --font-heading: var(--font-semainier), ui-sans-serif, system-ui, sans-serif;
+  --sm-line: #E3E7ED;
+  --color-surface: #FFFFFF;
+  --color-border: #DCE1E8;
+  --color-border-strong: #C2C9D3;
+  --shadow-panel: 0 1px 2px rgba(20, 28, 45, 0.05), 0 24px 56px -28px rgba(20, 28, 45, 0.22);
+  background-color: #FFFFFF;
+}
+html:has(.style-semainier),
+body:has(.style-semainier) {
+  background: #FFFFFF;
+}
+body:has(.style-semainier) .site-bar {
+  background-color: rgba(255, 255, 255, 0.94);
+}
+body:has(.style-semainier) footer {
+  background-color: #171B23;
+}
+.style-semainier .tone-paper { background-color: #F5F6F8; }
+.style-semainier .tone-white { background-color: #FFFFFF; }
+.style-semainier :is(.rounded-2xl, .rounded-\[24px\]) { border-radius: 10px; }
+.style-semainier h2 { letter-spacing: -0.015em; }
+.style-semainier .uppercase {
+  font-family: var(--font-semainier-label), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.style-semainier > section + section {
+  border-top: 1px solid var(--sm-line);
+}
+
+.semainier-hero {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, #F0F2F6 39px 40px);
+}
+.semainier-agenda {
+  position: relative;
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid #D9DEE6;
+  border-radius: 8px;
+  box-shadow: var(--shadow-panel);
+  padding: 26px 22px 0;
+}
+.semainier-signet {
+  position: absolute;
+  bottom: -46px;
+  right: 56px;
+  width: 18px;
+  height: 64px;
+  background: var(--color-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+}
+.semainier-grid {
+  display: grid;
+  grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+}
+.semainier-day {
+  font-family: var(--font-semainier-label), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 0 10px 8px;
+  border-bottom: 2px solid #0B0B12;
+}
+.semainier-grid > span:first-child {
+  border-bottom: 2px solid #0B0B12;
+}
+.semainier-hour {
+  font-family: var(--font-semainier-label), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(11, 11, 18, 0.55);
+  padding-top: 7px;
+  border-bottom: 1px solid var(--sm-line);
+}
+.semainier-cell {
+  height: 84px;
+  padding: 6px;
+  border-bottom: 1px solid var(--sm-line);
+  border-left: 1px solid #EEF1F5;
+}
+.semainier-task {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 6px 8px 7px;
+  border-radius: 5px;
+  background: rgba(255, 77, 109, 0.06);
+  border: 1px solid rgba(255, 77, 109, 0.42);
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+.semainier-task-auto {
+  font-family: var(--font-semainier-label), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #C9264A;
+}
+.semainier-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 14px 0 16px;
+  font-size: 13px;
+  color: rgba(11, 11, 18, 0.6);
+}
+.semainier-quote { color: rgba(11, 11, 18, 0.78); }
+@media (max-width: 639px) {
+  .semainier-agenda { padding: 22px 14px 0; }
+  .semainier-grid { grid-template-columns: 32px repeat(3, minmax(0, 1fr)); }
+  .semainier-cell { height: 70px; padding: 4px; }
+  .semainier-task { font-size: 12px; padding: 5px 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .semainier-task {
+    animation: semainier-task 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(700ms + var(--n) * 150ms);
+  }
+  .semainier-task-auto {
+    animation: semainier-auto 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(850ms + var(--n) * 150ms);
+  }
+}
+@keyframes semainier-task {
+  from { background: #F1F3F6; border-color: #D3D9E1; }
+}
+@keyframes semainier-auto {
+  from { opacity: 0; transform: translateY(3px); }
+}
+
+/* ── 3 · Pochette ─────────────────────────────────────────────────────────
+   Une pochette de disque : fond clair, un grand aplat cobalt qui porte la
+   photo (cadrée serré, bichromie) et l'avis client ; titres en capitales
+   serrées (Archivo étroit). La garantie et l'appel final sont des aplats. */
+.style-pochette {
+  --font-heading: var(--font-pochette), ui-sans-serif, system-ui, sans-serif;
+  --pc-cobalt: #102A8F;
+  --color-surface: #FFFFFF;
+  --color-border: transparent;
+  --color-border-strong: rgba(11, 11, 18, 0.16);
+  background-color: #F2F2EF;
+}
+html:has(.style-pochette),
+body:has(.style-pochette) {
+  background: #F2F2EF;
+}
+body:has(.style-pochette) .site-bar {
+  background-color: rgba(242, 242, 239, 0.94);
+}
+body:has(.style-pochette) footer {
+  background-color: #0B0B12;
+}
+.style-pochette .tone-paper { background-color: #F2F2EF; }
+.style-pochette .tone-white { background-color: #FFFFFF; --color-surface: #F2F2EF; }
+.style-pochette :is(.rounded-2xl, .rounded-\[24px\]) { border-radius: 0; }
+body:has(.style-pochette) :is(.style-pochette, .site-nav, .site-bar) .rounded-lg { border-radius: 2px; }
+.style-pochette > section:not(#hero) h2 {
+  font-variation-settings: "wdth" 70;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  font-size: clamp(32px, 4.2vw, 54px);
+}
+.style-pochette section[aria-labelledby="guarantee-heading"] > div {
+  --color-fg: #FFFFFF;
+  --color-text-muted: rgba(255, 255, 255, 0.82);
+  --color-border: rgba(255, 255, 255, 0.22);
+  background: var(--pc-cobalt);
+  color: #FFFFFF;
+  max-width: 52rem;
+}
+.style-pochette > :last-child {
+  background: #0B0B12;
+}
+
+.pochette-hero {
+  padding-top: 64px;
+}
+.pochette-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  min-height: min(880px, calc(100svh - 64px));
+}
+.pochette-copy {
+  align-self: center;
+  padding: 72px clamp(28px, 4vw, 64px) 88px max(16px, calc(50vw - 560px));
+}
+.pochette-title {
+  font-family: var(--font-heading);
+  font-variation-settings: "wdth" 66;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(40px, 5.4vw, 82px);
+  line-height: 0.92;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+.pochette-band {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--pc-cobalt);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 88px 44px 44px;
+  min-height: 520px;
+}
+.pochette-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-variation-settings: "wdth" 70;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  transform-origin: left center;
+}
+.pochette-label span { opacity: 0.55; }
+.pochette-photo {
+  position: absolute;
+  right: -9%;
+  bottom: -3%;
+  width: 84%;
+  aspect-ratio: 1;
+  background: var(--pc-cobalt);
+}
+.pochette-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.35) brightness(0.92);
+  mix-blend-mode: screen;
+}
+.pochette-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 15rem;
+}
+.pochette-name {
+  font-family: var(--font-heading);
+  font-variation-settings: "wdth" 66;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 34px;
+  line-height: 0.95;
+}
+.pochette-quote { font-size: 18px; line-height: 1.35; margin-top: 10px; }
+.pochette-by { font-size: 13px; color: rgba(255, 255, 255, 0.78); }
+@media (max-width: 1023px) {
+  .pochette-wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .pochette-copy { padding: 56px 20px 56px; }
+  .pochette-band { min-height: 480px; padding: 48px 24px 32px; }
+  .pochette-photo { width: 92%; right: -16%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pochette-band {
+    animation: pochette-band 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 120ms;
+  }
+}
+@keyframes pochette-band {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ── 4 · Lettre ───────────────────────────────────────────────────────────
+   Une lettre à en-tête : une feuille blanche posée sur un bureau gris, titres
+   en Spectral (fonderie française), filets fins entre les parties, avis client
+   en post-scriptum. Le pied de page, sous la feuille, est en encre. */
+.style-lettre {
+  --font-heading: var(--font-lettre), Georgia, serif;
+  --color-surface: #FFFFFF;
+  --color-border: #DFE2E7;
+  --color-border-strong: #C8CDD5;
+  background-color: #FFFFFF;
+  max-width: 1120px;
+  margin: 92px auto 64px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(18, 22, 33, 0.06), 0 34px 90px -36px rgba(18, 22, 33, 0.34);
+}
+html:has(.style-lettre),
+body:has(.style-lettre) {
+  background: #DDE0E5;
+}
+body:has(.style-lettre) .site-bar {
+  background-color: rgba(221, 224, 229, 0.94);
+}
+body:has(.style-lettre) footer {
+  background-color: #0B0B12;
+}
+@media (max-width: 1180px) {
+  .style-lettre { margin: 76px 14px 40px; }
+}
+@media (max-width: 639px) {
+  .style-lettre { margin: 64px 0 0; box-shadow: none; border-radius: 0; }
+}
+.style-lettre :is(.tone-paper, .tone-white) { background-color: transparent; }
+.style-lettre :is(.rounded-2xl, .rounded-\[24px\]) { border-radius: 4px; }
+.style-lettre h2 { font-weight: 600; letter-spacing: -0.012em; }
+.style-lettre > section + section {
+  background-image: linear-gradient(#E3E6EB, #E3E6EB);
+  background-size: calc(100% - 128px) 1px;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+.style-lettre .lettre-hero { padding-top: 64px; }
+@media (min-width: 1024px) { .style-lettre .lettre-hero { padding-top: 88px; } }
+
+.lettre-terms {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: end;
+  gap: 8px 32px;
+  padding-bottom: 20px;
+  margin-bottom: 64px;
+  border-bottom: 1px solid #E3E6EB;
+}
+.lettre-terms dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 18, 0.55);
+}
+.lettre-terms dd {
+  margin-top: 3px;
+  font-size: 15px;
+}
+.lettre-objet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(11, 11, 18, 0.6);
+}
+.lettre-objet::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--color-primary);
+}
+.lettre-sign {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+.lettre-sign-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+.lettre-sign p { display: flex; flex-direction: column; }
+.lettre-sign-name { font-family: var(--font-heading); font-weight: 600; font-size: 20px; }
+.lettre-sign-role { font-size: 14px; color: rgba(11, 11, 18, 0.62); }
+.lettre-ps {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 18px;
+  margin: 56px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid #E3E6EB;
+}
+.lettre-ps-mark {
+  grid-row: span 2;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+.lettre-ps blockquote { font-family: var(--font-heading); font-size: 21px; line-height: 1.3; }
+.lettre-ps figcaption { font-size: 14px; color: rgba(11, 11, 18, 0.62); }
+@media (max-width: 639px) {
+  .lettre-terms { grid-template-columns: 1fr; justify-content: start; margin-bottom: 44px; }
+  .lettre-terms div { display: flex; justify-content: space-between; gap: 12px; }
+  .lettre-terms dd { margin-top: 0; }
+}
+
+/* ── 5 · Calque ───────────────────────────────────────────────────────────
+   Un plan de géomètre : calque bleuté quadrillé (mm et cm), encre cobalt pour
+   les traits, cotes sous les actions, circuit d'une demande et cartouche.
+   Archivo pour les titres, Red Hat Mono pour les cotes seulement. Le bas de
+   page devient un tirage en bleu (cobalt). */
+.style-calque {
+  --font-heading: var(--font-calque), ui-sans-serif, system-ui, sans-serif;
+  --cq-ink: #102A8F;
+  --cq-ground: #ECF1F4;
+  --color-surface: rgba(255, 255, 255, 0.74);
+  --color-surface-2: rgba(16, 42, 143, 0.05);
+  --color-border: rgba(16, 42, 143, 0.24);
+  --color-border-strong: rgba(16, 42, 143, 0.42);
+  background-color: var(--cq-ground);
+  background-image:
+    linear-gradient(rgba(16, 42, 143, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 42, 143, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(16, 42, 143, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 42, 143, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+}
+html:has(.style-calque),
+body:has(.style-calque) {
+  background: #ECF1F4;
+}
+body:has(.style-calque) .site-bar {
+  background-color: rgba(236, 241, 244, 0.94);
+}
+body:has(.style-calque) footer {
+  background-color: #0A1B60;
+}
+.style-calque :is(.tone-paper, .tone-white) { background-color: transparent; }
+.style-calque :is(.rounded-2xl, .rounded-\[24px\]) { border-radius: 0; }
+body:has(.style-calque) :is(.style-calque, .site-nav, .site-bar) .rounded-lg { border-radius: 3px; }
+.style-calque h2 { letter-spacing: -0.02em; }
+.style-calque > :last-child {
+  background-color: var(--cq-ink);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  --color-text-muted: rgba(255, 255, 255, 0.8);
+}
+
+.calque-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  margin-top: 36px;
+}
+.calque-action {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.calque-cote {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 15px;
+  border-left: 1px solid var(--cq-ink);
+  border-right: 1px solid var(--cq-ink);
+  background: linear-gradient(var(--cq-ink), var(--cq-ink)) center / 100% 1px no-repeat;
+}
+.calque-cote span {
+  align-self: center;
+  padding: 0 7px;
+  background: var(--cq-ground);
+  font-family: var(--font-calque-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--cq-ink);
+}
+.calque-plan {
+  position: relative;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(16, 42, 143, 0.5);
+  padding: 34px 30px 0;
+}
+.calque-circuit {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.calque-circuit li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 24px;
+}
+.calque-circuit li:last-child { padding-bottom: 0; }
+.calque-circuit li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 12.5px;
+  top: 26px;
+  bottom: 0;
+  width: 1px;
+  background: var(--cq-ink);
+}
+.calque-node {
+  grid-row: span 2;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--cq-ink);
+  border-radius: 9999px;
+  background: var(--cq-ground);
+}
+.calque-circuit li:last-child .calque-node {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.calque-step { font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1.3; }
+.calque-note { font-size: 14px; color: rgba(11, 11, 18, 0.64); }
+.calque-cartouche {
+  margin: 0 -30px;
+  border-top: 1px solid rgba(16, 42, 143, 0.5);
+}
+.calque-cartouche dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.calque-cartouche dl > div {
+  padding: 10px 14px 11px;
+  border-bottom: 1px solid rgba(16, 42, 143, 0.28);
+}
+.calque-cartouche dl > div:nth-child(even) { border-right: 1px solid rgba(16, 42, 143, 0.28); }
+.calque-cartouche dl > div:nth-last-child(-n + 2) { border-bottom: 0; }
+.calque-cartouche-wide { grid-column: 1 / -1; border-right: 0 !important; }
+.calque-cartouche dt {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(16, 42, 143, 0.78);
+}
+.calque-cartouche dd { margin-top: 2px; font-size: 14px; }
+@media (max-width: 639px) {
+  .calque-plan { padding: 26px 18px 0; }
+  .calque-cartouche { margin: 0 -18px; }
+  .calque-cartouche dl { grid-template-columns: minmax(0, 1fr); }
+  .calque-cartouche dl > div { border-right: 0 !important; border-bottom: 1px solid rgba(16, 42, 143, 0.28) !important; }
+  .calque-cartouche dl > div:last-child { border-bottom: 0 !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calque-cote {
+    animation: calque-cote 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 700ms;
+  }
+  .calque-circuit li {
+    animation: calque-step 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(600ms + var(--n) * 220ms);
+  }
+}
+@keyframes calque-cote {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes calque-step {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.2; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* Les tons de globals.css redéfinissent la carte (fond, ombre) : chaque style
+   reprend la main sur ses sections. */
+.style-clair :is(.tone-paper, .tone-white) { --shadow-card: none; }
+.style-registre :is(.tone-paper, .tone-white) { --color-surface: var(--rg-sheet); }
+.style-semainier .tone-paper { --color-surface: #FFFFFF; }
+.style-semainier .tone-white { --color-surface: #F5F6F8; }
+.style-lettre :is(.tone-paper, .tone-white) { --color-surface: #FFFFFF; }
+.style-calque :is(.tone-paper, .tone-white) { --color-surface: rgba(255, 255, 255, 0.74); }

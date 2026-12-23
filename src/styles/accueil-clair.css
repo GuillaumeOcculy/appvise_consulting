@@ -1,0 +1,483 @@
+/* ── Aperçus clairs, série 2 (décembre 2026) ─────────────────────────────
+   L'accueil réécrit (src/components/accueil-clair) en cinq styles clairs,
+   modernes et nets. Charte stricte : fond Paper #F4F2EE, encadrés blancs,
+   texte Ink #0B0B12, textes secondaires Muted #6B6B73, sombre Near Black
+   #020207, corail #FF4D6D en accent seulement, dégradé signature à l'identique,
+   rayons 8 / 12 / 18 / 24 px, Inter partout. Rien d'autre. Chaque page pose
+   `accueil-clair ac-<style>` : la base ci-dessous passe tout en encre sur clair,
+   puis chaque style ne règle que des variables (fonds, encadrés, sombre).
+   Pages cachées : voir src/lib/style-previews.ts. */
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+.accueil-clair,
+body:has(.accueil-clair) :is(.site-nav, .site-bar, .mobile-menu) {
+  --color-fg: #0B0B12;
+  --color-text-primary: #0B0B12;
+  --color-text-muted: #6B6B73;
+  --color-text-faint: #6B6B73;
+  --color-surface: #FFFFFF;
+  --color-surface-2: rgba(11, 11, 18, 0.045);
+  --color-border: rgba(11, 11, 18, 0.1);
+  --color-border-strong: rgba(11, 11, 18, 0.2);
+  --color-border-button: rgba(11, 11, 18, 0.24);
+  color: #0B0B12;
+}
+.accueil-clair {
+  --ac-ground: #F4F2EE;  /* Paper */
+  --ac-alt: #FFFFFF;
+  --ac-card: #FFFFFF;
+  --ac-card-on-alt: #F4F2EE;
+  --ac-card-border: rgba(11, 11, 18, 0.08);
+  --ac-card-shadow: none;
+  --ac-line: rgba(11, 11, 18, 0.1);
+  --ac-radius: 18px;
+  --ac-panel-shadow: 0 1px 2px rgba(11, 11, 18, 0.04), 0 24px 60px -30px rgba(11, 11, 18, 0.22);
+}
+body:has(.accueil-clair)::before { display: none; }
+body:has(.accueil-clair) .site-nav:not(.site-bar) { background-color: transparent; }
+body:has(.accueil-clair) .site-bar { background-color: rgba(244, 242, 238, 0.94); }
+body:has(.accueil-clair) .mobile-menu { background: #F4F2EE; }
+body:has(.accueil-clair) footer { background-color: #020207; }
+html:has(.accueil-clair),
+body:has(.accueil-clair) { background: #F4F2EE; }
+.accueil-clair ::selection { background: rgba(255, 77, 109, 0.2); }
+
+/* Valeurs sombres : un bloc qui passe en encre sur fond sombre. */
+.ac-dark,
+.ac-semaine .ac-final,
+.ac-fil .ac-final,
+.ac-signature .ac-final,
+.ac-avant-apres .ac-guarantee {
+  --color-fg: #FFFFFF;
+  --color-text-primary: #F4F2EE;
+  --color-text-muted: rgba(255, 255, 255, 0.72);
+  --color-text-faint: rgba(255, 255, 255, 0.56);
+  --color-border-button: rgba(255, 255, 255, 0.3);
+  --ac-line: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* ── Blocs ────────────────────────────────────────────────────────────── */
+.ac-hero { background: var(--ac-hero, var(--ac-ground)); }
+.ac-band { background: var(--ac-ground); }
+.ac-band.ac-alt { background: var(--ac-alt); }
+.ac-final { background: var(--ac-final, var(--ac-ground)); }
+
+.ac-card {
+  background: var(--ac-card);
+  border: 1px solid var(--ac-card-border);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-card-shadow);
+}
+.ac-alt .ac-card { background: var(--ac-card-on-alt); }
+.accueil-clair .rounded-lg { border-radius: calc(var(--ac-radius) * 0.6); }
+
+/* Eyebrow de la charte : majuscules, 11 px, semibold, interlettrage 0,2em. */
+.ac-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+/* Étiquette : texte Ink précédé du point carré corail (rayon 0). */
+.ac-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+.ac-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--color-primary);
+}
+.ac-divided > li + li { border-top: 1px solid var(--ac-line); }
+
+.ac-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--color-fg);
+  transition: color 150ms ease;
+}
+.ac-text-link:hover { color: var(--color-primary); }
+.ac-quiz-link {
+  display: inline-block;
+  padding: 12px 0;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 11, 18, 0.25);
+  text-underline-offset: 5px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.ac-quiz-link:hover { color: var(--color-fg); text-decoration-color: currentColor; }
+.ac-dark .ac-quiz-link,
+.ac-final .ac-quiz-link { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+.ac-hero-quote blockquote { font-size: 18px; font-weight: 500; color: var(--color-fg); }
+.ac-hero-quote figcaption { font-size: 14px; color: var(--color-text-muted); margin-top: 4px; }
+
+.ac-steps {
+  position: relative;
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 1024px) {
+  .ac-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ac-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: calc(25% - 20px);
+    height: 1px;
+    background: var(--ac-line);
+  }
+}
+.ac-step { position: relative; }
+.ac-step-num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #020207;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 0 0 6px var(--ac-alt);
+}
+
+.ac-guarantee {
+  background: var(--ac-guarantee, var(--ac-alt));
+  border: 1px solid var(--ac-card-border);
+  border-radius: 24px;
+}
+.ac-logo { filter: brightness(0); opacity: 0.55; }
+
+/* ── Dessins du haut de page ──────────────────────────────────────────── */
+.ac-diagram-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-text-faint);
+}
+
+/* La semaine */
+.ac-week {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--ac-card-border);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-panel-shadow);
+  padding: 22px 20px 16px;
+}
+.ac-week .ac-diagram-note { margin-top: 10px; }
+.ac-week-grid {
+  display: grid;
+  grid-template-columns: 38px repeat(5, minmax(0, 1fr));
+}
+.ac-week-corner,
+.ac-week-day {
+  border-bottom: 1px solid rgba(11, 11, 18, 0.16);
+  padding: 0 0 10px 8px;
+}
+.ac-week-day {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6B6B73;
+}
+.ac-week-hour {
+  font-size: 12px;
+  color: #6B6B73;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--ac-line);
+  font-variant-numeric: tabular-nums;
+}
+.ac-week-cell {
+  height: 84px;
+  padding: 5px;
+  border-bottom: 1px solid var(--ac-line);
+  border-left: 1px solid rgba(11, 11, 18, 0.05);
+}
+.ac-week-task {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 11, 18, 0.14);
+  box-shadow: 0 1px 2px rgba(11, 11, 18, 0.06);
+  font-size: 12.5px;
+  line-height: 1.22;
+  font-weight: 500;
+  transition: background-color 450ms cubic-bezier(0.16, 1, 0.3, 1), border-color 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--n) * 55ms);
+}
+.ac-week-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0B0B12;
+  transition: opacity 350ms ease, transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(120ms + var(--n) * 55ms);
+}
+.ac-week-auto::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: #FF4D6D; /* point carré corail */
+}
+.ac-week--avant .ac-week-task { background: #F4F2EE; border-color: rgba(11, 11, 18, 0.06); box-shadow: none; }
+.ac-week--avant .ac-week-auto { opacity: 0; transform: translateY(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ac-week--animate .ac-week-task {
+    animation: ac-week-task 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(700ms + var(--n) * 140ms);
+  }
+  .ac-week--animate .ac-week-auto {
+    animation: ac-week-auto 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(820ms + var(--n) * 140ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-week-task, .ac-week-auto { transition: none; }
+}
+@keyframes ac-week-task { from { background: #F4F2EE; border-color: rgba(11, 11, 18, 0.06); box-shadow: none; } }
+@keyframes ac-week-auto { from { opacity: 0; transform: translateY(3px); } }
+@media (max-width: 639px) {
+  .ac-week { padding: 18px 12px 12px; }
+  .ac-week-grid { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); }
+  .ac-week-cell { height: 74px; padding: 4px; }
+  .ac-week-task { font-size: 12px; padding: 6px; }
+}
+
+/* Avant / après */
+.ac-ba-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(11, 11, 18, 0.06);
+}
+.ac-ba-switch button {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.ac-ba-switch button[aria-pressed="true"] {
+  background: #FFFFFF;
+  color: var(--color-fg);
+  box-shadow: 0 1px 2px rgba(11, 11, 18, 0.08), 0 2px 8px -2px rgba(11, 11, 18, 0.12);
+}
+.ac-ba-switch button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ac-ba .ac-week-cell { height: 92px; }
+@media (max-width: 639px) {
+  .ac-ba .ac-week-cell { height: 76px; }
+  .ac-ba-switch button { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Le tableau */
+.ac-ledger {
+  margin: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--ac-card-border);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-panel-shadow);
+}
+.ac-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.ac-ledger-table th,
+.ac-ledger-table td {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--ac-line);
+  vertical-align: middle;
+}
+.ac-ledger-table :is(th, td):last-child { width: 10rem; text-align: right; }
+.ac-ledger-table thead th {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6B6B73;
+  background: #F4F2EE;
+}
+.ac-ledger-table tfoot :is(th, td) {
+  border-top: 2px solid #0B0B12;
+  border-bottom: 0;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.ac-ledger-table tfoot td { color: #FF4D6D; }
+.ac-ledger .ac-diagram-note { margin: 0; padding: 0 22px 16px; }
+.ac-ledger-strike {
+  color: #6B6B73;
+  background-image: linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ac-ledger-stamp { display: inline-flex; }
+.ac-ledger--dark {
+  background: #020207;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  box-shadow: 0 30px 80px -30px rgba(2, 2, 7, 0.55);
+  --ac-line: rgba(255, 255, 255, 0.1);
+}
+.ac-ledger--dark .ac-ledger-table thead th { color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.05); }
+.ac-ledger--dark .ac-ledger-strike { color: rgba(255, 255, 255, 0.6); }
+.ac-ledger--dark .ac-tag { color: #FFFFFF; }
+.ac-ledger--dark tfoot :is(th, td) { border-top-color: rgba(255, 255, 255, 0.8); }
+.ac-ledger--dark .ac-diagram-note { color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 639px) {
+  .ac-ledger-table th, .ac-ledger-table td { padding: 13px 14px; font-size: 14px; }
+  .ac-ledger-table :is(th, td):last-child { width: 7.5rem; }
+  .ac-ledger .ac-diagram-note { padding: 0 14px 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ac-ledger-strike {
+    animation: ac-strike 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(700ms + var(--row) * 340ms);
+  }
+  .ac-ledger-stamp {
+    animation: ac-stamp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(950ms + var(--row) * 340ms);
+  }
+}
+@keyframes ac-strike { from { background-size: 0% 1.5px; color: currentColor; } }
+@keyframes ac-stamp { from { opacity: 0; transform: scale(0.85); } }
+
+/* Le fil d'activité */
+.ac-feed {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--ac-card-border);
+  border-radius: var(--ac-radius);
+  box-shadow: var(--ac-panel-shadow);
+  overflow: hidden;
+}
+.ac-feed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--ac-line);
+}
+.ac-feed-title { font-size: 14px; font-weight: 600; }
+.ac-feed-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+.ac-feed-live span {
+  width: 6px;
+  height: 6px;
+  background: var(--color-primary); /* point carré */
+}
+.ac-feed-list { list-style: none; margin: 0; padding: 0; }
+.ac-feed-item {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--ac-line);
+}
+.ac-feed-when { font-size: 12.5px; color: var(--color-text-faint); font-variant-numeric: tabular-nums; }
+.ac-feed-what { font-size: 15px; font-weight: 500; }
+.ac-feed-detail { display: block; font-size: 13px; font-weight: 400; color: var(--color-text-muted); margin-top: 2px; }
+.ac-feed-tag--ia::before { background: #0B0B12; }
+.ac-feed .ac-diagram-note { margin: 0; padding: 12px 20px 14px; }
+@media (max-width: 639px) {
+  .ac-feed-item { grid-template-columns: minmax(0, 1fr) auto; padding: 13px 14px; }
+  .ac-feed-when { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ac-feed-item { animation: ac-feed-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .ac-feed-live span { animation: ac-live 2.6s ease-in-out infinite; }
+}
+@keyframes ac-feed-in { from { opacity: 0; transform: translateY(-8px); background-color: #F4F2EE; } }
+@keyframes ac-live { 50% { opacity: 0.35; } }
+
+/* ── 1 · Semaine : Paper, blanc en alternance, appel final en Near Black. */
+.ac-semaine { --ac-final: #020207; }
+
+/* ── 2 · Tableau : Paper, blanc en alternance, le tableau du haut en Near
+   Black ; l'appel final reste sur Paper, séparé d'un filet. */
+.ac-tableau { --ac-radius: 12px; --ac-final: #F4F2EE; }
+.ac-tableau .ac-final { border-top: 1px solid var(--ac-line); }
+
+/* ── 6 · Recommandé : le haut du style 2 (Tableau), et la semaine avant / après
+   plus bas, dans « Ce qui peut tourner sans vous ». Mêmes réglages que le 2. */
+.ac-recommande { --ac-radius: 12px; --ac-final: #F4F2EE; }
+.ac-recommande .ac-final { border-top: 1px solid var(--ac-line); }
+
+/* ── 3 · Avant / après : Paper, blanc en alternance, la garantie en Near Black. */
+.ac-avant-apres { --ac-guarantee: #020207; }
+.ac-avant-apres .ac-guarantee { border-color: transparent; }
+
+/* ── 4 · Fil : Paper partout, sans alternance ; les blocs se séparent d'un
+   filet, les encadrés blancs portent une ombre douce, sans bordure. */
+.ac-fil {
+  --ac-alt: #F4F2EE;
+  --ac-card-on-alt: #FFFFFF;
+  --ac-card-border: transparent;
+  --ac-card-shadow: 0 1px 2px rgba(11, 11, 18, 0.05), 0 10px 28px -16px rgba(11, 11, 18, 0.18);
+  --ac-guarantee: #FFFFFF;
+  --ac-final: #020207;
+}
+.ac-fil .ac-band + .ac-band { border-top: 1px solid var(--ac-line); }
+.ac-fil .ac-step-num { box-shadow: 0 0 0 6px #F4F2EE; }
+.ac-fil .ac-feed, .ac-fil .ac-guarantee { border-color: transparent; box-shadow: var(--ac-card-shadow); }
+
+/* ── 5 · Signature : le tableau blanc posé sur un panneau au dégradé signature,
+   reproduit à l'identique ; l'appel final dans le même dégradé. */
+.ac-signature-panel,
+.ac-signature .ac-final {
+  background:
+    radial-gradient(640px 560px at 12% 118%, #9C1A50 0%, transparent 62%),
+    radial-gradient(560px 500px at 10% -6%, #102A8F 0%, transparent 62%),
+    #020207;
+}
+.ac-signature-panel {
+  border-radius: 24px;
+  padding: 28px;
+}
+.ac-signature-panel .ac-ledger { box-shadow: 0 30px 70px -30px rgba(2, 2, 7, 0.7); border-color: transparent; }
+@media (max-width: 639px) { .ac-signature-panel { padding: 14px; border-radius: 18px; } }
