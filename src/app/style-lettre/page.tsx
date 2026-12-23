@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Spectral } from 'next/font/google'
+import { spectral } from '@/fonts'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import LettreHero from '@/components/styles/LettreHero'
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const spectral = Spectral({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-lettre' })
 
 export default function StyleLettrePage() {
   return (

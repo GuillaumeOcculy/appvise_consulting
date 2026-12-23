@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Archivo } from 'next/font/google'
+import { archivoPochette as archivo } from '@/fonts'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import PochetteHero from '@/components/styles/PochetteHero'
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-pochette' })
 
 export default function StylePochettePage() {
   return (

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Libre_Franklin } from 'next/font/google'
+import { libreFranklin as franklin } from '@/fonts'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import RegistreHero from '@/components/styles/RegistreHero'
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const franklin = Libre_Franklin({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-registre' })
 
 export default function StyleRegistrePage() {
   return (

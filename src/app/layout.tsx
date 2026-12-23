@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Inter } from 'next/font/google'
+import { inter } from '@/fonts'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Navbar from '@/components/layout/Navbar'
@@ -11,12 +11,6 @@ import PixelPageView from '@/components/analytics/PixelPageView'
 import { FB_PIXEL_ID } from '@/lib/fbpixel'
 import { SITE_URL } from '@/lib/constants'
 import './globals.css'
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
