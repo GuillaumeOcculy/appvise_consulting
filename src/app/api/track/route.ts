@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { FB_PIXEL_ID } from '@/lib/fbpixel'
+import { logToPostHog } from '@/lib/posthog-logs'
 
 // Conversions API (CAPI) : on envoie l'event à Meta côté serveur, en direct.
 // Le pixel navigateur envoie le même event avec le même event_id en parallèle ;
@@ -25,6 +26,7 @@ export async function POST(req: NextRequest) {
   // Pas de token configuré : on ne casse rien côté client, le pixel navigateur
   // continue de fonctionner seul.
   if (!token) {
+    logToPostHog('warn', 'capi_skipped_no_token')
     return NextResponse.json({ ok: false, reason: 'no-token' })
   }
 
@@ -87,12 +89,15 @@ export async function POST(req: NextRequest) {
     if (!res.ok) {
       const detail = await res.json().catch(() => ({}))
       console.error('[CAPI] Meta a rejeté l’event', res.status, JSON.stringify(detail))
+      logToPostHog('error', 'capi_event_rejected_by_meta', { event_name: name, status: res.status })
       return NextResponse.json({ ok: false, status: res.status }, { status: 502 })
     }
 
+    logToPostHog('info', 'capi_event_forwarded', { event_name: name })
     return NextResponse.json({ ok: true })
   } catch (e) {
     console.error('[CAPI] Erreur réseau vers Meta', e)
+    logToPostHog('error', 'capi_network_error', { event_name: name })
     return NextResponse.json({ ok: false }, { status: 502 })
   }
 }

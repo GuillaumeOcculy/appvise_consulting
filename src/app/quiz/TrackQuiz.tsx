@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import posthog from 'posthog-js'
 import { trackEvent } from '@/lib/track'
 
 // Tally émet des messages postMessage depuis l'iframe du formulaire.
@@ -27,6 +28,7 @@ export default function TrackQuiz() {
 
       if (data && data.event === 'Tally.FormSubmitted') {
         trackEvent('trackCustom', 'QuizComplete')
+        posthog.capture('quiz_completed')
       }
     }
 
