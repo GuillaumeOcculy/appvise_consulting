@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { archivoCalque as archivo, redHatMono as mono } from '@/fonts'
+import { archivoCalque as archivo, redHatMono as mono } from '@/fonts/previews'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import CalqueHero from '@/components/styles/CalqueHero'

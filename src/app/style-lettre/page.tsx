@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { spectral } from '@/fonts'
+import { spectral } from '@/fonts/previews'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import LettreHero from '@/components/styles/LettreHero'

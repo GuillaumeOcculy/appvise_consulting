@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { libreFranklin as franklin } from '@/fonts'
+import { libreFranklin as franklin } from '@/fonts/previews'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import RegistreHero from '@/components/styles/RegistreHero'
