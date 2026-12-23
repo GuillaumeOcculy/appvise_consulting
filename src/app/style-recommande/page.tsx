@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <>
       <div className="accueil-clair ac-recommande">
-        <HeroTableau />
+        <HeroTableau tone="light" />
         <AccueilClairSections demo />
       </div>
       <StyleBar current="recommande" />
