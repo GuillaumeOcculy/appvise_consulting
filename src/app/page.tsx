@@ -1,5 +1,7 @@
-import HomeSections from '@/components/sections/HomeSections'
+import { HeroTableau } from '@/components/accueil-clair/Heroes'
+import AccueilClairSections from '@/components/accueil-clair/Sections'
 import { createMetadata } from '@/lib/metadata'
+import '@/styles/accueil-clair.css'
 
 export const metadata = {
   ...createMetadata({
@@ -10,6 +12,13 @@ export const metadata = {
   title: { absolute: 'Appvise Consulting — Intégrateur IA & automatisation pour indépendants et TPE' },
 }
 
+// L'accueil, dans le style 6 choisi le 23/12/2026 : le tableau en haut, la
+// semaine avant / après plus bas (src/components/accueil-clair).
 export default function HomePage() {
-  return <HomeSections />
+  return (
+    <div className="accueil-clair ac-recommande">
+      <HeroTableau tone="light" />
+      <AccueilClairSections demo />
+    </div>
+  )
 }

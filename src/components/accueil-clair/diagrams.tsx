@@ -107,3 +107,54 @@ export function LedgerDiagram({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     </figure>
   )
 }
+
+type CheckRow = { label: string; meta?: string; value: string }
+
+/** Le même tableau que LedgerDiagram, pour les pages métier : à gauche ce qui
+ *  est vérifié ou demandé, à droite la réponse qui s'affiche ligne après ligne
+ *  (même animation que l'accueil), puis le résultat en bas. */
+export function CheckLedger({
+  caption,
+  headers,
+  rows,
+  foot,
+  note,
+}: {
+  caption: string
+  headers: [string, string]
+  rows: CheckRow[]
+  foot: [string, string]
+  note: string
+}) {
+  return (
+    <figure className="ac-ledger ac-ledger--light ac-ledger--check">
+      <table className="ac-ledger-table">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{headers[0]}</th>
+            <th scope="col">{headers[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={row.label} style={{ '--row': i } as React.CSSProperties}>
+              <td>
+                <span className="ac-check-label">{row.label}</span>
+                {row.meta && <span className="ac-check-meta">{row.meta}</span>}
+              </td>
+              <td><span className="ac-ledger-stamp ac-tag">{row.value}</span></td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">{foot[0]}</th>
+            <td>{foot[1]}</td>
+          </tr>
+        </tfoot>
+      </table>
+      <figcaption className="ac-diagram-note">{note}</figcaption>
+    </figure>
+  )
+}

@@ -33,7 +33,7 @@ export default function AutomationExamples() {
     <section id="exemples" aria-labelledby="examples-heading" className="tone-white text-fg py-16 lg:py-24 scroll-mt-24">
       <div className="max-w-5xl mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <p className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
             Ce que j&apos;automatise
           </p>
           <h2 id="examples-heading" className="font-heading font-semibold text-2xl md:text-4xl mt-3 tracking-[-0.02em]">
@@ -50,7 +50,7 @@ export default function AutomationExamples() {
               <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 mb-4">
                 <col.icon size={20} className="text-primary" />
               </span>
-              <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
+              <p className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
                 {col.label}
               </p>
               <h3 className="font-heading font-semibold text-xl mt-3">{col.title}</h3>

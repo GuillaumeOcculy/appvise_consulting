@@ -4,10 +4,9 @@
 // de recherche. /styles en est l'index (une vignette et un bouton par style) ;
 // une barre (StyleBar) permet ensuite de passer d'un style à l'autre.
 //
-//   A · Papier         tout clair ; l'appel final et le pied de page restent sombres
-//   B · Jour et nuit   le style en ligne : haut sombre, corps clair
-//   C · Nuit éclairée  fond sombre conservé, les cartes passent en clair
-//   Ancien style       le site tout sombre d'avant (référence pour un retour arrière)
+// Le style 6 a été choisi le 23/12/2026 : c'est désormais l'accueil et tout le site.
+// Les anciens aperçus sombres (A, B, C, ancien style) ont été retirés ce jour-là ;
+// ils restent dans l'historique git (tag style-sombre-avant-jour-et-nuit).
 //
 // Décembre 2026, cinq propositions claires (groupe « clair »), chacune avec son
 // propre haut de page (src/components/styles) et sa feuille (src/styles/styles-clairs.css) :
@@ -18,7 +17,6 @@
 //   4 · Lettre      une lettre à en-tête posée sur le bureau
 //   5 · Calque      un plan de géomètre : calque quadrillé, cotes, cartouche
 //
-// Les styles A, B, C et l'ancien sont dans globals.css (« Tones » et « Aperçus de style »).
 // Les vignettes (public/images/styles) sont des captures de l'accueil : à refaire
 // si l'accueil change.
 export const STYLES_INDEX_PATH = '/styles'
@@ -137,46 +135,6 @@ export const stylePreviews = [
     cta: 'Voir le style 5',
     image: '/images/styles/style-calque.webp',
   },
-  {
-    group: 'avant',
-    id: 'papier',
-    short: 'A',
-    rest: ' · Papier',
-    href: '/style-papier',
-    description: 'Tout clair, du haut en bas de la page.',
-    cta: 'Voir le style A',
-    image: '/images/styles/style-papier.webp',
-  },
-  {
-    group: 'avant',
-    id: 'jour-et-nuit',
-    short: 'B',
-    rest: ' · Jour et nuit',
-    href: '/style-jour-et-nuit',
-    description: 'Haut de page sombre, contenu sur fond clair.',
-    cta: 'Voir le style B',
-    image: '/images/styles/style-jour-et-nuit.webp',
-  },
-  {
-    group: 'avant',
-    id: 'nuit-eclairee',
-    short: 'C',
-    rest: ' · Nuit éclairée',
-    href: '/style-nuit-eclairee',
-    description: 'Fond sombre, encadrés clairs.',
-    cta: 'Voir le style C',
-    image: '/images/styles/style-nuit-eclairee.webp',
-  },
-  {
-    group: 'avant',
-    id: 'sombre',
-    short: 'Ancien',
-    rest: ' style',
-    href: '/style-sombre',
-    description: 'Tout sombre. Le site d\'avant, pour comparer.',
-    cta: 'Voir l\'ancien style',
-    image: '/images/styles/style-sombre.webp',
-  },
 ] as const
 
 export type StylePreviewId = (typeof stylePreviews)[number]['id']
@@ -188,5 +146,5 @@ export function isHomePage(pathname: string): boolean {
 
 // Le style A et les cinq styles clairs ont une barre de navigation claire : le logo y passe en encre.
 export function hasLightNav(pathname: string): boolean {
-  return pathname === '/style-papier' || stylePreviews.some((style) => (style.group === 'clair' || style.group === 'clair2') && style.href === pathname)
+  return stylePreviews.some((style) => (style.group === 'clair' || style.group === 'clair2') && style.href === pathname)
 }

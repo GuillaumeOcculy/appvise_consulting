@@ -6,7 +6,7 @@ import CheckItem from '@/components/ui/CheckItem'
 export default function GuaranteeBlock({ href = '/rendez-vous' }: { href?: string }) {
   return (
     <section aria-labelledby="guarantee-heading" className="text-fg py-16 lg:py-24">
-      <div className="text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[var(--shadow-panel)]">
+      <div className="reveal text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[var(--shadow-panel)]">
         <div className="bg-primary/15 p-4 rounded-full inline-flex mx-auto mb-6">
           <ShieldCheck size={56} className="text-primary" />
         </div>

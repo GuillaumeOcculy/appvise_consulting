@@ -15,6 +15,9 @@ import CheckItem from '@/components/ui/CheckItem'
 import { createMetadata } from '@/lib/metadata'
 import { SITE_URL } from '@/lib/constants'
 import { heroEnter } from '@/lib/motion'
+import MethodSteps from '@/components/accueil-clair/MethodSteps'
+import { CheckLedger } from '@/components/accueil-clair/diagrams'
+import '@/styles/accueil-clair.css'
 
 // ── À compléter avant mise en ligne ────────────────────────────────
 // Tarif aligné sur la page /avocats pour la cohérence entre les deux
@@ -49,7 +52,7 @@ export const metadata = {
 
 function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`text-primary text-[13px] font-semibold uppercase tracking-[0.2em] ${className}`}>
+    <p className={`text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   )
@@ -276,6 +279,20 @@ export default function GeometresPage() {
           </p>
         </div>
 
+        <div className={`${heroEnter.closing} ac-scope max-w-3xl mx-auto px-4 mt-14`}>
+          <CheckLedger
+            caption="Exemple de demande reçue par le formulaire du site"
+            headers={['Le visiteur précise', 'Sa réponse']}
+            rows={[
+              { label: 'Prestation', value: 'Bornage' },
+              { label: 'Parcelle', value: 'Section AB, n° 112' },
+              { label: 'Contexte', value: 'Vente du terrain' },
+            ]}
+            foot={['Vous recevez', 'Une demande qualifiée']}
+            note="Exemple de demande reçue par le formulaire du site, avant tout appel."
+          />
+        </div>
+
         <div className="max-w-4xl mx-auto px-4 mt-14">
           <ul className={`${heroEnter.note} flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-text-muted`}>
             {[
@@ -314,7 +331,7 @@ export default function GeometresPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          <div className="reveal-group grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
             {painPoints.map((point) => (
               <div
                 key={point.title}
@@ -354,7 +371,7 @@ export default function GeometresPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mt-12 max-w-4xl mx-auto">
+          <div className="reveal-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mt-12 max-w-4xl mx-auto">
             {solutionBlocks.map((block) => (
               <div
                 key={block.title}
@@ -397,7 +414,7 @@ export default function GeometresPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+          <div className="reveal-group grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
             {complianceCards.map((card) => (
               <div
                 key={card.title}
@@ -487,7 +504,7 @@ export default function GeometresPage() {
           </div>
 
           {/* Témoignage mis en exergue */}
-          <figure className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <figure className="reveal bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <div
               className="flex items-center gap-1 justify-center md:justify-start"
               role="img"
@@ -535,46 +552,17 @@ export default function GeometresPage() {
         aria-labelledby="method-heading"
         className="tone-white text-fg py-16 lg:py-24"
       >
-        <div className="max-w-2xl mx-auto px-4">
+        <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
             <Eyebrow>La méthode</Eyebrow>
             <h2
               id="method-heading"
-              className="font-heading font-semibold text-2xl md:text-4xl mt-4 mb-12"
+              className="font-heading font-semibold text-2xl md:text-4xl mt-4"
             >
               Quatre étapes, un seul interlocuteur.
             </h2>
           </div>
-          <ol role="list" className="relative">
-            {methodSteps.map((step, i) => (
-              <li
-                key={step.title}
-                role="listitem"
-                aria-label={`Étape ${i + 1} sur 4`}
-                className="relative flex gap-6 pb-10 last:pb-0"
-              >
-                {i < methodSteps.length - 1 && (
-                  <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-gradient-to-b from-primary to-secondary" />
-                )}
-                <div className="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-heading font-semibold text-sm shrink-0">
-                  {i + 1}
-                </div>
-                <div className="pt-1.5">
-                  <h3 className="font-heading font-semibold text-lg">
-                    {step.title}
-                    {step.aside && (
-                      <span className="text-text-muted font-normal text-sm ml-2">
-                        · {step.aside}
-                      </span>
-                    )}
-                  </h3>
-                  <p className="text-text-muted mt-1 leading-relaxed">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <MethodSteps steps={methodSteps} ground="white" />
         </div>
       </section>
 
@@ -598,7 +586,7 @@ export default function GeometresPage() {
             </p>
           </div>
 
-          <div className="bg-surface border border-border rounded-[24px] p-8 lg:p-10 mt-10 shadow-[var(--shadow-panel)]">
+          <div className="reveal bg-surface border border-border rounded-[24px] p-8 lg:p-10 mt-10 shadow-[var(--shadow-panel)]">
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
               <h3 className="font-heading font-semibold text-xl">Pack Cabinet</h3>
               <p className="font-heading font-semibold text-2xl text-primary">
@@ -689,7 +677,7 @@ export default function GeometresPage() {
         aria-labelledby="guarantee-heading"
         className="text-fg py-16 lg:py-24"
       >
-        <div className="text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[var(--shadow-panel)]">
+        <div className="reveal text-center max-w-2xl mx-auto px-4 bg-surface border border-border rounded-[24px] py-12 lg:py-16 lg:px-12 shadow-[var(--shadow-panel)]">
           <div className="bg-primary/15 p-4 rounded-full inline-flex mx-auto mb-6">
             <ShieldCheck size={56} className="text-primary" />
           </div>

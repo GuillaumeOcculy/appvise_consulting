@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import { bookingHref, isLandingPage } from '@/lib/booking'
-import { hasLightNav, isHomePage } from '@/lib/style-previews'
+import { isHomePage } from '@/lib/style-previews'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -19,7 +19,7 @@ export default function Navbar() {
   // pleine : elle reste lisible au-dessus des feuilles claires.
   const solid = scrolled || !isHomePage(pathname)
   // Logo blanc sur la barre sombre ; en encre sur la barre claire du style A.
-  const wordmark = hasLightNav(pathname) ? '/images/wordmark-appvise-encre.png' : '/images/wordmark-appvise.png'
+  const wordmark = '/images/wordmark-appvise-encre.png'
   const menuRef = useRef<HTMLDivElement>(null)
   const openButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -159,7 +159,7 @@ export default function Navbar() {
       <div
         ref={menuRef}
         id="mobile-menu"
-        className="mobile-menu fixed inset-0 bg-signature z-50 flex flex-col"
+        className="mobile-menu fixed inset-0 bg-paper z-50 flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navigation"
@@ -172,7 +172,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-4 h-16">
           <Link href="/" aria-label="Appvise Consulting — accueil" className="inline-flex items-center" onClick={() => setMenuOpen(false)}>
             <Image
-              src="/images/wordmark-appvise.png"
+              src={wordmark}
               alt="Appvise Consulting"
               width={1944}
               height={200}

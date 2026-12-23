@@ -26,7 +26,7 @@ export default function ConfidentialitePage() {
       <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
         <div className="max-w-prose mx-auto px-4">
         <div className="prose prose-lg prose-a:text-primary prose-headings:font-semibold">
-          <p><em>Dernière mise à jour : mars 2026</em></p>
+          <p><em>Dernière mise à jour : décembre 2026</em></p>
 
           <h2>Responsable du traitement</h2>
           <p>
@@ -44,9 +44,14 @@ export default function ConfidentialitePage() {
             <li><strong>Via le formulaire de contact / quiz (Tally) :</strong> nom, prénom, adresse email,
               nom de l&apos;entreprise, description du besoin</li>
             <li><strong>Via la prise de rendez-vous (Zcal) :</strong> nom, prénom, adresse email</li>
-            <li><strong>Via les outils d&apos;analyse (Vercel Analytics) :</strong> données de navigation
-              anonymisées (pages visitées, durée de visite, type d&apos;appareil). Aucun cookie
-              de suivi n&apos;est utilisé.</li>
+            <li><strong>Via Vercel Analytics :</strong> données de navigation anonymisées (pages
+              visitées, durée de visite, type d&apos;appareil), sans cookie.</li>
+            <li><strong>Via PostHog :</strong> pages visitées, clics, provenance de la visite, type
+              d&apos;appareil et navigateur, et l&apos;enregistrement anonyme du parcours sur le site
+              (défilement, clics). Les champs de saisie sont masqués : ce que vous tapez n&apos;est
+              jamais enregistré.</li>
+            <li><strong>Via le pixel Meta :</strong> mesure des visites venues des publicités Facebook
+              et Instagram (pages vues, ouverture du quiz, prise de rendez-vous).</li>
           </ul>
 
           <h2>Finalités du traitement</h2>
@@ -76,7 +81,9 @@ export default function ConfidentialitePage() {
           <ul>
             <li><strong>Tally</strong> — gestion des formulaires (hébergé en Europe)</li>
             <li><strong>Zcal</strong> — gestion des rendez-vous</li>
-            <li><strong>Vercel</strong> — hébergement du site</li>
+            <li><strong>Vercel</strong> — hébergement du site et mesure d&apos;audience sans cookie</li>
+            <li><strong>PostHog</strong> — mesure d&apos;audience et analyse des parcours (données hébergées dans l&apos;Union européenne)</li>
+            <li><strong>Meta Platforms</strong> — mesure des campagnes publicitaires</li>
             <li><strong>Airtable</strong> — CRM et suivi des prospects</li>
           </ul>
           <p>
@@ -106,10 +113,18 @@ export default function ConfidentialitePage() {
           </p>
 
           <h2>Cookies</h2>
+          <p>Ce site dépose les cookies suivants :</p>
+          <ul>
+            <li><strong>PostHog</strong> (cookie <code>ph_…_posthog</code>, conservé jusqu&apos;à un an) :
+              reconnaître une visite d&apos;une page à l&apos;autre pour mesurer l&apos;audience et
+              comprendre comment le site est utilisé.</li>
+            <li><strong>Meta</strong> (cookie <code>_fbp</code>, conservé 90 jours) : mesurer les
+              visites venues des publicités.</li>
+          </ul>
           <p>
-            Ce site utilise <strong>Vercel Analytics</strong>, un outil d&apos;analyse respectueux
-            de la vie privée qui ne dépose <strong>aucun cookie</strong> et ne collecte aucune
-            donnée personnelle identifiable. Aucun bandeau de cookies n&apos;est donc nécessaire.
+            <strong>Vercel Analytics</strong> ne dépose aucun cookie. Vous pouvez supprimer ou
+            bloquer ces cookies à tout moment depuis les réglages de votre navigateur, ou nous
+            écrire pour vous opposer à leur usage.
           </p>
 
           <h2>Modifications</h2>

@@ -28,7 +28,7 @@ export function MissionCards() {
           key={m.label}
           className="flex flex-col bg-surface border border-border rounded-2xl p-7 lg:p-8"
         >
-          <span className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <span className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
             {m.label}
           </span>
           <h3 className="font-heading font-semibold text-xl mt-3">{m.title}</h3>

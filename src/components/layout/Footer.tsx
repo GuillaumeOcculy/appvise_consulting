@@ -23,7 +23,7 @@ const metiers = [
 
 export default function Footer() {
   return (
-    <footer className="text-fg py-16 lg:py-24 border-t border-border">
+    <footer className="tone-dark bg-dark text-fg py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left">
           <div>

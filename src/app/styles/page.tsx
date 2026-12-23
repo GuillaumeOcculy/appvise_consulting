@@ -38,7 +38,7 @@ export default function StylesIndexPage() {
       </header>
 
       <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
-        {(['clair2', 'clair', 'avant'] as const).map((group) => (
+        {(['clair2', 'clair'] as const).map((group) => (
           <section key={group} aria-label={groupTitles[group]} className={group === 'clair2' ? undefined : 'mt-20'}>
             {group !== 'clair2' && (
               <h2 className="max-w-5xl mx-auto px-4 font-heading font-semibold text-xl mb-6">{groupTitles[group]}</h2>

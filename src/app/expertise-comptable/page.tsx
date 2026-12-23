@@ -25,7 +25,7 @@ export const metadata = {
 
 function Eyebrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`text-primary text-[13px] font-semibold uppercase tracking-[0.2em] ${className}`}>
+    <p className={`text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em] ${className}`}>
       {children}
     </p>
   )
@@ -327,7 +327,7 @@ export default function ExpertiseComptablePage() {
                 <span className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 mb-4">
                   <col.icon size={20} className="text-primary" />
                 </span>
-                <p className="text-primary text-[11px] font-semibold uppercase tracking-[0.2em]">
+                <p className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
                   {col.label}
                 </p>
                 <h3 className="font-heading font-semibold text-xl mt-3">{col.title}</h3>
@@ -411,7 +411,7 @@ export default function ExpertiseComptablePage() {
             </h2>
           </div>
 
-          <div className="tone-dark bg-signature border border-border-strong rounded-[24px] p-8 lg:p-12 mt-12 relative">
+          <div className="bg-surface border border-border shadow-[var(--shadow-panel)] rounded-[24px] p-8 lg:p-12 mt-12 relative">
             <p className="font-heading font-semibold text-xl md:text-2xl leading-snug text-fg">
               Pour SideCare, scale-up de la complémentaire santé, j&apos;ai
               construit la vérification automatique des documents&nbsp;: cartes
