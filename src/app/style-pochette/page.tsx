@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { archivoPochette as archivo } from '@/fonts'
+import { archivoPochette as archivo } from '@/fonts/previews'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import PochetteHero from '@/components/styles/PochetteHero'

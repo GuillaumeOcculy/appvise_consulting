@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { barlow, barlowCondensed } from '@/fonts'
+import { barlow, barlowCondensed } from '@/fonts/previews'
 import HomeSections from '@/components/sections/HomeSections'
 import StyleBar from '@/components/layout/StyleBar'
 import SemainierHero from '@/components/styles/SemainierHero'
