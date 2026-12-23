@@ -78,7 +78,7 @@ export const proofs = {
       body: 'Un site professionnel, un questionnaire qui qualifie chaque demande en amont, des rendez-vous qui se calent seuls. Fini les appels avec des prospects hors cible.',
       value: 'Tous les jours',
       caption: 'il s\'en sert pour son activité',
-      href: '/geometres',
+      href: '/site-sur-mesure#cas-client',
       link: 'Lire le cas en détail',
     },
     {

@@ -29,3 +29,7 @@ export const TIKTOK_URL = process.env.NEXT_PUBLIC_TIKTOK_URL ?? 'https://www.tik
 // Cas clients non publiables : pages conservées (fichiers .mdx non supprimés) mais
 // redirigées en 301 vers l'accueil et exclues du listing /cas-clients + du sitemap.
 export const REDIRECTED_CASE_SLUGS = ['addotour-229', 'mhd-assur', 'sidecare'] as const
+
+// Pages métier regroupées dans /site-sur-mesure (demande de Guillaume, 23/12/2026) : fichiers
+// conservés, mais leurs adresses y mènent en 301. Hors du sitemap et du pied de page.
+export const MERGED_PAGES = ['/geometres', '/expertise-comptable'] as const

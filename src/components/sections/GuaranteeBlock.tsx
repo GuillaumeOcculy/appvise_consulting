@@ -23,7 +23,7 @@ export default function GuaranteeBlock({ href = '/rendez-vous' }: { href?: strin
           <CheckItem>Toute nouvelle demande est chiffrée à part, avant d&apos;être faite</CheckItem>
         </div>
         <p className="text-fg/80 mt-8 text-lg leading-relaxed border-t border-border pt-8">
-          Et ce qui me convient, à moi, ce n&apos;est pas que vous payiez. C&apos;est que <span className="text-primary">six mois plus tard,</span> l&apos;outil fasse encore partie de votre quotidien.
+          Et ce qui me convient, à moi, ce n&apos;est pas que vous payiez. C&apos;est que <span className="text-primary">six mois plus tard,</span>{' '}l&apos;outil fasse encore partie de votre quotidien.
         </p>
         <div className="mt-8">
           <Button variant="primary" href={href}>

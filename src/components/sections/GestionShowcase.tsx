@@ -2,23 +2,26 @@
 
 import { useId } from 'react'
 import { BrowserFrame, PhoneFrame } from '@/components/ui/DeviceFrames'
+import TabPills from '@/components/ui/TabPills'
 import { useTabs } from '@/lib/useTabs'
 
-// Section « Derrière le site » de /site-sur-mesure : la gestion, montrée en grand sur
-// ordinateur (c'est là qu'on fait l'administratif), avec le même écran sur téléphone.
-// Un onglet par activité, pour que chacun reconnaisse la sienne.
+// Section « Derrière le site » de /site-sur-mesure et des pages métier : la gestion, montrée en
+// grand sur ordinateur (c'est là qu'on fait l'administratif), avec le même écran sur téléphone.
+// Un onglet par activité, pour que chacun reconnaisse la sienne. Sans propriété, le bloc montre
+// les cinq activités de /site-sur-mesure ; une page métier passe ses propres écrans.
 //
-// D'où viennent les captures (20 et 21 décembre 2026) :
-// - « Pâtisserie » : la gestion conçue pour Harold (pains au beurre en précommande).
+// D'où viennent les captures de /site-sur-mesure (21 et 23 décembre 2026) :
+// - « Pâtisserie » : la gestion conçue pour un pâtissier (pains au beurre en précommande).
 //   Guillaume a demandé de la montrer, sans donner l'adresse du site. Écran choisi
 //   sans chiffre d'affaires.
-// - les quatre autres : des écrans conçus pendant la prospection. Le nom et le logo de
-//   l'entreprise ont été remplacés par « Votre maison », « Votre club », « Votre pension »,
-//   « Votre atelier » avant la capture, y compris sur les photos de produits : ce ne sont pas des clients, ne pas remettre leur nom.
+// - les quatre autres : des écrans conçus pendant la prospection. Ce ne sont pas des clients.
+//   Jamais la proposition retenue : une autre, avec une autre couleur, un autre grand titre,
+//   d'autres photos, d'autres noms, d'autres dates et d'autres prix. La règle et la liste sont
+//   dans docs/captures-maquettes.md : la compléter à chaque nouvelle capture.
 // Toutes les données affichées sont inventées, et la note sous le bloc le dit.
 // Ne jamais écrire qu'un de ces écrans est « en service » tant que ce n'est pas vrai.
 
-type Screen = {
+export type GestionScreen = {
   id: string
   tab: string
   address: string
@@ -29,7 +32,7 @@ type Screen = {
   phoneHeight?: number
 }
 
-const screens: Screen[] = [
+const defaultScreens: GestionScreen[] = [
   {
     id: 'precommande',
     tab: 'Pâtisserie',
@@ -40,87 +43,61 @@ const screens: Screen[] = [
     phoneHeight: 945,
   },
   {
-    id: 'charcuterie',
-    tab: 'Charcuterie',
-    address: 'Gestion · Une seule saisie',
-    title: 'Vous écrivez une fois, les trois papiers se remplissent.',
-    what: 'La commande habituelle du client est déjà remplie, il reste à changer une quantité. Le bon de commande, le bon de livraison et la facture suivent.',
-    alt: 'Écran « Une seule saisie » : la commande d’un client à gauche, et à droite le bon de commande, le bon de livraison et la facture déjà remplis',
+    id: 'labo',
+    tab: 'Traiteur',
+    address: 'Gestion · Aujourd’hui',
+    title: 'Touchez un plat, vous voyez qui l’attend.',
+    what: 'Les quantités du jour s’additionnent à chaque commande. Et chaque plat dit pour qui il est, et pour quelle heure.',
+    alt: 'Écran « À préparer » d’un traiteur : les entrées, les plats et les accompagnements du jour avec leurs quantités, et à droite les cinq commandes qui attendent le rôti de veau',
   },
   {
-    id: 'plongee',
+    id: 'sorties',
     tab: 'Club de plongée',
-    address: 'Gestion · Accueil',
-    title: 'La journée du club sur un seul écran.',
-    what: 'Les départs, qui est déjà là pour le bateau de 8 h, les papiers à vérifier, et les quelques décisions qui attendent quelqu’un.',
-    alt: 'Écran d’accueil d’un club de plongée : la liste « À faire aujourd’hui », les trois départs du jour et les plongeurs du bateau de 8 h',
+    address: 'Gestion · La semaine',
+    title: 'La semaine en mer, sortie par sortie.',
+    what: 'Les places prises, la houle, et la sortie qu’il faut maintenir ou annuler. Et pour le prochain départ, qui est déjà là.',
+    alt: 'Écran « La semaine » d’un club de plongée : les sorties des sept jours avec le nombre de plongeurs et la houle, la liste « À faire aujourd’hui » et les plongeurs présents à 9 h',
   },
   {
-    id: 'pension',
+    id: 'dossiers',
     tab: 'Pension pour chats',
-    address: 'Gestion · Aujourd’hui',
-    title: 'Les soins, les arrivées, les départs.',
-    what: 'Ce qu’il y a à faire aujourd’hui, chat par chat, les dossiers à compléter, et les places libres sur les quatorze jours à venir.',
-    alt: 'Écran du jour d’une pension pour chats : les soins à donner, les arrivées et les départs avec le solde à encaisser, les places libres',
+    address: 'Gestion · Dossiers',
+    title: 'Un dossier par chat, jusqu’au retour à la maison.',
+    what: 'Le papier qui manque se voit tout de suite, avec les jours qu’il reste pour l’envoyer. Puis l’arrivée, le séjour et le départ.',
+    alt: 'Écran « Un dossier par chat » d’une pension : cinq colonnes, des dossiers où il manque un papier jusqu’aux chats qui rentrent chez eux aujourd’hui',
   },
   {
-    id: 'atelier',
+    id: 'places',
     tab: 'Atelier',
-    address: 'Gestion · Aujourd’hui',
-    title: 'Ce qui s’est fait tout seul, et ce qui vous attend.',
-    what: 'Les bulletins d’inscription lus, les appels notés, les réponses déjà écrites. Il reste quelques points qui demandent votre accord.',
-    alt: 'Écran du jour d’un atelier : la liste de ce qui s’est fait tout seul depuis la veille, les points à traiter et le prochain stage',
+    address: 'Gestion · Places',
+    title: 'Les places qui restent, sans recompter.',
+    what: 'Chaque carré est une place : payée, à suivre ou libre. Quand quelqu’un annule, vous proposez sa place à la personne suivante, d’un seul geste.',
+    alt: 'Écran « Places » d’un atelier : les cours du jour avec un carré par place, les choses à faire, puis les stages et leurs places libres',
   },
 ]
 
-export default function GestionShowcase() {
+export default function GestionShowcase({
+  screens = defaultScreens,
+  folder,
+  label = 'Choisir une activité pour voir sa gestion',
+  note = 'Écrans de gestion conçus pour cinq activités. Les noms et les chiffres affichés sont des exemples.',
+}: {
+  screens?: GestionScreen[]
+  // Dossier des captures, sous `public/images/sites/`.
+  folder?: string
+  label?: string
+  // `null` quand la page le dit déjà ailleurs (pages métier : sous les sites, en haut).
+  note?: string | null
+}) {
   // Les exemples défilent seuls toutes les 6 s tant qu'on ne choisit pas (useTabs).
-  const { active, setActive, tabRefs, onKeyDown, rootProps, playing, cycling, autoplay } = useTabs(screens.length, 6000)
+  const { rootProps, ...tabs } = useTabs(screens.length, 6000)
   const baseId = useId()
-  const screen = screens[active]
+  const screen = screens[tabs.active]
+  const images = `/images/sites/${folder ? `${folder}/` : ''}gestion-${screen.id}`
 
   return (
     <div className="w-full" {...rootProps}>
-      <div
-        role="tablist"
-        aria-label="Choisir une activité pour voir sa gestion"
-        className="flex flex-wrap justify-center lg:justify-start gap-2"
-      >
-        {screens.map((s, i) => {
-          const selected = i === active
-          return (
-            <button
-              key={s.id}
-              ref={(el) => {
-                tabRefs.current[i] = el
-              }}
-              type="button"
-              role="tab"
-              id={`${baseId}-tab-${s.id}`}
-              aria-selected={selected}
-              aria-controls={`${baseId}-panel`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              onKeyDown={onKeyDown}
-              className={`relative overflow-hidden min-h-11 px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 ${
-                selected
-                  ? 'bg-dark text-white'
-                  : 'border border-border-strong text-fg/80 hover:text-fg hover:border-fg/50'
-              }`}
-            >
-              {s.tab}
-              {selected && cycling && (
-                <span
-                  key={active}
-                  aria-hidden
-                  className="tab-progress"
-                  style={{ animationDuration: `${autoplay}ms`, animationPlayState: playing ? 'running' : 'paused' }}
-                />
-              )}
-            </button>
-          )
-        })}
-      </div>
+      <TabPills items={screens} tabs={tabs} baseId={baseId} label={label} />
 
       <div
         role="tabpanel"
@@ -132,7 +109,7 @@ export default function GestionShowcase() {
             d'ordinateur est agrandie et coupée à droite pour rester lisible. */}
         <div key={screen.id} className="relative pb-10 pr-3 sm:pb-12 sm:pr-8">
           <BrowserFrame
-            src={`/images/sites/gestion-${screen.id}-ordinateur.webp`}
+            src={`${images}-ordinateur.webp`}
             alt={screen.alt}
             address={screen.address}
             width={2240}
@@ -142,7 +119,7 @@ export default function GestionShowcase() {
             imageClassName="w-[165%] max-w-none sm:w-full"
           />
           <PhoneFrame
-            src={`/images/sites/gestion-${screen.id}-telephone.webp`}
+            src={`${images}-telephone.webp`}
             alt="Le même écran sur téléphone"
             height={screen.phoneHeight}
             sizes="(min-width: 640px) 208px, 120px"
@@ -150,15 +127,19 @@ export default function GestionShowcase() {
           />
         </div>
 
-        <div className="mt-5 max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
-          <p className="font-heading font-semibold text-lg text-fg">{screen.title}</p>
-          <p className="text-text-muted text-[15px] leading-relaxed mt-1.5">{screen.what}</p>
+        {/* Toutes les légendes occupent la même case et une seule se voit : la hauteur est celle de la
+            plus longue, et la suite de la page ne bouge pas quand les exemples défilent. */}
+        <div className="mt-5 grid max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
+          {screens.map((s) => (
+            <div key={s.id} className={`[grid-area:1/1] ${s.id === screen.id ? '' : 'invisible'}`}>
+              <p className="font-heading font-semibold text-lg text-fg">{s.title}</p>
+              <p className="text-text-muted text-[15px] leading-relaxed mt-1.5">{s.what}</p>
+            </div>
+          ))}
         </div>
       </div>
 
-      <p className="text-text-muted text-xs mt-6 text-center lg:text-left">
-        Écrans de gestion conçus pour cinq activités. Les noms et les chiffres affichés sont des exemples.
-      </p>
+      {note && <p className="text-text-muted text-xs mt-6 text-center lg:text-left">{note}</p>}
     </div>
   )
 }
