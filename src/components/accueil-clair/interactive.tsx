@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import posthog from 'posthog-js'
 import { WeekDiagram } from './diagrams'
 
 // Parties interactives des aperçus clairs (série 2) : la bascule avant/après
@@ -54,6 +55,7 @@ export function BeforeAfter() {
   const choose = (next: 'avant' | 'apres') => {
     setTouched(true)
     setState(next)
+    posthog.capture('before_after_toggled', { selected: next })
   }
 
   return (
