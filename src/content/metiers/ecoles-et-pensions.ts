@@ -26,8 +26,8 @@ export const ecolesEtPensions: MetierContent = {
   hero: {
     eyebrow: 'Pensions pour animaux, écoles, centres équestres',
     title: 'Vos clients s’inscrivent en ligne et joignent leurs papiers.',
-    accent: 'Vous ne courez plus après le certificat qui manque.',
-    text: 'Une place pour un chat, un cours le mercredi, un stage à la Toussaint\u00a0: on choisit, on remplit la fiche, on envoie les documents. Derrière, une gestion simple dit quel dossier est complet, ce qui manque et ce qui reste à payer.',
+    accent: 'Le premier jour, vous accueillez au lieu de réclamer.',
+    text: 'Une place pour un chat, un cours le mercredi, un stage à la Toussaint\u00a0: je crée le site où l’on s’inscrit depuis chez soi. Derrière, une gestion simple dit quel dossier est complet, et réclame ce qui manque à votre place.',
   },
 
   showcase: {
@@ -123,19 +123,23 @@ export const ecolesEtPensions: MetierContent = {
     situations: [
       {
         title: 'Le certificat est dans un message. Ou sur une photo.',
-        body: 'Ou dans une pochette, ou nulle part. Vous cherchez dossier par dossier avant le premier cours.',
+        body: 'Ou dans une pochette, ou nulle part. Vous cherchez, dossier par dossier, avant le premier cours.',
+        cost: 'L’enfant est là, en tenue, et vous ne savez pas s’il peut commencer.',
       },
       {
         title: 'Le carnet de vaccination arrive le jour même.',
         body: 'Le chien est devant la porte, ses maîtres partent à l’aéroport, et le rappel a deux mois de retard.',
+        cost: 'Le refuser, ou prendre le risque pour tous les autres\u00a0: il faut décider sur le pas de la porte.',
       },
       {
         title: '«\u00a0Est-ce qu’il reste une place le mercredi\u00a0?\u00a0»',
         body: 'Il faut ouvrir le planning, compter les noms, et vérifier que personne ne vient d’appeler pour la même.',
+        cost: 'Vous répondez «\u00a0je vous rappelle\u00a0». À la rentrée, cela fait beaucoup d’appels à rendre le soir.',
       },
       {
         title: 'Un élève est absent, il faut lui trouver un autre cours.',
         body: 'Quel groupe, quel niveau, quel jour\u00a0? Vous gardez la réponse en tête, avec tous les autres rattrapages.',
+        cost: 'En juin, il reste des cours payés et jamais rattrapés. Et c’est à vous qu’on les réclame.',
       },
     ],
     closing: {
@@ -161,7 +165,7 @@ export const ecolesEtPensions: MetierContent = {
         },
         {
           what: 'Les documents, pris en photo avec un téléphone.',
-          gain: 'Certificat, vaccins, assurance\u00a0: plus rien à imprimer ni à déposer.',
+          gain: 'Certificat, vaccins, assurance\u00a0: ils vont dans le bon dossier, et plus dans vos messages.',
         },
         {
           what: 'Le paiement en une ou plusieurs fois, si vous le proposez.',
@@ -178,11 +182,11 @@ export const ecolesEtPensions: MetierContent = {
       items: [
         {
           what: 'Pour chaque inscription, ce qui est reçu et ce qui manque.',
-          gain: 'Vous ne vérifiez que les papiers qui viennent d’arriver.',
+          gain: 'Avant le premier cours ou la première nuit, vous savez qui est prêt.',
         },
         {
-          what: 'La relance pour une pièce ou une échéance part toute seule.',
-          gain: 'Ce n’est plus à vous de réclamer.',
+          what: 'La relance pour une pièce, un vaccin à refaire ou une échéance part toute seule.',
+          gain: 'Un rappel en retard se voit avant l’arrivée, pas sur le pas de la porte.',
         },
         {
           what: 'Les places, cours par cours ou chambre par chambre.',
@@ -265,6 +269,10 @@ export const ecolesEtPensions: MetierContent = {
 
   faq: [
     {
+      q: 'Certaines personnes ne voudront pas s’inscrire en ligne.',
+      a: 'Elles remplissent la fiche papier, comme avant. Vous la notez une fois, vous ajoutez la photo des documents, et le dossier rejoint les autres.',
+    },
+    {
       q: 'Un document est périmé ou illisible. Qui s’en aperçoit\u00a0?',
       a: 'Chaque document reçu attend votre accord. S’il ne va pas, vous le refusez d’un geste, et un message dit ce qu’il faut renvoyer. Les dates de fin, comme un rappel de vaccin, sont suivies à votre place\u00a0: la demande part avant qu’il soit trop tard.',
     },
@@ -289,10 +297,6 @@ export const ecolesEtPensions: MetierContent = {
       a: 'Oui, si vous le proposez. Vous fixez le nombre de fois et les dates. Les chèques et les espèces se notent au même endroit, et le solde de chacun reste juste.',
     },
     {
-      q: 'Certaines personnes ne voudront pas s’inscrire en ligne.',
-      a: 'Elles remplissent la fiche papier, comme avant. Vous la notez une fois, vous ajoutez la photo des documents, et le dossier rejoint les autres.',
-    },
-    {
       q: 'Dois-je refaire tout mon site\u00a0?',
       a: 'Non. Une page d’inscription à côté de votre site suffit souvent, avec un lien à envoyer et un QR code à l’accueil. Si votre site ne vous sert plus, on peut aussi le refaire. On en décide après l’appel, pas avant.',
     },
@@ -313,6 +317,6 @@ export const ecolesEtPensions: MetierContent = {
   final: {
     title: 'Montrez-moi votre fiche d’inscription.',
     text: '30\u00a0minutes en visio, avec votre fiche, votre planning et la liste des papiers que vous demandez, tels qu’ils sont. Vous recevez sous 48\u00a0h un écrit\u00a0: ce qui peut se remplir en ligne, ce qui peut se relancer sans vous, et ce qu’il vaut mieux garder comme aujourd’hui. Gratuit, sans engagement.',
-    note: 'Les inscriptions de septembre se préparent au printemps, pas la semaine de la rentrée.',
+    note: 'Les inscriptions de septembre et les séjours d’été se préparent des mois avant, pas la semaine où tout le monde appelle.',
   },
 }

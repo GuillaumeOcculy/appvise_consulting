@@ -139,6 +139,8 @@ export default function MetierPage({ content }: { content: MetierContent }) {
                 <li key={item.title} className="border-b border-border py-5">
                   <h3 className="font-heading font-semibold text-lg text-fg">{item.title}</h3>
                   <p className="text-text-muted text-[15px] leading-relaxed mt-1.5">{item.body}</p>
+                  {/* Plus foncé que la scène : c'est la ligne qui dit pourquoi changer. */}
+                  <p className="text-fg text-[15px] leading-relaxed mt-1.5">{item.cost}</p>
                 </li>
               ))}
             </ul>

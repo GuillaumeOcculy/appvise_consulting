@@ -23,9 +23,9 @@ export const loisirs: MetierContent = {
 
   hero: {
     eyebrow: 'Clubs, bases nautiques, parcs, loueurs de vélos',
-    title: 'Vos clients voient les places libres et réservent leur sortie.',
-    accent: 'Vous ne répondez plus au téléphone entre deux départs.',
-    text: 'La date, le nombre de personnes, l’acompte\u00a0: tout se règle en ligne, même tard le soir. Derrière, une gestion simple tient les départs, les inscrits et le matériel, et prévient chacun quand la météo change.',
+    title: 'Vos clients voient ce qui est libre samedi, et réservent.',
+    accent: 'Vous ne quittez plus le quai, le mur ou l’atelier pour décrocher.',
+    text: 'Je crée le site où l’on choisit sa date et où l’on verse l’acompte, même tard le soir. Derrière, une gestion simple tient les départs, les inscrits et le matériel, et prévient tout le monde quand la météo change.',
   },
 
   showcase: {
@@ -121,19 +121,23 @@ export const loisirs: MetierContent = {
     situations: [
       {
         title: '«\u00a0Il reste de la place samedi\u00a0?\u00a0»',
-        body: 'La question de tout l’été. Vous rappelez le soir, et la famille a déjà réservé ailleurs.',
+        body: 'La question de tout l’été. Pour répondre, il faut le planning, et il est resté à l’accueil.',
+        cost: 'Le temps de rappeler, la famille a peut-être réservé ailleurs. Et une place vide au départ ne se rattrape pas.',
       },
       {
         title: 'Le vent se lève, il faut prévenir douze personnes.',
-        body: 'Trouver les numéros, appeler, proposer une autre date, noter les réponses. Et rendre l’acompte à celui qui repart demain.',
+        body: 'Trouver les numéros, appeler, proposer une autre date, noter les réponses.',
+        cost: 'Le dernier ne décroche pas. À huit heures, il est sur le quai avec ses enfants.',
       },
       {
         title: 'Trois inscrits ne sont pas venus.',
         body: 'Ils n’avaient rien versé. La veille, vous aviez dit non à une autre famille.',
+        cost: 'Les places sont perdues, et le moniteur est là quand même.',
       },
       {
         title: 'Le même vélo est promis deux fois.',
         body: 'Une fois sur le carnet, une fois par message. Vous le voyez quand les deux clients sont devant la boutique.',
+        cost: 'Il faut dire non à l’un des deux, le premier jour de ses vacances.',
       },
     ],
     closing: {
@@ -151,11 +155,11 @@ export const loisirs: MetierContent = {
       items: [
         {
           what: 'Les dates, les départs et les places qui restent, toujours à jour.',
-          gain: 'On sait tout de suite si c’est possible samedi.',
+          gain: 'On sait tout de suite si c’est possible samedi, sans attendre votre appel.',
         },
         {
           what: 'Le nombre de personnes, leur âge, leur niveau, leur taille.',
-          gain: 'Vous préparez le bon matériel et le bon groupe.',
+          gain: 'Vous préparez le bon matériel et le bon groupe dès la veille.',
         },
         {
           what: 'L’acompte en ligne, du montant que vous fixez.',
@@ -180,7 +184,7 @@ export const loisirs: MetierContent = {
         },
         {
           what: 'Une sortie à annuler\u00a0: un seul geste.',
-          gain: 'Tout le monde est prévenu, et d’autres dates sont proposées.',
+          gain: 'Chacun reçoit le message et d’autres dates. Personne ne se déplace pour rien.',
         },
         {
           what: 'Le rappel de la veille\u00a0: l’heure, le lieu, quoi apporter.',
@@ -311,6 +315,6 @@ export const loisirs: MetierContent = {
   final: {
     title: 'Montrez-moi un samedi de juillet.',
     text: '30\u00a0minutes en visio, avec votre planning, votre carnet ou vos messages de l’été dernier, tels qu’ils sont. Vous recevez sous 48\u00a0h un écrit\u00a0: ce que vos clients peuvent réserver seuls, ce qui peut se faire sans vous, et ce qu’il vaut mieux garder au téléphone. Gratuit, sans engagement.',
-    note: 'La saison calme est le bon moment\u00a0: tout est prêt quand les réservations reprennent.',
+    note: 'La saison calme est le bon moment. Quand les appels reprendront, le site répondra déjà.',
   },
 }
