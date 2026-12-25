@@ -9,6 +9,10 @@ import type { GestionScreen } from '@/components/sections/GestionShowcase'
 // - aucun prix de prestation, aucune promesse chiffrée, aucun faux avis ;
 // - ne jamais laisser entendre que c'est leur faute : ces tâches ne sont pas leur métier ;
 // - la page se comprend seule, sans avoir vu une vidéo ni reçu un mail ;
+// - un problème, ce qu'il coûte, puis la solution (demande du 24/12/2026) : un visiteur qui ne voit
+//   pas ce que sa façon de faire lui coûte ne voit pas pourquoi en changer ;
+// - on critique la méthode (le cahier, les messages), jamais la personne. Ce qu'on suppose se dit
+//   avec « peut-être » : on n'affirme pas que le visiteur perd des clients ;
 // - si on peut échanger deux pages sans que cela se voie, elles sont ratées.
 
 // Un site montré en exemple. Les captures sont dans `public/images/sites/<folder>/` :
@@ -39,7 +43,8 @@ export type MetierContent = {
   daily: {
     title: string
     text: string
-    situations: { title: string; body: string }[]
+    // `body` raconte la scène, `cost` dit ce qu'elle coûte : au client, à la journée, à la marchandise.
+    situations: { title: string; body: string; cost: string }[]
     closing: { before: string; accent: string; after: string }
   }
   sides: {

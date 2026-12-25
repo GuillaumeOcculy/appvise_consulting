@@ -16,16 +16,16 @@ export const producteurs: MetierContent = {
   folder: 'producteurs',
 
   meta: {
-    title: 'Vendre à la ferme et au domaine en ligne | Appvise Consulting',
+    title: 'Vente directe en ligne pour fermes et domaines | Appvise Consulting',
     description:
-      'Vos clients réservent leur colis, leur panier ou leur carton en ligne. Vous gardez les commandes par client et ce qui reste à vendre. Pour éleveurs, producteurs, vignerons et brasseurs.',
+      'Vos clients réservent leur colis, leur panier ou leur carton en ligne. Vous savez qui vient, et ce qui reste à vendre. Pour éleveurs, producteurs, vignerons et brasseurs.',
   },
 
   hero: {
     eyebrow: 'Éleveurs, maraîchers, apiculteurs, vignerons, brasseurs',
-    title: 'Vos clients réservent leur colis, leur panier ou leur carton en ligne.',
-    accent: 'Vous ne refaites plus la liste chaque soir.',
-    text: 'Vous ouvrez une vente, chacun réserve sa part. Derrière, une gestion simple tient les commandes par client, compte ce qui reste et prévient tout le monde quand c’est prêt.',
+    title: 'Vendez en direct sans y passer vos soirées.',
+    accent: 'Vos clients réservent en ligne, la liste se tient toute seule.',
+    text: 'Je crée le site où l’on réserve chez vous un colis, un panier ou un carton. Derrière, une gestion simple compte ce qui reste et prévient tout le monde quand c’est prêt. Les commandes du marché et du téléphone se notent au même endroit.',
   },
 
   showcase: {
@@ -121,19 +121,23 @@ export const producteurs: MetierContent = {
     situations: [
       {
         title: 'Tous les colis doivent être vendus avant la découpe.',
-        body: 'Vous appelez vos clients un par un, le soir, pour placer les derniers. Certains disent oui, puis ne viennent pas.',
+        body: 'Le soir, vous appelez vos clients un par un pour placer les derniers. Certains disent oui, puis ne viennent pas.',
+        cost: 'Ce qui n’est pas parti finit dans votre congélateur.',
       },
       {
         title: '«\u00a0Il vous en reste\u00a0?\u00a0»',
-        body: 'Trente paniers promis, vingt-six prêts. Un vin déjà réservé au caveau. La bonne réponse est dans le cahier, à la maison.',
+        body: 'Trente paniers promis, vingt-six prêts. La bonne réponse est dans le cahier, à la maison.',
+        cost: 'Vendredi, quatre clients repartent les mains vides.',
       },
       {
         title: 'Le même message part quarante fois.',
-        body: '«\u00a0C’est prêt, vous pouvez venir samedi.\u00a0» Puis on vous demande l’heure, le chemin, et si l’on peut payer par carte.',
+        body: '«\u00a0C’est prêt, vous pouvez venir samedi.\u00a0» Puis chacun demande l’heure, le chemin, et si l’on peut payer par carte.',
+        cost: 'Dehors, la journée est finie. Sur le téléphone, elle recommence.',
       },
       {
         title: 'Un groupe s’annonce le jour de la vente.',
         body: 'Combien seront-ils, faut-il prévoir la dégustation\u00a0? Vous le découvrez quand les voitures entrent dans la cour.',
+        cost: 'Faire visiter ou tenir la vente, il faut choisir. Et quelqu’un attend.',
       },
     ],
     closing: {
@@ -180,7 +184,7 @@ export const producteurs: MetierContent = {
         },
         {
           what: 'Le stock baisse à chaque réservation.',
-          gain: 'Quand il n’y en a plus, le site le dit à votre place.',
+          gain: 'Quand il n’y en a plus, le site le dit à votre place, avant que le client se déplace.',
         },
         {
           what: 'La liste à cueillir, à peser ou à sortir du chai, jour par jour.',
@@ -192,7 +196,7 @@ export const producteurs: MetierContent = {
         },
         {
           what: 'Une liste d’attente quand tout est pris.',
-          gain: 'Si quelqu’un renonce, son colis est proposé au suivant.',
+          gain: 'Si quelqu’un renonce, son colis est proposé au suivant, sans un coup de fil.',
         },
       ],
     },
@@ -235,8 +239,8 @@ export const producteurs: MetierContent = {
   },
 
   proof: {
-    title: 'Deux outils déjà construits, loin des champs.',
-    text: 'Ni l’un ni l’autre ne vend de colis ou de vin. Mais le principe est le même\u00a0: ce qui se reprenait à la main se prépare maintenant tout seul.',
+    title: 'Deux métiers loin des champs, et le même travail en moins.',
+    text: 'Ni l’un ni l’autre ne vend de colis ou de vin. Mais chez eux aussi, ce qui se reprenait à la main se prépare maintenant tout seul.',
   },
 
   method: {
@@ -263,6 +267,10 @@ export const producteurs: MetierContent = {
 
   faq: [
     {
+      q: 'Mes clients sont des habitués qui préfèrent appeler.',
+      a: 'Ils continuent d’appeler. Vous notez leur colis pendant la conversation, et il rejoint la liste\u00a0: même compte, même message quand c’est prêt. Personne n’est obligé de changer.',
+    },
+    {
       q: 'Je ne connais pas le poids exact d’un colis à l’avance. Comment faire\u00a0?',
       a: 'Le client voit une fourchette de prix, pour un agneau entier ou pour la moitié. Vous pesez après la découpe, vous notez le poids, et le prix exact s’affiche. Il règle au retrait, moins l’acompte s’il en a versé un.',
     },
@@ -285,10 +293,6 @@ export const producteurs: MetierContent = {
     {
       q: 'Le réseau passe mal chez moi.',
       a: 'Vos clients, eux, commandent de chez eux. Pour vous, la liste du jour s’imprime avant de partir. On regarde pendant l’appel où vous captez et à quel moment vous avez besoin de l’outil, et je le construis en fonction.',
-    },
-    {
-      q: 'Mes clients sont des habitués qui préfèrent appeler.',
-      a: 'Ils continuent d’appeler. Vous notez leur colis pendant la conversation, et il rejoint la liste\u00a0: même compte, même message quand c’est prêt. Personne n’est obligé de changer.',
     },
     {
       q: 'Dois-je refaire tout mon site\u00a0?',

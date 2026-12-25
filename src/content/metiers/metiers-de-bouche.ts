@@ -25,9 +25,9 @@ export const metiersDeBouche: MetierContent = {
 
   hero: {
     eyebrow: 'Traiteurs, bouchers, pâtissiers, fromagers, poissonniers',
-    title: 'Vos clients commandent en ligne et choisissent leur jour de retrait.',
+    title: 'Vos clients commandent en ligne pendant que vous préparez.',
     accent: 'Vous ne recopiez plus le cahier.',
-    text: 'Je crée le site où l’on commande chez vous, sans vous appeler en plein service. Derrière, une gestion simple prépare la liste du jour et envoie les confirmations et les rappels à votre place.',
+    text: 'Je crée le site où l’on commande et où l’on choisit son jour, même quand la boutique est fermée. Derrière, une gestion simple additionne tout et prépare la liste du matin. Et ceux qui aiment téléphoner continuent d’appeler.',
   },
 
   showcase: {
@@ -180,23 +180,27 @@ export const metiersDeBouche: MetierContent = {
 
   daily: {
     title: 'On vous commande surtout les jours où vous n’avez pas le temps de répondre.',
-    text: 'Le samedi matin, la veille de Noël, la semaine de Pâques. La boutique est pleine, et vous avez les mains prises.',
+    text: 'Le samedi matin, la veille de Noël, la semaine de Pâques, la saison des mariages. Et vous avez les mains prises.',
     situations: [
       {
         title: 'Le téléphone sonne en plein service.',
-        body: 'Un client attend au comptoir, un autre dicte sa commande au bout du fil. Vous la notez où vous pouvez.',
+        body: 'Un client est au comptoir, un autre dicte sa commande au bout du fil.',
+        cost: 'L’un des deux attend, et la commande finit sur un coin de papier.',
       },
       {
         title: 'Les commandes de Noël sont sur trois cahiers.',
-        body: 'Celui du comptoir, celui du labo, celui du téléphone. Le 22 au soir, il faut tout additionner pour savoir combien de bûches, de chapons et de plateaux préparer.',
+        body: 'Celui du comptoir, celui du labo, celui du téléphone. Le 22 au soir, il faut tout additionner.',
+        cost: 'Une ligne oubliée, et le 24 au matin, quelqu’un repart sans sa bûche.',
       },
       {
         title: 'Il manque toujours un détail.',
-        body: 'Le nombre de parts, le parfum, l’épaisseur des tranches, les huîtres ouvertes ou non. Vous rappelez, et personne ne répond.',
+        body: 'Le nombre de convives, le parfum du gâteau, les huîtres ouvertes ou non. Vous rappelez, et personne ne répond.',
+        cost: 'Il faut choisir à la place du client, en espérant tomber juste.',
       },
       {
         title: 'Le plateau est prêt, et personne ne vient.',
-        body: 'Le client a oublié, ou il croyait que c’était dimanche. Ce qui est coupé ou monté ne retourne pas en vitrine.',
+        body: 'Le client a oublié, ou il croyait que c’était dimanche.',
+        cost: 'Ce qui est coupé ou monté ne retourne pas en vitrine. La marchandise est perdue, et les heures avec.',
       },
     ],
     closing: {
@@ -214,7 +218,7 @@ export const metiersDeBouche: MetierContent = {
       items: [
         {
           what: 'Vos produits en photo, au kilo, à la part ou à la pièce, avec les prix.',
-          gain: 'Le client sait ce qu’il prend avant de pousser la porte.',
+          gain: 'Le client arrive décidé, et la file du samedi avance.',
         },
         {
           what: 'Pour quatre ou pour douze, le site propose la bonne quantité.',
@@ -222,11 +226,11 @@ export const metiersDeBouche: MetierContent = {
         },
         {
           what: 'Le jour et l’heure de retrait, parmi ceux que vous ouvrez.',
-          gain: 'Quand votre samedi est plein, il n’est plus proposé.',
+          gain: 'Quand votre samedi est plein, il n’est plus proposé. Vous n’avez pas à dire non.',
         },
         {
           what: 'Un gâteau ou un buffet que l’on décrit étape par étape.',
-          gain: 'Vous recevez les parts, le parfum, la date et la photo d’inspiration en une fois.',
+          gain: 'Les parts, le parfum, la date, la photo\u00a0: tout arrive en une fois, et vous n’avez personne à rappeler.',
         },
         {
           what: 'Un acompte ou le paiement en ligne, si vous le souhaitez.',
@@ -235,23 +239,23 @@ export const metiersDeBouche: MetierContent = {
       ],
     },
     you: {
-      title: 'La liste du jour, prête quand vous arrivez.',
+      title: 'Voir ce qu’il faut préparer, sans rien additionner.',
       items: [
         {
           what: 'Le site, le téléphone, le comptoir\u00a0: toutes les commandes au même endroit.',
-          gain: 'Celle que vous prenez au téléphone se note une fois et rejoint les autres.',
+          gain: 'Celle du téléphone se note une fois et rejoint les autres. On ne se demande plus dans quel cahier elle est.',
         },
         {
           what: 'Les quantités s’additionnent seules, produit par produit et jour par jour.',
-          gain: 'Vous savez combien de bûches lancer, quoi couper, quoi commander.',
+          gain: 'Vous savez combien de bûches lancer, quoi couper, quoi commander. Le 22 au soir, le compte est déjà fait.',
         },
         {
           what: 'Les retraits, heure par heure, avec le nom et le contenu.',
-          gain: 'N’importe qui au comptoir retrouve la bonne commande.',
+          gain: 'Même la personne venue en renfort le samedi retrouve la bonne commande.',
         },
         {
           what: 'La confirmation et le rappel de la veille partent à votre place.',
-          gain: 'Vous pouvez les relire avant, ou les laisser partir.',
+          gain: 'Celui qui croyait que c’était dimanche est prévenu à temps. Et vous relisez avant l’envoi, si vous préférez.',
         },
         {
           what: 'La date limite et le maximum par jour, fête par fête.',
@@ -323,12 +327,12 @@ export const metiersDeBouche: MetierContent = {
   },
 
   proof: {
-    title: 'Un outil pour une confiserie. Un\u00a0site pour un géomètre-expert.',
-    text: 'Un géomètre-expert ne vend pas de bûches. Mais le chemin est le même\u00a0: le client fait sa demande en ligne, et le cabinet la retrouve déjà préparée.',
+    title: 'Une confiserie n’a plus besoin de son tableur. Un\u00a0géomètre-expert reçoit des demandes déjà préparées.',
+    text: 'Un géomètre-expert ne vend pas de bûches. Mais le chemin est le même que pour vos commandes\u00a0: le client répond en ligne, et le travail commence avec une demande complète.',
   },
 
   method: {
-    title: 'Comment cela se passe, en 4 étapes',
+    title: 'De votre cahier à la première commande en ligne, en 4 étapes',
     steps: [
       {
         title: 'L’appel',
@@ -351,6 +355,14 @@ export const metiersDeBouche: MetierContent = {
 
   faq: [
     {
+      q: 'Mes clients préfèrent téléphoner. Est-ce un problème\u00a0?',
+      a: 'Non, ils continuent d’appeler. Vous notez la commande une fois, pendant l’appel, et elle rejoint celles du site\u00a0: même liste à préparer, même rappel la veille.',
+    },
+    {
+      q: 'Un buffet ou un gâteau sur mesure, cela ne se commande pas en un clic.',
+      a: 'C’est vrai. Le client donne la date, le nombre de convives, ce dont il a envie, et une photo s’il en a une. Vous recevez une demande complète, vous fixez le prix, et c’est vous qui acceptez ou non.',
+    },
+    {
       q: 'Je vends au poids. Comment le client peut-il payer\u00a0?',
       a: 'Il commande un poids ou un nombre de parts, et il voit un prix estimé. Vous pesez en préparant, et le prix exact s’affiche. Il règle au retrait, ou il verse un acompte en ligne. C’est vous qui choisissez, et vous pouvez changer d’avis ensuite.',
     },
@@ -361,14 +373,6 @@ export const metiersDeBouche: MetierContent = {
     {
       q: 'Mes produits changent toutes les semaines. Qui met le site à jour\u00a0?',
       a: 'Vous, en quelques gestes\u00a0: vous cochez ce que vous avez, le reste disparaît du site. Le plat du mercredi, l’arrivage du matin, la galette en janvier se changent depuis un téléphone, sans passer par moi.',
-    },
-    {
-      q: 'Un gâteau personnalisé, cela ne se commande pas en un clic.',
-      a: 'C’est vrai. Le client donne la date, le nombre de parts, le parfum et une photo d’inspiration. Vous recevez une demande complète, vous fixez le prix, et c’est vous qui acceptez ou non.',
-    },
-    {
-      q: 'Mes clients préfèrent téléphoner. Est-ce un problème\u00a0?',
-      a: 'Non, ils continuent d’appeler. Vous notez la commande une fois, pendant l’appel, et elle rejoint celles du site\u00a0: même liste à préparer, même rappel la veille.',
     },
     {
       q: 'Je vends aussi sur les marchés. Est-ce possible\u00a0?',
@@ -399,6 +403,6 @@ export const metiersDeBouche: MetierContent = {
   final: {
     title: 'Montrez-moi votre cahier de commandes.',
     text: '30\u00a0minutes en visio, avec votre carte, votre bon de commande de Noël ou une page de votre cahier, tels qu’ils sont. Vous recevez sous 48\u00a0h un écrit\u00a0: ce que vos clients peuvent commander en ligne, ce qui peut se faire tout seul, et ce qu’il vaut mieux garder comme aujourd’hui. Gratuit, sans engagement.',
-    note: 'Un outil de commande s’installe avant Pâques ou avant Noël, pas pendant.',
+    note: 'Un outil de commande s’installe avant une fête, pas pendant. La prochaine se prépare maintenant.',
   },
 }

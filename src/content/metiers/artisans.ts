@@ -25,9 +25,9 @@ export const artisans: MetierContent = {
 
   hero: {
     eyebrow: 'Menuisiers, marbriers, bijoutiers, loueurs de matériel',
-    title: 'Vos clients décrivent leur projet étape par étape.',
-    accent: 'Vous ne cherchez plus les mesures dans vos messages.',
-    text: 'Les dimensions, la matière, une photo, la date\u00a0: la demande arrive complète. Derrière, une gestion simple suit chaque devis, chaque relance et chaque fabrication, jusqu’à la livraison.',
+    title: 'Vos clients demandent «\u00a0c’est\u00a0combien\u00a0?\u00a0» avec les mesures, les photos et la date.',
+    accent: 'Vous n’avez plus qu’à faire votre prix.',
+    text: 'Je crée le site où l’on vous décrit son projet, étape par étape. Derrière, une gestion simple prépare le devis avec vos prix, puis suit la relance et la fabrication. Et aucun devis ne part sans vous.',
   },
 
   showcase: {
@@ -123,19 +123,23 @@ export const artisans: MetierContent = {
     situations: [
       {
         title: '«\u00a0Bonjour, c’est combien pour une bibliothèque\u00a0?\u00a0»',
-        body: 'Quelle largeur, quel bois, quel étage\u00a0? Il faut plusieurs messages avant de pouvoir chiffrer. Pendant ce temps, le client écrit ailleurs.',
+        body: 'Quelle largeur, quel bois, quel étage\u00a0? Il faut plusieurs messages avant de pouvoir chiffrer.',
+        cost: 'Pendant ce temps, le client écrit peut-être à d’autres.',
       },
       {
         title: 'Les devis se font le soir.',
         body: 'La journée est à l’atelier ou sur le chantier. Les prix sont dans votre tête, et c’est souvent presque le même calcul.',
+        cost: 'Soit le dîner refroidit, soit le devis attend dimanche.',
       },
       {
         title: 'Le devis est parti, et plus de nouvelles.',
-        body: 'Faut-il relancer, et quand\u00a0? On n’aime pas insister. En face, quelqu’un attendait peut-être votre appel.',
+        body: 'Faut-il relancer, et quand\u00a0? On n’aime pas insister, alors on attend.',
+        cost: 'En face, quelqu’un attendait peut-être votre appel pour dire oui.',
       },
       {
         title: 'Les mêmes tables sont promises à deux mariages.',
-        body: 'Une fois au téléphone, une fois par mail. Le samedi matin, il faut trouver vingt tables ailleurs.',
+        body: 'Une fois au téléphone, une fois par mail. Vous le voyez en chargeant le camion.',
+        cost: 'Il faut trouver vingt tables ailleurs, le samedi matin, à n’importe quel prix.',
       },
     ],
     closing: {
@@ -157,7 +161,7 @@ export const artisans: MetierContent = {
         },
         {
           what: 'Des photos de l’endroit, du modèle ou de la pièce à refaire.',
-          gain: 'Vous voyez le projet avant de vous déplacer.',
+          gain: 'Vous ne prenez la route que si le projet est pour vous.',
         },
         {
           what: 'Une idée du prix, si vous choisissez de l’afficher.',
@@ -178,11 +182,11 @@ export const artisans: MetierContent = {
       items: [
         {
           what: 'Les demandes arrivent rangées, avec les mesures et les photos.',
-          gain: 'Vous voyez vite si le projet est pour vous.',
+          gain: 'Vous chiffrez dès la première lecture, sans redemander la largeur.',
         },
         {
           what: 'Le devis est préparé avec vos prix.',
-          gain: 'Vous relisez, vous corrigez, vous envoyez. Rien ne part sans vous.',
+          gain: 'Le soir, il n’y a plus qu’à relire, corriger et envoyer.',
         },
         {
           what: 'La relance part au bon moment, avec vos mots.',
@@ -313,6 +317,6 @@ export const artisans: MetierContent = {
   final: {
     title: 'Montrez-moi vos dernières demandes.',
     text: '30\u00a0minutes en visio, avec un message reçu, une photo de chantier ou un devis, tels qu’ils sont. Vous recevez sous 48\u00a0h un écrit\u00a0: les questions à poser en ligne, ce qui peut se chiffrer tout seul, et ce qu’il vaut mieux garder entre vos mains. Gratuit, sans engagement.',
-    note: 'Rien à préparer\u00a0: votre téléphone, avec ses photos et ses messages, suffit.',
+    note: 'Rien à préparer\u00a0: votre téléphone, avec ses photos et ses messages, suffit. Le prochain «\u00a0c’est combien\u00a0?\u00a0» arrivera peut-être ce soir.',
   },
 }
