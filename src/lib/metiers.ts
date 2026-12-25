@@ -2,7 +2,7 @@
 // et la page commune à tous les métiers.
 //
 // Sur ces pages, le pied de page et les données lues par les moteurs de recherche changent de
-// phrase : le vocabulaire du reste du site (IA, automatisation, TPE) n'y a pas sa place
+// phrase : le vocabulaire du reste du site (IA, automatisation) n'y a pas sa place
 // (demande de Guillaume, 23/12/2026).
 const METIER_PAGES: readonly string[] = [
   '/metiers-de-bouche',

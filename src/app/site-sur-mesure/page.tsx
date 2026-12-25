@@ -48,22 +48,28 @@ function Eyebrow({ children, className = '' }: { children: React.ReactNode; clas
   )
 }
 
+// Même déroulé que les pages métier : une scène, puis `cost`, ce qu'elle coûte. On critique la
+// méthode, jamais la personne ni son site (demande de Guillaume, 24/12/2026).
 const situations = [
   {
     title: 'Pour commander, il faut vous appeler.',
     body: 'Ou vous écrire, ou remplir un bon et vous le renvoyer. Souvent au moment où vous avez les mains prises.',
+    cost: 'Celui qui y pense à 22\u00a0h remet à demain. Et demain, il a peut-être oublié.',
   },
   {
     title: 'Chaque commande est recopiée.',
     body: 'Du message au cahier, du cahier au tableau. Puis il faut tout additionner pour savoir quoi préparer.',
+    cost: 'Une ligne sautée, et il manque une commande le jour où l’on vient la chercher.',
   },
   {
     title: 'Les rappels, vous les faites de tête.',
-    body: 'Confirmer, redemander un acompte, prévenir que c’est prêt. Un oubli, et c’est vous que le client appelle.',
+    body: 'Confirmer, redemander un acompte, prévenir que c’est prêt.',
+    cost: 'Un seul oubli, et tout est prêt pour quelqu’un qui ne vient pas.',
   },
   {
-    title: 'Votre site ne montre pas ce que vous faites.',
-    body: 'Il donne un numéro de téléphone, parfois un bon à télécharger. Pas les prix, pas les dates libres, pas l’envie.',
+    title: '«\u00a0C’est combien\u00a0? Et c’est libre quand\u00a0?\u00a0»',
+    body: 'Les mêmes questions reviennent, par message et au téléphone. Et il n’y a que vous pour répondre.',
+    cost: 'Tant que la réponse n’est pas partie, personne ne peut réserver.',
   },
 ]
 
@@ -348,6 +354,7 @@ export default function SiteSurMesurePage() {
                 <li key={item.title} className="border-b border-border py-5">
                   <h3 className="font-heading font-semibold text-lg text-fg">{item.title}</h3>
                   <p className="text-text-muted text-[15px] leading-relaxed mt-1.5">{item.body}</p>
+                  <p className="text-fg text-[15px] leading-relaxed mt-1.5">{item.cost}</p>
                 </li>
               ))}
             </ul>

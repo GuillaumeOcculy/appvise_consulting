@@ -9,7 +9,7 @@ import Button from '@/components/ui/Button'
 
 export const metadata = createMetadata({
   title: 'Cas clients',
-  description: 'Mes réalisations : automatisation, développement sur-mesure et intégration IA pour indépendants et TPE, et références techniques grands comptes.',
+  description: 'Ce que j’ai construit, et ce que cela a changé\u00a0: un géomètre-expert, une confiserie, puis Effy, Altares, Wifirst et d’autres. Le problème, la solution, le résultat.',
   path: '/cas-clients',
 })
 
@@ -23,16 +23,16 @@ export default function CaseStudiesPage() {
       {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
       <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
         <div className="max-w-6xl mx-auto px-4">
-        <a href="/" className="text-primary hover:underline text-sm">
+        <Link href="/" className="text-primary hover:underline text-sm">
           &larr; Retour à l&apos;accueil
-        </a>
+        </Link>
 
         <div className="text-center mt-8">
           <h1 className="font-heading font-semibold text-3xl md:text-4xl">
-            Cas clients
+            Ce que j’ai construit, et ce que cela a changé.
           </h1>
           <p className="text-text-muted text-lg mt-4 max-w-2xl mx-auto">
-            Automatisation, développement sur-mesure et IA : chaque mission est différente, chaque résultat est concret.
+            D’abord deux dirigeants qui ont confié à un outil ce qu’ils faisaient à la main. Puis les entreprises pour lesquelles j’ai développé avant.
           </p>
         </div>
         </div>
@@ -40,20 +40,20 @@ export default function CaseStudiesPage() {
 
       <div className="tone-paper text-fg pt-10 pb-24 lg:pt-14 lg:pb-32">
         <div className="max-w-6xl mx-auto px-4">
-        {/* Les missions pour indépendants et TPE d'abord : c'est le lecteur de ce site. */}
-        <section aria-labelledby="tpe-heading">
-          <h2 id="tpe-heading" className="font-heading font-semibold text-xl md:text-2xl mb-6">
-            Indépendants et TPE
+        {/* Les missions pour indépendants et dirigeants d'abord : c'est le lecteur de ce site. */}
+        <section aria-labelledby="missions-heading">
+          <h2 id="missions-heading" className="font-heading font-semibold text-xl md:text-2xl mb-6">
+            Pour des indépendants et des dirigeants
           </h2>
           <MissionCards />
         </section>
 
         <section aria-labelledby="refs-heading" className="mt-16 lg:mt-20">
           <h2 id="refs-heading" className="font-heading font-semibold text-xl md:text-2xl">
-            Références techniques
+            Pour de grandes marques et des startups
           </h2>
           <p className="text-text-muted mt-2 mb-6 max-w-2xl">
-            Avant d&apos;automatiser pour des indépendants, j&apos;ai développé pour des startups et des grands comptes.
+            Des outils dont beaucoup de monde se sert. J’apporte le même soin aux vôtres.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseStudies.map((cs) => (
@@ -90,7 +90,7 @@ export default function CaseStudiesPage() {
         <section aria-labelledby="experience-ia-heading" className="mt-16 lg:mt-20 bg-surface border border-border rounded-2xl p-7 lg:p-10">
           <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
-              Expérience salariée · Intégration IA en entreprise
+              Expérience salariée · L’IA en entreprise
             </span>
             <img
               src="/logos/sidecare.svg"
@@ -99,44 +99,44 @@ export default function CaseStudiesPage() {
             />
           </div>
           <h2 id="experience-ia-heading" className="font-heading font-semibold text-2xl md:text-3xl mt-4 tracking-[-0.02em]">
-            SideCare : l&apos;IA intégrée à l&apos;échelle d&apos;une scale-up santé/RH.
+            SideCare{'\u00a0'}: l’IA au travail, dans une complémentaire santé.
           </h2>
           <p className="text-text-muted mt-3 leading-relaxed max-w-3xl">
-            Ingénieur IA et développeur Ruby on Rails chez SideCare, je déploie l&apos;IA dans les produits
-            et les équipes d&apos;une scale-up de la complémentaire santé.
+            Je suis ingénieur IA et développeur chez SideCare. J’installe l’IA dans les outils de
+            l’entreprise, et j’apprends aux équipes à s’en servir.
           </p>
           <div className="grid gap-4 sm:grid-cols-3 mt-8">
             <div className="bg-surface-2 border border-border rounded-xl p-5">
-              <h3 className="font-heading font-semibold text-base">Plateforme multi-chatbots IA santé</h3>
+              <h3 className="font-heading font-semibold text-base">Des assistants pour les salariés</h3>
               <p className="text-text-muted text-sm mt-2 leading-relaxed">
-                Des milliers de collaborateurs accompagnés par des assistants IA spécialisés (nutrition, sommeil,
-                fitness, santé mentale), conformes RGPD et sécurisés. Architecture multi-bots via Mistral AI.
+                Des milliers de salariés sont accompagnés sur le sommeil, la nutrition, le sport ou la santé
+                mentale. Leurs données sont protégées, dans le respect du RGPD.
               </p>
             </div>
             <div className="bg-surface-2 border border-border rounded-xl p-5">
-              <h3 className="font-heading font-semibold text-base">Vérification documentaire par IA</h3>
+              <h3 className="font-heading font-semibold text-base">Des documents vérifiés tout seuls</h3>
               <p className="text-text-muted text-sm mt-2 leading-relaxed">
-                Contrôle documentaire (CNI, passeports, bulletins de salaire, KBIS…) automatisé pour des milliers
-                d&apos;entreprises : moteur OCR + Mistral AI, temps de traitement réduit de façon majeure.
+                Cartes d’identité, bulletins de salaire, KBIS{'\u00a0'}: l’IA lit et contrôle les pièces de milliers
+                d’entreprises. Un dossier se traite beaucoup plus vite.
               </p>
             </div>
             <div className="bg-surface-2 border border-border rounded-xl p-5">
-              <h3 className="font-heading font-semibold text-base">Formation des équipes à l&apos;IA</h3>
+              <h3 className="font-heading font-semibold text-base">Des équipes qui savent s’en servir</h3>
               <p className="text-text-muted text-sm mt-2 leading-relaxed">
-                Montée en compétence des équipes marketing et produit sur les outils IA, dont Claude Code.
+                Je forme le marketing et le produit aux outils d’IA, pour leur travail de tous les jours.
               </p>
             </div>
           </div>
           <p className="text-fg/80 mt-8 border-t border-border pt-6 leading-relaxed">
-            Ce que j&apos;intègre à l&apos;échelle d&apos;une scale-up, je l&apos;adapte pour les
-            <span className="text-primary"> indépendants et les TPE</span> via Appvise Consulting.
+            Ce que j’apprends là-bas sert aussi aux
+            <span className="text-primary"> indépendants et aux dirigeants</span> que j’accompagne avec Appvise Consulting.
           </p>
         </section>
 
         <div className="mt-16 bg-surface border border-border rounded-2xl p-8 text-center">
-          <h2 className="font-heading font-semibold text-xl">Un problème similaire au vôtre ?</h2>
+          <h2 className="font-heading font-semibold text-xl">Et chez vous, qu’est-ce qui revient chaque semaine{'\u00a0'}?</h2>
           <p className="text-text-muted mt-2">
-            Réservez un diagnostic gratuit de 30 minutes. Vous le recevez par écrit sous 48&nbsp;h.
+            On le regarde ensemble, 30&nbsp;minutes en visio. Vous recevez un écrit sous 48&nbsp;h, que l’on travaille ensemble ou non.
           </p>
           <div className="mt-6">
             <Button variant="primary" href="/rendez-vous">

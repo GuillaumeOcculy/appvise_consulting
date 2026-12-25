@@ -14,7 +14,7 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Appvise Consulting — Intégrateur IA & automatisation pour indépendants et TPE',
+    default: 'Appvise Consulting — Intégrateur IA & automatisation pour indépendants et dirigeants',
     template: '%s | Appvise Consulting',
   },
   description: 'J\'automatise ce qui se répète dans votre activité, avec ou sans IA. Un seul interlocuteur, du diagnostic gratuit à la livraison, et un seul critère de succès : que vous utilisiez encore l\'outil dans 6 mois.',

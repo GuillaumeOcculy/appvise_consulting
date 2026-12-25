@@ -27,7 +27,7 @@ function TaglineFromQuery() {
 function Tagline({ pour }: { pour: string | null }) {
   const pathname = usePathname()
   const fromMetier = isMetierPage(pathname) || (pathname === '/rendez-vous' && isMetierPage(`/${pour}`))
-  return fromMetier ? METIER_TAGLINE : 'Intégrateur IA & automatisation pour indépendants et TPE.'
+  return fromMetier ? METIER_TAGLINE : 'Intégrateur IA & automatisation pour indépendants et dirigeants.'
 }
 
 // « Appel gratuit » : depuis une page métier, la réservation sait de quelle page on vient.
