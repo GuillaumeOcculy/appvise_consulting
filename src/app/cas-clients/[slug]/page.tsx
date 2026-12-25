@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCaseStudyBySlug, getAllCaseStudySlugs } from '@/lib/case-studies'
 import { createMetadata } from '@/lib/metadata'
@@ -38,9 +39,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       {/* En-tête sur le fond signature, puis le contenu sur une feuille claire (tons : globals.css). */}
       <header className="text-fg pt-28 pb-10 lg:pt-36 lg:pb-14">
         <div className="max-w-prose mx-auto px-4">
-        <a href="/#cas-clients" className="text-primary hover:underline text-sm">
+        <Link href="/cas-clients" className="text-primary hover:underline text-sm">
           &larr; Voir tous les cas clients
-        </a>
+        </Link>
 
         <div className="mt-8">
           <span className="inline-block bg-primary/10 text-primary text-xs px-2 py-1 rounded-full font-medium">
@@ -72,11 +73,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
 
         <div className="mt-16 bg-surface border border-border rounded-2xl p-8 text-center">
-          <h2 className="font-heading font-semibold text-xl">Un problème similaire au vôtre ?</h2>
-          <p className="text-text-muted mt-2">Réservez un appel gratuit de 30 minutes pour en discuter.</p>
+          <h2 className="font-heading font-semibold text-xl">Montrez-moi ce qui revient chaque semaine.</h2>
+          <p className="text-text-muted mt-2">30&nbsp;minutes en visio. Vous recevez un écrit sous 48&nbsp;h, que l’on travaille ensemble ou non.</p>
           <div className="mt-6">
             <Button variant="primary" href="/rendez-vous">
-              Réserver un appel gratuit
+              Réserver mon diagnostic gratuit
             </Button>
           </div>
         </div>
